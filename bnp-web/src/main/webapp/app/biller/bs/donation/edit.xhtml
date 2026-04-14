@@ -1,0 +1,116 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <f:metadata>
+
+        <f:viewAction action="#{donationController.initEdit}"/>
+        <f:viewParam name="id" value="#{donationController.donationBillId}"/>
+    </f:metadata>
+
+
+    <ui:define name="title">
+        <h:outputText value="#{donationController.donationName}"/>
+    </ui:define>
+
+
+    <ui:define name="body">
+
+
+        <h:form id="edit-form" prependId="false">
+
+            <p:growl id="growl" showDetail="true" />
+
+            <p:messages id="growl-errors" showDetail="true" autoUpdate="true" closable="true" />
+
+            <div class="row" style="margin-top: 20px;">
+
+                <div class="col-lg-3"></div>
+                <div class="col-lg-6">
+
+                    <div class="ibox-content">
+                        <h1 align="center"><h:outputText value="#{donationController.donationName}"/></h1>
+
+                        <br/>
+                        <br/>
+
+                        <div class="form-group ">
+                            <label>Description</label>
+                            <!-- <input name="item-amount" type="number" class="form-control"/>-->
+                            <p:inputText
+                                    pt:placeholder="Name" prependId="false"
+                                    requiredMessage="please enter donation name"
+                                    value="#{donationController.donationDescription}"
+                                    class="form-control"
+                                    type="text" required="true"/>
+                        </div>
+
+
+
+                        <div class="form-group ">
+                            <label>WebSite</label>
+                            <!-- <input name="item-amount" type="number" class="form-control"/>-->
+                            <p:inputText
+                                    pt:placeholder="Website" prependId="false"
+                                    value="#{donationController.website}"
+                                    class="form-control"
+                                    type="text" required="false"/>
+                        </div>
+
+
+<!--
+
+                        <div class="form-group">
+
+
+                            <label for="images">Upload Slideshow Images</label>
+
+                            <p:fileUpload id="images"
+                                          fileUploadListener="#{donationController.handleFileUpload}"
+                                          mode="advanced" dragDropSupport="false"
+                                          auto="false"
+                                          update="growl" sizeLimit="7000000" fileLimit="10"
+                                          allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+
+
+
+                        </div>
+
+-->
+
+                        <div class="form-group">
+
+                            <p:commandButton
+                                    styleClass="btn btn-sm btn-default"
+                                    value="Update"
+                                    actionListener="#{donationController.updateTarget}"
+                                    update="edit-form"   process="@form"/>
+
+                        </div>
+
+
+
+
+
+                    </div>
+
+                </div>
+                <div class="col-lg-3"></div>
+
+
+            </div>
+
+
+
+        </h:form>
+
+
+
+    </ui:define>
+
+</ui:composition>

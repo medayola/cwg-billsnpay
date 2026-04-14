@@ -1,0 +1,74 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <f:metadata>
+        <f:viewAction action="#{serviceController.initList}"/>
+
+    </f:metadata>
+
+
+
+    <ui:define name="title">
+        Services
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+        <p:growl id="growl" showDetail="true" />
+
+        <p:dataTable id="billTemplateTable" prependId="false" var="row" value="#{serviceController.services}" rows="10"
+                     paginator="true"
+                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     rowsPerPageTemplate="5,10,15">
+
+            <p:column headerText="Name">
+                <h:outputText value="#{row.name}"/>
+            </p:column>
+
+
+            <p:column headerText="Service Type">
+                <h:outputText value="#{row.serviceType.name}"/>
+            </p:column>
+
+            <p:column headerText="Action">
+                <h:outputLink id="edit-target"
+                              class="btn radius-30 btn-dark btn-sm"
+                              style="color:#fff; margin-left: 10px"
+                              value="/app/service/edit-adhoc-service.srf?id=#{row.id}">
+                    <i class="fa fa-edit"></i>
+                </h:outputLink>
+
+                <p:tooltip id="editToolTipFade" for="edit-target"
+                           value="Edit Service" position="top"/>
+
+
+                <h:outputLink id="view-target"
+                              class="btn radius-30 btn-dark btn-sm"
+                              style="color:#fff; margin-left: 10px"
+                              value="/app/service/view-adhoc-service.srf?id=#{row.id}">
+
+                    <i class="fa fa-eye"></i>
+
+                </h:outputLink>
+
+                <p:tooltip id="viewToolTip" for="view-target"
+                           value="View Service" position="top"/>
+
+            </p:column>
+
+
+
+
+        </p:dataTable>
+
+    </ui:define>
+
+
+</ui:composition>

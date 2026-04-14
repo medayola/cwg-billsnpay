@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="http://ehcache.org/ehcache.xsd"
+         name="CM1"
+         updateCheck="false"
+         maxBytesLocalHeap="16M">
+
+    <!--
+      This is a default configuration, it is re-configured by the CacheConfiguration Spring Bean, using the
+      properties from the resources/config/*.yml files.
+    -->
+
+    <diskStore path="java.io.tmpdir"/>
+
+    <defaultCache
+            eternal="false"
+            overflowToDisk="false"/>
+
+    <!-- app-needle-ehcache-add-entry -->
+    <cache name="com.cwg.billsnpay.domain.Address" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AddressType" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AlertNotification" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppContinent" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppCorrespondenceLanguageType" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppCountry" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppDistrict" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppFilePath" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppGroup" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppGroupRole" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppGroupUser" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppIdentificationType" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppLga" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppPreferredCurrencyType" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppProperty" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppRole" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppStateProvince" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppUser" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppUserAddress" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppUserDetail" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppUserIdentification" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppUserLoginHistory" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppUserTitle" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.AppUserType" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.Bank" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.Bill" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillBreakDownPreference" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillBreakDownPreferenceType" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillCategory" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillCharge" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillItem" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillLineItemChangeHistory" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillNotification" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillPaymentMethodSplitRate" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillTransaction" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.BillType" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.Biller" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.Charge" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.ConsumerBillBreakDownPreference" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.NotificationHistory" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.NotificationJob" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.NotificationType" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.Payment" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.PaymentMethod" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.PaymentStatus" timeToLiveSeconds="3600"></cache>
+    <cache name="com.cwg.billsnpay.domain.ProcessingFeeBurdenBearerType" timeToLiveSeconds="3600"></cache>
+
+</ehcache>

@@ -1,0 +1,129 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+>
+
+
+    <f:metadata>
+        <f:viewAction action="#{serviceReportController.initPendingRequests}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Reports
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+        <h:form id="reportForm" prependId="false">
+
+            <div class="row">
+
+                <div class="main col-md-12">
+
+                    <h1 class="page-title">Pending Service Requests</h1>
+                    <div class="separator-2"></div>
+
+                    <p:growl id="growl" showDetail="true" />
+
+                    <p:commandButton
+                            type="submit"
+                            styleClass="btn btn-sm btn-default"
+                            process="@form" actionListener="#{serviceReportController.processAllBillerPendingServiceRequests}"
+                            value="Requeue Requests"
+                            update="reportForm"/>
+
+
+                    <p:dataTable id="reportTable" prependId="false"
+                                 widgetVar="reportTable"
+                                 var="row" value="#{serviceReportController.foundTransactions}" rows="10"
+                                 paginator="true"
+                                 filteredValue="#{serviceReportController.filteredTransactions}"
+                                 emptyMessage="no bills sent found for this criteria"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15">
+
+                        <f:facet name="header">
+                            <p:outputPanel>
+                                <h:outputText value="Search" />
+                                <p:inputText id="globalFilter" onkeyup="PF('reportTable').filter()"
+                                             style="width:150px" placeholder="Enter keyword"/>
+                            </p:outputPanel>
+                        </f:facet>
+
+
+
+                        <p:column filterBy="#{row.nameOnReciept}" headerText="Consumer Name" filterMatchMode="contains">
+                            <h:outputText value="#{row.nameOnReciept}" />
+                        </p:column>
+
+                        <p:column filterBy="#{row.billName}" headerText="Service Name" filterMatchMode="contains">
+                            <h:outputText value="#{row.billName}" />
+                        </p:column>
+
+
+
+                        <p:column filterBy="#{row.memberUniqueNumber}" headerText="Unique Number"
+                                  filterMatchMode="contains">
+                            <h:outputText value="#{row.memberUniqueNumber}" />
+                        </p:column>
+
+                        <p:column headerText="Bill Reference">
+                            <h:outputText value="#{row.billReference}" />
+                        </p:column>
+
+                        <p:column headerText="Encountered Error">
+                            <h:outputText value="#{row.externalServiceResponseMessage}" />
+                        </p:column>
+
+                        <p:column headerText="Amount Paid">
+                            <h:outputText value="#{row.currencySymbol}"/>
+                            <h:outputText value="#{row.amountPayable}">
+                                <f:convertNumber currencySymbol=""  type="currency" />
+                            </h:outputText>
+
+                        </p:column>
+
+                        <p:column headerText="Date Paid"  filterFunction="#{serviceReportController.filterByDate}"
+                                  filterBy="#{row.datePaid}">
+                            <h:outputText value="#{row.datePaidFormatted}" />
+                            <f:facet name="filter">
+                                <p:calendar  pattern="dd-MM-yyyy" >
+                                    <p:ajax event="dateSelect"  oncomplete="PF('reportTable').filter()"/>
+                                </p:calendar>
+                            </f:facet>
+
+                        </p:column>
+
+<!--
+
+                        <p:column headerText="action">
+
+                            <a  style="color:#fff; margin-left: 10px" class="btn radius-30 btn-dark btn-sm" href="/app/pay/payment-receipt.srf?transactionId=#{row.id}">
+                                <i class="fa fa-file-pdf-o"></i>
+
+                            </a>
+
+
+                        </p:column>
+-->
+
+
+                    </p:dataTable>
+
+                </div>
+
+            </div>
+
+
+        </h:form>
+
+    </ui:define>
+
+
+
+</ui:composition>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Test Template</title>
+
+    <style>
+
+        body{
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div style="width: 100%;">
+
+        <div style="width: 346px !important; float: left; padding: 10px;" >
+
+            <div style="font-weight: bold">
+
+                Customer Name: test post01 <br/><br/>
+                Service Address: <br/><br/>
+                Oshodi , Lagos <br/><br/>
+                Delivery Address: <br/><br/>
+                Bill Date: 22 Jun 2017 <br/>
+                Bill Month: May 2017 <br/>
+
+            </div>
+
+            <div style="border: 5px #a11517 solid !important; ">
+
+                <h3 style="text-align: center;">Customer Details</h3>
+
+                <div style='font-family: "Courier New", Courier, monospace; padding: 10px'>
+                    Account number: 0100020716<br/>
+                    CIN:<br/>
+                    Meter number: 201705170000043<br/>
+                    Tariff Code: R4 <br/>
+                    Old Account number:<br/>
+                    Meter Dials: 8<br/><br/>
+
+                </div>
+
+            </div>
+
+
+            <h4 style="text-align: center; color: #a11517 ;">Thank you for Choosing Ikeja Electric.</h4>
+
+
+            <div>
+
+                <h3 style="text-align: center; color: #a11517 ;">Ways to pay your Bill</h3>
+
+
+                <div>
+                    <span style="font-weight: bold">Pawakad</span> (cash only)<br/>
+                    <span style="font-weight: bold">POS</span> (cash and debit card)<br/>
+                    <span style="font-weight: bold">IE Vouchers/Scratch Cards </span>(Pay by sending<br/>
+                    RCMeterNoPin (prepaid) or RCAccountNoPIN (Postpaid) as<br/>
+                    sms to 20052 or through web - www.iepins.com.ng<br/>
+                    <span style="font-weight: bold">Quickteller</span> - www.quickteller.com (debit cards)<br/>
+                    <span style="font-weight: bold">Baxibox</span> - (cash only)<br/>
+                    <span style="font-weight: bold">Internet Banking</span> - Access, Diamond, Enterprise,<br/>
+                    Fidelity, Skype, FCMB, GTB, Keystone, Union, Wema and<br/>
+                    Zenith Bank<br/>
+                    <span style="font-weight: bold">Vending Cashiers at IE offices</span> (Debit cards)<br/>
+                    <span style="font-weight: bold">IE Website</span> - www.ikejaelectric.com (debit cards)<br/>
+                    <span style="font-weight: bold">Bank Branches</span> - NIBBS (E-bills pay) or Interswitch<br/>
+                    (Paydirect)<br/>
+                    <span style="font-weight: bold">Banks' Mobile Apps</span> - First Bank, Fidelity, UBA,Sterling,<br/>
+                    Keystone, GTBank, FCMB, Union, Zenith and Wema bank<br/>
+                    <span style="font-weight: bold">Dear customer, please ensure you get a confirmation
+                    message or printed receipt when you make payments via
+                        any of the channels to complete your transaction.</span>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div style="width: 346px !important;  float: right;">
+
+        </div>
+
+        <br style="clear:both;"/>
+
+    </div>
+
+</body>
+</html>

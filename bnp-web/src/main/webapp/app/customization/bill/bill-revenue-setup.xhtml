@@ -1,0 +1,224 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+                xmlns:p="http://primefaces.org/ui">
+
+
+
+    <ui:define name="title">
+       Bill Revenue Setup
+    </ui:define>
+
+    <f:metadata>
+        <f:viewAction action="#{billCustomizationController.initReveueSetup}"/>
+    </f:metadata>
+
+    <ui:define name="body">
+
+        <div class="row">
+
+            <div class="main col-md-10">
+
+                <h1 class="page-title"><h:outputText value="#{billCustomizationController.selectedBill.name}"/> </h1>
+                <div class="separator-2"></div>
+
+
+                <h:form id="template-revenue-form">
+
+                    <p:growl id="growl" showDetail="false" />
+
+
+                    <div class="form-group">
+                    <label for="templateName">Template Name</label>
+                    <p:inputText
+                            pt:placeholder="Business Name" prependId="false"
+                            id="templateName"
+                            requiredMessage="Please enter buisness name"
+                            value="#{billCustomizationController.selectedBill.name}"
+                            class="form-control"
+                            disabled="true"
+                            type="text" required="true">
+
+                    </p:inputText>
+                    <p:message for="templateName" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="billerName">Biller Name</label>
+                        <p:inputText
+                                pt:placeholder="Biller Name" prependId="false"
+                                id="billerName"
+                                requiredMessage="Please enter buisness name"
+                                value="#{billCustomizationController.selectedBill.billerName}"
+                                class="form-control"
+                                disabled="true"
+                                type="text" required="true">
+
+                        </p:inputText>
+                        <p:message for="billerName" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="revenueStrategy">Current Revenue Strategy</label>
+                        <p:inputText
+                                pt:placeholder="Biller Name" prependId="false"
+                                id="revenueStrategy"
+                                requiredMessage="revenue strategy"
+                                value="#{billCustomizationController.selectedBill.revenueStrategy}"
+                                class="form-control"
+                                disabled="true"
+                                type="text" required="true">
+
+                        </p:inputText>
+                        <p:message for="revenueStrategy" />
+                    </div>
+
+
+                    <c:if test="#{billCustomizationController.commissionBased eq true }">
+
+                        <div class="form-group">
+                            <label for="commissionPercentage">Current Commission Percentage</label>
+                            <p:inputText
+                                    pt:placeholder="Commission Percentage" prependId="false"
+                                    id="commissionPercentage"
+                                    requiredMessage="Commission percentage"
+                                    value="#{billCustomizationController.selectedBill.commissionPercentage}"
+                                    class="form-control"
+                                    disabled="true"
+                                    type="text" required="true">
+
+                            </p:inputText>
+                            <p:message for="commissionPercentage" />
+                        </div>
+
+                    </c:if>
+
+
+                    <c:if test="#{billCustomizationController.commissionBased eq false }">
+
+                        <div class="form-group">
+                            <label for="convenienceCharge">Convenience Charge</label>
+                            <p:inputText
+                                    pt:placeholder="Biller Name" prependId="false"
+                                    id="convenienceCharge"
+                                    requiredMessage="Convenience Charge"
+                                    value="#{billCustomizationController.selectedBill.convenienceCharge}"
+                                    class="form-control"
+                                    disabled="true"
+                                    type="text" required="true">
+
+                            </p:inputText>
+                            <p:message for="convenienceCharge" />
+                        </div>
+
+                    </c:if>
+
+
+
+                    <c:if test="#{billCustomizationController.discountAvailable eq true }">
+
+                        <div class="form-group">
+                            <label for="applicableDiscount">Applicable Discount Percentage</label>
+                            <p:inputText
+                                    pt:placeholder="Applicable Discount Percentage" prependId="false"
+                                    id="applicableDiscount"
+                                    requiredMessage="Applicable Discount Percentage"
+                                    value="#{billCustomizationController.discount}"
+                                    class="form-control"
+                                    disabled="true"
+                                    type="text" required="true">
+
+                            </p:inputText>
+                            <p:message for="applicableDiscount" />
+                        </div>
+
+
+                    </c:if>
+
+
+                    <h1 class="page-title">New Revenue Setup </h1>
+                    <div class="separator-2"></div>
+
+
+                      <div class="form-group">
+                          <label for="sysRevenueStrategy">Revenue Strategy</label>
+
+                          <p:selectOneMenu id="sysRevenueStrategy"
+                                           required="required" value="#{billCustomizationController.newRevenueType}" styleClass="form-control">
+                              <f:selectItem itemLabel="Select Revenue Strategy" itemValue="" noSelectionOption="true" />
+                              <f:selectItems value="#{billCustomizationController.sysRevenueTypes}" />
+                          </p:selectOneMenu>
+
+                          <p:message for="sysRevenueStrategy" />
+                      </div>
+
+                    <div class="form-group">
+
+                        <label for="revenueAmount">Revenue Amount</label>
+
+                        <p:inputText
+                                pt:placeholder="Revenue Amount" prependId="false"
+                                id="revenueAmount"
+                                requiredMessage="Please enter revenue amount"
+                                value="#{billCustomizationController.revenueAmount}"
+                                class="form-control"
+                                type="amount" required="true"/>
+
+                        <p:message for="revenueAmount" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="discount">Discount in percentage</label>
+
+                        <p:inputText
+                                pt:placeholder="Discount" prependId="false"
+                                id="discount"
+                                requiredMessage="Please enter revenue amount"
+                                value="#{billCustomizationController.discount}"
+                                class="form-control"
+                                type="amount" required="true"/>
+
+                        <p style="font-size: 12px;color: #0c6db7">Note: discount percentage cannot be greater than the set up commision</p>
+
+
+                    </div>
+
+
+
+
+                    <p:commandButton
+                            type="submit"
+                            styleClass="btn btn-sm btn-default"
+                            process="@form" actionListener="#{billCustomizationController.updateRevenueSetup}"
+                            update="template-revenue-form"
+                            complete="alert('finish')"
+                            value="Apply Revenue Setup" />
+
+
+                    <br/><br/>
+
+
+
+
+
+                </h:form>
+
+            </div>
+
+        </div>
+
+
+
+
+    </ui:define>
+
+
+</ui:composition>

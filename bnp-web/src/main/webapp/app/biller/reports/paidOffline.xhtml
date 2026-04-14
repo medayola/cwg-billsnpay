@@ -1,0 +1,117 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <f:metadata>
+        <f:viewParam name="reportType" value="#{billerReportController.reportType}"/>
+        <f:viewAction action="#{billerReportController.getOfflineReportData}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Reports
+    </ui:define>
+
+
+    <ui:define name="body">
+
+        <h:form id="reportForm" prependId="false">
+
+        <div class="row">
+            <!-- main start -->
+            <!-- ================ -->
+            <div class="main col-md-12">
+
+                <h1 class="page-title">Paid Bills</h1>
+                <div class="separator-2"></div>
+
+
+                <p:dataTable id="reportTable" prependId="false"
+                             widgetVar="reportTable"
+                             var="row" value="#{billerReportController.foundTransactions}" rows="10"
+                             paginator="true"
+                             filteredValue="#{billerReportController.filteredTransactions}"
+                             emptyMessage="no bills sent found for this criteria"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15">
+
+                    <f:facet name="header">
+                        <p:outputPanel>
+                            <h:outputText value="Search" />
+                            <p:inputText id="globalFilter" onkeyup="PF('reportTable').filter()"
+                                         style="width:150px" placeholder="Enter keyword"/>
+                        </p:outputPanel>
+                    </f:facet>
+
+
+
+                    <p:column filterBy="#{row.nameOnReciept}" headerText="Consumer Name" filterMatchMode="contains">
+                        <h:outputText value="#{row.nameOnReciept}" />
+                    </p:column>
+
+                    <p:column filterBy="#{row.billName}" headerText="Bill Name" filterMatchMode="contains">
+                        <h:outputText value="#{row.billName}" />
+                    </p:column>
+
+
+
+                    <p:column filterBy="#{row.memberUniqueNumber}" headerText="Unique Number"
+                              filterMatchMode="contains">
+                        <h:outputText value="#{row.memberUniqueNumber}" />
+                    </p:column>
+
+                    <p:column headerText="Bill Reference">
+                        <h:outputText value="#{row.billReference}" />
+                    </p:column>
+
+                    <p:column headerText="Issue Date">
+                        <h:outputText value="#{row.issueDateFormatted}" />
+                    </p:column>
+
+                    <p:column headerText="Amount Paid">
+                        <h:outputText value="#{row.currencySymbol}"/>
+                        <h:outputText value="#{row.amountPayable}">
+                        <f:convertNumber currencySymbol=""  type="currency" />
+                    </h:outputText>
+
+                    </p:column>
+
+                    <p:column headerText="Date Paid"  filterFunction="#{billerReportController.filterByDate}"
+                              filterBy="#{row.datePaid}">
+                        <h:outputText value="#{row.datePaidFormatted}" />
+                        <f:facet name="filter">
+                            <p:calendar  pattern="dd-MM-yyyy" >
+                                <p:ajax event="dateSelect"  oncomplete="PF('reportTable').filter()"/>
+                            </p:calendar>
+                        </f:facet>
+
+                    </p:column>
+
+                </p:dataTable>
+
+                <h3>Export Report to</h3>
+                <h:commandLink style="width: 60px !important;">
+                    <img width="50" style="margin-right: 0px!important; display : inline; " height="50" src="/resources/img/icons/Graphicloads-Filetype-Excel-xls.ico"/>
+                    <p:dataExporter type="xls" target="reportTable" fileName="paid" pageOnly="false"/>
+                </h:commandLink>
+
+                <h:commandLink>
+                    <img width="50" height="50"  style="margin-right: 0px!important; display : inline;" src="/resources/img/icons/Graphicloads-Filetype-Pdf.ico"/>
+                 <!--   <p:graphicImage name="/resources/img/icons/Graphicloads-Filetype-Pdf.ico" />-->
+                    <p:dataExporter type="pdf" target="reportTable" fileName="paid" pageOnly="false" />
+                </h:commandLink>
+
+
+            </div>
+
+         </div>
+
+        </h:form>
+
+
+    </ui:define>
+
+</ui:composition>

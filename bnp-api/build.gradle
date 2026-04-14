@@ -1,0 +1,38 @@
+group 'com.cwg.billsnpay'
+
+apply plugin: 'spring-boot'
+apply plugin: 'application'
+
+
+springBoot {
+    executable = true
+}
+
+bootRun {
+    addResources = true
+}
+
+ext {
+
+    TOMCAT_VERSION = "9.0.0.M1"
+    CAMEL_VERSION = "2.19.0"
+}
+mainClassName = 'com.cwg.billsnpay.ApiServer'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    compile project(":bnp-service")
+    compile('org.springframework.boot:spring-boot-starter')
+    compile "javax.servlet:javax.servlet-api:3.1.0"
+    compile('org.springframework.boot:spring-boot-starter-web')
+    compile('org.springframework.boot:spring-boot-starter-tomcat')
+    compile "javax.ws.rs:jsr311-api:1.1.1"//needed by the api and web
+    compile 'org.springframework.security.oauth:spring-security-oauth2:2.0.8.RELEASE'
+
+
+
+}

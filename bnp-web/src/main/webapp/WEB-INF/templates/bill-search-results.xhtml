@@ -1,0 +1,322 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+        xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+        xmlns:p="http://primefaces.org/ui">
+
+
+    <section class="main-container ">
+
+
+        <p:outputPanel id="search-results">
+        <!-- ================ -->
+            <div class="row">
+                <div class="col-md-2">
+
+                </div>
+
+                <div class="main col-md-8">
+                    <!-- pills start -->
+                    <!-- ================ -->
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-pills" role="tablist">
+                    </ul>
+                    <!-- Tab panes -->
+                    <div class="tab-content clear-style">
+                        <div class="tab-pane active" id="pill-1">
+                            <div class="row masonry-grid-fitrows grid-space-12">
+
+                                <ui:repeat value="#{transactionSearchController.paginator.model}" var="listItem">
+
+                                    <div class="col-md-6 masonry-grid-item">
+                                        <div class="listing-item bordered light-gray-bg mb-20">
+                                            <div class="row grid-space-0">
+                                                <div class="col-sm-6 col-md-4 col-lg-3">
+                                                    <div class="overlay-container">
+                                                        <div style="visibility: hidden;">
+
+                                                            <h:outputText value="#{listItem.bill.biller.appFilePath.billerImagePath}"/>
+
+                                                        </div>
+                                                        <div style="margin-left:10px;">
+                                                            <h:graphicImage   height="30px"
+                                                                             value="#{listItem.bill.biller.appFilePath.billerImagePath}"/>
+                                                        </div>
+                                                      <!--   <a class="overlay-link popup-img-single"
+                                                              href="images/product-1.jpg"><i class="fa fa-search-plus"></i></a>
+               -->
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-sm-6 col-md-8 col-lg-9">
+                                                    <div class="body">
+                                                        <h3 class="margin-clear"><h:outputText value="#{listItem.billName}"/> from (<h:outputText value="#{listItem.bill.biller.name}"/>)</h3>
+                                                        <h4>(<h:outputText value="#{listItem.nameOnReciept}"/>)</h4>
+                                                        <p>
+                                                            <h:outputText value="#{listItem.billReference}"/><br/>
+                                                            <h:outputText value="#{listItem.memberUniqueNumber}"/>
+                                                        </p>
+                                                        <div class="elements-list clearfix">
+                                                            <h3><span class="price"> <h:outputText value="#{listItem.transactionCurrencySymbol}"/>  <h:outputText value="#{listItem.amountPayable}">
+                                                                                            <f:convertNumber currencySymbol=""  type="currency" />
+                                                                                    </h:outputText>
+                                                            </span></h3>
+
+
+
+                                                            <p:commandLink styleClass="btn radius-30 btn-primary btn-sm">
+                                                                <i class="fa fa-eye"></i> View
+                                                                <p:ajax
+                                                                        event="click"
+                                                                        update="@form:detailPanelReal"
+                                                                        listener="#{transactionSearchController.selectTransaction(listItem)}"
+                                                                        oncomplete="openDialog();"></p:ajax>
+                                                            </p:commandLink>
+
+                                                        <!--    <p:commandLink styleClass="btn radius-30 btn-primary btn-sm"
+                                                            actionListener="#{transactionSearchController.selectTransaction(listItem)}"
+                                                                           update="@form:detailPanelReal">
+                                                                <i class="fa fa-eye"></i> View
+
+                                                            </p:commandLink>-->
+
+
+
+                                                            <a id="#{listItem.id}" class="btn radius-30 btn-primary btn-sm" href="/app/pay.srf?billRef=#{listItem.billReference}">
+                                                                <i class="fa fa-credit-card"> </i> Pay
+                                                            </a> </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </ui:repeat>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- pills end -->
+                    <!-- pagination start -->
+                    <c:if test=" #{transactionSearchController.paginator.pages gt 1}">
+
+                        <nav class="text-center">
+                            <ul class="pagination">
+
+                                <li><a href="#" proxyClass="prev_btn" id="prev_visible" aria-label="Previous">
+                                    <i class="fa fa-angle-left"></i></a></li>
+
+                                <li class="active"><a href="#"></a><h:outputText value="#{transactionSearchController.paginator.pageIndex} / #{transactionSearchController.paginator.pages}"/></li>
+
+
+                                <li><a href="#" proxyClass="next_btn" id="next_visible" class="btn btn-white proxyBtn" aria-label="Next"><i class="fa fa-angle-right"></i></a></li>
+                            </ul>
+                        </nav>
+
+                    </c:if>
+
+                    <!-- pagination end -->
+                </div>
+
+                <div class="col-md-2">
+
+                </div>
+            </div>
+       <!-- main end -->
+
+
+    <div class="row">
+        <div style="visibility: hidden;">
+
+            <p:commandButton id="download-invoice" value="Download" ajax="false"
+                             onclick="PrimeFaces.monitorDownload(start, stop);"
+                             icon="ui-icon-arrowthick-1-s">
+                <p:fileDownload value="#{transactionSearchController.invoice}" />
+            </p:commandButton>
+
+
+            <h:commandButton prependId="false"
+                             id="prev_btn" styleClass="prev_btn" value="&lt; prev"
+                             update="search-results"
+                             action="#{transactionSearchController.paginator.prev}"/>
+            <h:outputText value="#{transactionSearchController.paginator.pageIndex} / #{transactionSearchController.paginator.pages}"/>
+            <h:commandButton id="next_btn" prependId="false" styleClass="next_btn"
+                             value="next &gt;"
+                             action="#{transactionSearchController.paginator.next}"/>
+            <h:inputHidden  value="#{transactionSearchController.paginator.pageIndex}"/>
+        </div>
+
+        <p:dialog modal="true" widgetVar="downloadDialog" header="Status" draggable="false" closable="false" resizable="false">
+            <p:graphicImage name="/demo/images/ajaxloadingbar.gif" />
+        </p:dialog>
+
+
+        <div class="text-center" style="margin-top: 40px;">
+            <div class="btn-group">
+
+
+                <script>
+                    function downloadInvoice(){
+                        console.log("invoice will download");
+                        $("button#quick-bill-form\\:download-invoice").click();
+                    }
+
+                    function start() {
+                        PF('downloadDialog').show();
+                    }
+
+                    function stop() {
+                        PF('downloadDialog').hide();
+                    }
+
+
+                    $(document).ready(function(){
+
+                        $("button.proxyBtn").click(function(){
+                            var proxyClass = $(this).attr("proxyClass");
+                            console.log("this is the selected proxyId : " + proxyClass);
+                            $("input."+proxyClass).click();
+                        });
+
+                    });
+
+                </script>
+
+                <!--<button proxyClass="prev_btn" id="prev_visible"-->
+                        <!--class="btn btn-white proxyBtn" type="button">-->
+                    <!--<i class="fa fa-chevron-left"></i></button>-->
+
+
+                <!--<button class="btn btn-white">1</button>-->
+               <!--&lt;!&ndash; <button class="btn btn-white  active">2</button>-->
+                <!--<button class="btn btn-white">3</button>-->
+                <!--<button class="btn btn-white">4</button>-->
+                <!--<button class="btn btn-white">5</button>-->
+                <!--<button class="btn btn-white">6</button>-->
+                <!--<button class="btn btn-white">7</button>&ndash;&gt;-->
+                <!--<button proxyClass="next_btn" id="next_visible" class="btn btn-white proxyBtn" type="button"><i class="fa fa-chevron-right"></i> </button>-->
+
+
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+                <script>
+                    function openDialog(){
+
+                        $("a#viewDetailsModal").click();
+                    }
+                </script>
+                <a data-toggle="modal" data-target="#myModal" id="viewDetailsModal" href="#"
+                   style="display:none; margin-left: 10px"
+                   class="btn radius-30 btn-primary btn-sm">
+                    <i class="fa fa-file-excel-o"></i> View
+                </a>
+
+
+
+                <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+                    <p:outputPanel id="detailPanelReal">
+
+                        <div class="modal-dialog">
+
+                            <div class="modal-content">
+
+                                <div class="modal-header">
+
+                                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                            <i class="fa fa-times"></i>
+                                </span><span class="sr-only">Close</span></button>
+                                    <h4 class="modal-title" id="myModalLabel">Details</h4>
+
+                                </div>
+
+                                <div class="modal-body">
+
+                                    <h2>Bill breakdown</h2>
+
+                                    <p:dataTable id="searchResults"
+                                                 var="row"
+                                                 value="#{transactionSearchController.selectedWrapper.customBillDto.customBillItemDtos}" rows="10"
+                                                 paginator="false"
+                                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                                 rowsPerPageTemplate="5,10,15">
+
+                                        <p:column headerText="Name">
+                                          <h:outputText value="#{row.name}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Description">
+                                            <h:outputText value="#{row.description}" />
+                                        </p:column>
+
+                                        <p:column headerText="Amount">
+                                            <h:outputText value="#{transactionSearchController.selectedWrapper.transactionCurrencySymbol}"/>   <h:outputText value="#{row.amount}">
+
+                                            <f:convertNumber currencySymbol=""  type="currency" />
+                                                </h:outputText>
+                                        </p:column>
+
+
+                                    </p:dataTable>
+
+
+
+
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-sm btn-dark"
+                                            id="closeModal"
+                                            data-dismiss="modal">Close</button>
+
+                                <!--    <a class="btn radius-30 btn-primary btn-sm" href="/app/pay.srf?billRef=#{row.billReference}">
+                                        <i class="fa fa-credit-card"> </i> Pay
+                                    </a>
+
+                                    <button id="send-bills-btn"
+                                            type="button" class="btn btn-sm btn-default">Pay</button>
+-->
+                                    <!--   <script>
+
+                                           function uploadNow(){
+                                               $("button#uploadResultBillForm\\:uploadBtn").click();
+                                           }
+
+                                       </script>-->
+
+
+
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </p:outputPanel>
+
+
+                </div>
+
+
+
+
+
+
+
+
+    </p:outputPanel>
+
+
+    </section>
+
+</ui:composition>

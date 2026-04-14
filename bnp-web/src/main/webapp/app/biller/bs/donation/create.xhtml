@@ -1,0 +1,100 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+>
+
+
+
+    <ui:define name="title">
+        Set Up New Donation
+    </ui:define>
+
+    <ui:define name="body">
+
+        <h:form id="create-donation-form" prependId="false">
+
+            <p:growl id="growl" showDetail="true" />
+
+            <p:messages id="donationErrors" showDetail="true" autoUpdate="true" closable="true" />
+
+
+            <div class="row" style="margin-top: 20px;">
+
+                <div class="col-lg-3"></div>
+                <div class="col-lg-6">
+
+                    <div class="ibox-content">
+                        <h1 align="center">Set Up New Donation</h1>
+                        <div style="width: 100%"></div>
+
+
+                        <div class="form-group ">
+                            <label>Name</label>
+                            <!-- <input name="item-amount" type="number" class="form-control"/>-->
+                            <p:inputText
+                                    pt:placeholder="Name" prependId="false"
+                                    requiredMessage="please enter donation name"
+                                    value="#{donationController.donationName}"
+                                    class="form-control"
+                                    type="text" required="true"/>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <p:inputText
+                                    pt:placeholder="Description"
+                                    prependId="false"
+                                    requiredMessage="please enter description"
+                                    value="#{donationController.donationDescription}"
+                                    class="form-control"
+                                    type="text" required="true"/>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Homepage</label>
+                            <p:inputText
+                                    pt:placeholder="Homepage"
+                                    prependId="false"
+                                    requiredMessage="Please enter donation url"
+                                    value="#{donationController.url}"
+                                    class="form-control"
+                                    type="text" required="true"/>
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <p:commandButton
+                                    styleClass="btn btn-sm btn-default"
+                                    value="Finish"
+                                    actionListener="#{donationController.createNewDonation}"
+                                          update="create-donation-form"   process="@form"/>
+
+                        </div>
+
+
+
+
+                    </div>
+
+
+
+                </div>
+
+            </div>
+            <div class="col-lg-3"></div>
+
+
+        </h:form>
+
+
+    </ui:define>
+
+
+
+</ui:composition>

@@ -1,0 +1,57 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
+
+
+
+    <ui:define name="title">
+        Manage Users
+    </ui:define>
+
+
+    <ui:define name="body">
+
+        <div class="row ">
+
+        <div class="main col-md-12">
+
+            <!-- page-title start -->
+            <!-- ================ -->
+            <h1  class="page-title">Manage Users </h1>
+            <div class="separator-2"></div>
+            <!-- page-title end -->
+
+            <br/>
+
+            <a href="/app/admin/user/admin/list.srf">
+                <div class="col-md-3 col-xs-6 text-center">
+                    <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                        <span class="icon without-bg text-center"><i class="text-default fa fa-users"></i></span>
+                        <h3>Admin Users<br/></h3>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="/app/admin/user/biller/list.srf">
+                <div class="col-md-3 col-xs-6 text-center">
+                    <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                        <span class="icon without-bg text-center"><i class="text-default fa fa-users"></i></span>
+                        <h3>Billers<br/></h3>
+                    </div>
+                </div>
+
+            </a>
+
+
+
+
+        </div>
+
+        </div>
+
+    </ui:define>
+
+
+</ui:composition>

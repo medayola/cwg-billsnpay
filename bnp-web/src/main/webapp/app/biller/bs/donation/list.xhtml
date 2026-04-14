@@ -1,0 +1,353 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+>
+
+
+    <f:metadata>
+        <f:viewAction action="#{donationController.initDonationsController}"/>
+
+    </f:metadata>
+
+
+    <ui:define name="title">
+        Donations
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+
+
+            <div class="row">
+
+                <!-- main start -->
+                <!-- ================ -->
+                <div class="main col-md-9 col-lg-offset-1 col-md-push-2 col-lg-push-1">
+
+                    <!-- page-title start -->
+                    <!-- ================ -->
+                    <h1 class="page-title">Donation Targets</h1>
+                    <div class="separator-2"></div>
+
+
+                    <h:form>
+
+                    <p:growl id="growl" showDetail="true" />
+
+                    <p:dataTable id="billTemplateTable" prependId="false" var="row" value="#{donationController.foundDonations}" rows="10"
+                                 paginator="true"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15">
+
+                        <p:column headerText="Name">
+                            <h:outputText value="#{row.name}" />
+                        </p:column>
+
+                        <p:column headerText="Description">
+                           <h:outputText value="#{row.description}"/>
+                        </p:column>
+
+                        <p:column headerText="Amount Donated">
+                            <h:outputText value="#{row.currencySymbol}"/>
+                             <h:outputText value="#{row.formattedTotalAmountCollected}"/>
+                        </p:column>
+
+                        <p:column headerText="Action">
+                            <h:outputLink id="view-bd"
+                                          class="btn radius-30 btn-dark btn-sm"
+                                          style="color:#fff; margin-left: 10px"
+                                          value="/app/biller/bs/donation/contribution-breakdown.srf?targetId=#{row.billId}">
+                                <i class="fa fa-eye"></i>
+                            </h:outputLink>
+
+                            <p:tooltip id="toolTipFade" for="view-bd"
+                                       value="View Breakdown" position="top"/>
+
+
+                            <h:outputLink id="edit-target"
+                                          class="btn radius-30 btn-dark btn-sm"
+                                          style="color:#fff; margin-left: 10px"
+                                          value="/app/biller/bs/donation/edit.srf?id=#{row.billId}">
+                                <i class="fa fa-edit"></i>
+                            </h:outputLink>
+
+                            <p:tooltip id="editToolTipFade" for="edit-target"
+                                       value="Edit Target" position="top"/>
+
+                            <h:outputLink id="share-btn"
+                                          class="btn radius-30 btn-dark btn-sm"
+                                          value="#"
+                                          style="color:#fff; margin-left: 10px">
+                                <p:ajax event="click" oncomplete="toggleShareModal()"
+                                        update=":create-share-link:create-panel :create-share-link:generateBtn :create-share-link:shared-link-panel"
+                                        listener="#{donationController.initGenerateShareBtn(row.billId)}"/>
+                                <i class="fa fa-share-alt"></i>
+
+                            </h:outputLink>
+
+                            <script>
+
+
+                               function toggleShareModal() {
+                                   $("a#share-modal-btn").click();
+                               }
+
+                            </script>
+
+
+
+                            <p:tooltip id="toolTipFade2" for="share-btn"
+                                       value="Generate Share Code" position="top"/>
+
+                        </p:column>
+
+                    </p:dataTable>
+
+                    <p:dialog modal="true" widgetVar="statusDialog" header="Status" draggable="false" closable="false" resizable="false">
+                        <p:graphicImage name="/demo/images/ajaxloadingbar.gif" />
+                    </p:dialog>
+
+                    </h:form>
+
+
+
+                </div>
+                <!-- main end -->
+
+                <!-- sidebar start -->
+                <!-- ================ -->
+                <aside class="col-md-2 col-lg-2 col-md-pull-9 col-lg-pull-10">
+                    <div class="sidebar">
+                        <div class="block clearfix">
+                            <nav>
+                                <ul class="nav nav-stacked">
+                                    <li>
+                                        <h:outputLink id="new" value="/app/biller/bs/donation/create.srf">
+                                            <span class="icon default-bg circle"><i class="fa fa-plus"></i></span>
+                                        </h:outputLink>
+                                        <p:tooltip id="tool"
+                                                   for="new" value="Create new Donation" position="right"/>
+
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </aside>
+                <!-- sidebar end -->
+
+            </div>
+
+            <a href="#" id="share-modal-btn" style="display: none"
+               data-toggle="modal" data-target="#myModal">t</a>
+
+
+            <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+                <h:form id="create-share-link">
+
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+                                    <h4 class="modal-title" id="myModalLabel">Generate Share Link</h4>
+                                </div>
+
+                                <div class="modal-body">
+
+                                    <p:outputPanel id="create-panel"
+                                                   rendered="#{donationController.showGeneratedSharedLinks eq false}">
+                                        <h2>Generate Share Link</h2>
+                                        <div class="form-group">
+                                            <label for="websiteUrl">Website URL</label>
+                                            <p:inputText
+                                                    pt:placeholder="Website" prependId="false"
+                                                    id="websiteUrl"
+                                                    requiredMessage="required"
+                                                    value="#{donationController.shareUrl}"
+                                                    class="form-control"
+                                                    type="text" required="false">
+
+                                            </p:inputText>
+                                            <p:message for="websiteUrl" />
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="button-name">Button Name</label>
+                                            <p:inputText
+                                                    pt:placeholder="Button Name" prependId="false"
+                                                    id="button-name"
+                                                    requiredMessage="required"
+                                                    value="#{donationController.sharedButtonText}"
+                                                    class="form-control"
+                                                    type="text" required="false">
+
+                                            </p:inputText>
+                                            <p:message for="button-name" />
+                                        </div>
+
+
+                                    </p:outputPanel>
+
+                                    <p:outputPanel id="shared-link-panel"
+                                                   rendered="#{donationController.showGeneratedSharedLinks eq true}">
+
+
+
+
+                                    <p>To Install the share button on your page, please follow the following instructions</p>
+
+                                    <h2>HTML</h2>
+                                    <p>1. Copy the following code snippet to your html header section, the plugin requires jquery to function</p>
+
+                                    <pre class="prettyprint">
+
+
+                                        <h:outputText value="#{donationController.shareScript}"/>
+                                    </pre>
+
+                                        <h4>Button</h4>
+                                    <p>2. Copy the following button html button snippet to desired location</p>
+
+                                    <pre class="prettyprint">
+
+                                        <h:outputText value="#{donationController.generatedShareBtn}"/>
+                                    </pre>
+
+                                   <p>Or Use the following button for all targets</p>
+
+                                   <pre class="prettyprint">
+
+                                        <h:outputText value="#{donationController.generatedShareBtnAllTargets}"/>
+                                    </pre>
+
+                                     <h4>Direct link</h4>
+                                        <pre class="prettyprint">
+                                             <h:outputText value="#{donationController.anchorShareLink}"/>
+
+                                        </pre>
+
+                                        <br/><br/>
+                                        <h4>QR Code</h4>
+
+                                        <div style="position: relative; margin-right: auto; margin-left: auto;">
+                                            <h:graphicImage value="#{donationController.qrCode}" />
+                                        </div>
+
+
+                                        <p>Or Use the following links for all targets</p>
+
+
+                                         <pre class="prettyprint">
+                                             <h:outputText value="#{donationController.anchorShareLinkAll}"/>
+
+                                        </pre>
+
+                                        <br/><br/>
+
+                                        <h4>QR Code All Targets</h4>
+
+                                        <div style="position: relative; margin-right: auto; margin-left: auto;">
+                                            <h:graphicImage value="#{donationController.qrCodeAll}" />
+                                        </div>
+
+
+                                    </p:outputPanel>
+
+                                </div>
+
+                                <p:growl id="growl" showDetail="true" />
+
+                                <div class="modal-footer">
+
+                                    <script>
+                                        function updatePrettifyCode(){
+                                            console.log("remove all the pretty printed code");
+
+                                            $("pre.prettyprint").removeClass("prettyprinted");
+
+                                            console.log("re init the pretty print");
+                                            prettyPrint();
+                                        }
+                                    </script>
+                                    <p:commandButton
+                                            rendered="#{donationController.showGeneratedSharedLinks eq false}"
+                                            id="generateBtn"
+                                            type="submit"
+                                            styleClass="btn btn-sm btn-default"
+                                            process="@form"
+                                            actionListener="#{donationController.generateShareUrl}"
+                                            update="create-share-link"
+                                            value="Generate" />
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                </h:form>
+
+
+            </div>
+
+
+
+
+
+
+
+
+    </ui:define>
+
+    <ui:define name="custom-includes">
+
+        <script src="https://cdn.rawgit.com/google/code-prettify/master/loader/prettify.js"></script>
+
+        <style>
+            /* desert scheme ported from vim to google prettify */
+            pre.prettyprint { display: block; background-color: #333 }
+            pre .nocode { background-color: none; color: #000 }
+            pre .str { color: #ffa0a0 !important; } /* string  - pink */
+            pre .kwd { color: #f0e68c !important;; font-weight: bold }
+            pre .com { color: #87ceeb !important; } /* comment - skyblue */
+            pre .typ { color: #98fb98 !important; } /* type    - lightgreen */
+            pre .lit { color: #cd5c5c !important;} /* literal - darkred */
+            pre .pun { color: #fff !important;}    /* punctuation */
+            pre .pln { color: #fff !important;}    /* plaintext */
+            pre .tag { color: #f0e68c !important;; font-weight: bold !important;} /* html/xml tag    - lightyellow */
+            pre .atn { color: #bdb76b !important;; font-weight: bold !important;} /* attribute name  - khaki */
+            pre .atv { color: #ffa0a0 !important;} /* attribute value - pink */
+            pre .dec { color: #98fb98 !important;} /* decimal         - lightgreen */
+
+            /* Specify class=linenums on a pre to get line numbering */
+            ol.linenums { margin-top: 0; margin-bottom: 0; color: #AEAEAE } /* IE indents via margin-left */
+            li.L0,li.L1,li.L2,li.L3,li.L5,li.L6,li.L7,li.L8 { list-style-type: none }
+            /* Alternate shading for lines */
+            li.L1,li.L3,li.L5,li.L7,li.L9 { }
+
+            @media print {
+                pre.prettyprint { background-color: none }
+                pre .str, code .str { color: #060 !important; }
+                pre .kwd, code .kwd { color: #006 !important; font-weight: bold !important;}
+                pre .com, code .com { color: #600 !important; font-style: italic !important;}
+                pre .typ, code .typ { color: #404; font-weight: bold }
+                pre .lit, code .lit { color: #044 }
+                pre .pun, code .pun { color: #440 }
+                pre .pln, code .pln { color: #000 }
+                pre .tag, code .tag { color: #006; font-weight: bold }
+                pre .atn, code .atn { color: #404 }
+                pre .atv, code .atv { color: #060 }
+            }
+        </style>
+    </ui:define>
+
+
+</ui:composition>

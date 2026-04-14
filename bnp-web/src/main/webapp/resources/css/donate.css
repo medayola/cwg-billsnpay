@@ -1,0 +1,184 @@
+.bnp-donate-plugin{
+    font-family: "Roboto", sans-serif !important;
+    font-size: 15px;
+    line-height: 1.4666666667;
+    color: #777777;
+}
+
+
+
+.bnp-donate-plugin form label, .bnp-donate-plugin .radio label, .bnp-donate-plugin .checkbox label {
+    font-weight: 300;
+}
+
+.bnp-donate-plugin label {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+
+.bnp-donate-plugin h3 {
+    font-size: 24px;
+}
+.bnp-donate-plugin h1, .bnp-donate-plugin h2,.bnp-donate-plugin h3,.bnp-donate-plugin h4,.bnp-donate-plugin h5,
+.bnp-donate-plugin h6 {
+    color: #333333;
+    line-height: 1.2;
+}
+.bnp-donate-plugin h1, .bnp-donate-plugin h2,.bnp-donate-plugin h3,.bnp-donate-plugin h4,
+.bnp-donate-plugin h5,.bnp-donate-plugin h6,.bnp-donate-plugin .navbar .navbar-nav {
+    font-family: "Raleway", sans-serif !important;
+}
+
+.bnp-donate-plugin h3,.bnp-donate-plugin .h3 {
+    font-size: 24px;
+}
+
+.bnp-donate-plugin h1,.bnp-donate-plugin .h1,.bnp-donate-plugin h2,.bnp-donate-plugin .h2,.bnp-donate-plugin h3,
+.bnp-donate-plugin .h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.bnp-donate-plugin h1,.bnp-donate-plugin h2,.bnp-donate-plugin h3,.bnp-donate-plugin h4,
+.bnp-donate-plugin h5,.bnp-donate-plugin h6,.bnp-donate-plugin .h1,.bnp-donate-plugin .h2,
+.bnp-donate-plugin .h3,.bnp-donate-plugin .h4,.bnp-donate-plugin .h5,.bnp-donate-plugin .h6 {
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.1;
+    color: inherit;
+}
+
+.bnp-donate-plugin * {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.bnp-donate-plugin h3 {
+    display: block;
+    font-size: 1.17em;
+    -webkit-margin-before: 1em;
+    -webkit-margin-after: 1em;
+    -webkit-margin-start: 0px;
+    -webkit-margin-end: 0px;
+    font-weight: bold;
+}
+
+
+.bnp-donate-plugin .form-control {
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+    background: #ffffff;
+    height: 40px;
+    padding-right: 30px;
+    border-color: #e1e1e1;
+    color: #777777;
+    position: relative;
+    -webkit-appearance: none;
+    -webkit-box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075);
+}
+
+.bnp-donate-plugin .form-control {
+    display: block;
+    width: 100%;
+    height: 34px;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #555;
+    background-color: #fff;
+    background-image: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+    -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+    -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+    transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+}
+
+
+
+
+.bnp-donation-btn {
+    padding: .3em 1em;
+}
+
+.bnp-donation-btn {
+    display: block;
+    line-height: normal;
+}
+
+.bnp-donation-btn{
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.bnp-donation-btn {
+    color: #fff;
+    background-color: #5cb85c;
+    border-color: #4cae4c;
+}
+
+
+.bnp-donation-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.42857143;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+
+.bnp-donation-btn  {
+    display: inline-block;
+    position: relative;
+    padding: 0;
+    margin-right: .1em;
+    text-decoration: none!important;
+    cursor: pointer;
+    text-align: center;
+    zoom: 1;
+    overflow: visible;
+}
+
+.bnp-donation-btn:active:hover {
+    color: #fff;
+    background-color: #398439;
+    border-color: #255625;
+}
+
+.bnp-donation-btn:active {
+    background-image: none;
+}
+.bnp-donation-btn:active{
+    color: #fff;
+    background-color: #449d44;
+    border-color: #398439;
+}
+
+.bnp-donation-btn:hover {
+    color: #fff;
+    background-color: #449d44;
+    border-color: #398439;
+}

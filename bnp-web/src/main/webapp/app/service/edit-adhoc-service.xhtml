@@ -1,0 +1,413 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <ui:define name="title">
+        Edit Adhoc Service
+    </ui:define>
+
+    <f:metadata>
+        <f:viewParam name="id" value="#{serviceController.serviceId}"/>
+        <f:viewAction action="#{serviceController.initEdit}"/>
+    </f:metadata>
+
+    <ui:define name="body">
+
+        <div class="row">
+
+        <div class="main col-md-2">
+        </div>
+
+        <div class="main col-md-8">
+
+            <h1 class="page-title"><h:outputText value="#{serviceController.service.name}"/>
+            </h1>
+            <div class="separator-2"></div>
+
+            <br/><br/>
+
+            <h2>Service Configuration</h2>
+            <div class="separator-2"></div>
+
+
+
+            <p:growl id="growl" showDetail="false" />
+
+            <h:form id="form" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="serviceName">Service Name</label>
+                <p:inputText
+                        pt:placeholder="Service Name" prependId="false"
+                        id="serviceName"
+                        requiredMessage="Please enter service name"
+                        value="#{serviceController.service.name}"
+                        class="form-control"
+                        type="text" required="true">
+
+                </p:inputText>
+                <p:message for="serviceName" />
+            </div>
+
+
+            <div class="form-group">
+                <label for="serviceDescription">Service Description</label>
+                <p:inputText
+                        pt:placeholder="Service Description" prependId="false"
+                        id="serviceDescription"
+                        requiredMessage="please enter the service description"
+                        value="#{serviceController.service.description}"
+                        class="form-control"
+                        type="text" required="true">
+
+                </p:inputText>
+                <p:message for="serviceDescription" />
+            </div>
+
+
+
+            <div class="form-group">
+                <label for="serviceName">User Identifier</label>
+                <p:inputText
+                        pt:placeholder="for e.g: Phone Number" prependId="false"
+                        id="serviceIdentifierName"
+                        requiredMessage="Please enter user identifier"
+                        value="#{serviceController.service.serviceIdentifierName}"
+                        class="form-control"
+                        type="text" required="true">
+
+                </p:inputText>
+                <p style="font-size: 12px;color: #0c6db7">The field to be used to identify your customer, e.g if integrating to a power token generator, value of this field will be "Meter Number" as this is the required key to generate the token</p>
+
+                <p:message for="serviceIdentifierName" />
+            </div>
+
+
+                <div class="form-group">
+                    <label for="serviceInputSchemeId">Input Scheme</label>
+                    <p:selectOneMenu id="serviceInputSchemeId" styleClass="form-control"
+                                     value="#{serviceController.selectedInputSchemeId}">
+                        <f:selectItems value="#{serviceController.foundServiceInputTypes}" />
+                        <p:ajax listener="#{serviceController.validateInputType}" update="preset-wrapper"/>
+                    </p:selectOneMenu>
+
+                    <p style="font-size: 12px;color: #0c6db7">
+                        Variable: user enters amount , Fixed: user selects from predefined amounts</p>
+
+
+                </div>
+
+
+                <p:outputPanel id="preset-wrapper">
+
+                    <p:outputPanel id="outputed-amounts" rendered="#{serviceController.showPresetInput eq true}">
+
+                        <div class="form-group">
+
+                            <label for="serviceInputSchemeId">Define Predefined Inputs</label>
+
+                            <div class="separator-2"></div>
+
+
+                            <ui:repeat varStatus="test" value="#{serviceController.predefinedInputDtos}" var="dto">
+
+                                <div class="row" style="font-size: 14px;color: #0b5189">
+
+                                    <div class="col-md-8">
+                                        #{test.index + 1}. <span style="font-size: 12px;color: #7920b7">Amount: </span> ₦ <h:outputText value="#{dto.amount}">
+                                        <f:convertNumber pattern="#,###.00" />
+                                    </h:outputText> | <span style="font-size: 12px;color: #7920b7"> Description:</span> #{dto.amountDescription}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p:commandLink
+                                                style="color: #ff3a28;"
+                                                id="remove"
+                                                actionListener="#{serviceController.removePresetAmount(dto)}"
+                                                process="@this"
+                                                update="form:preset-wrapper">
+                                            remove
+                                        </p:commandLink>
+                                    </div>
+                                </div>
+
+                            </ui:repeat>
+
+
+
+                            <div class="row">
+
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+
+                                        <label for="definedAmount">Preset Amount (₦)</label>
+
+                                        <p:inputText
+                                                pt:placeholder="Amount" prependId="false"
+                                                id="definedAmount"
+                                                value="#{serviceController.definedAmount}"
+                                                class="form-control"
+                                                type="text" required="false">
+
+                                        </p:inputText>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-8">
+
+                                    <div class="form-group">
+
+                                        <label for="definedAmountDescription">Preset Description</label>
+
+                                        <p:inputText
+                                                pt:placeholder="Description" prependId="false"
+                                                id="definedAmountDescription"
+                                                value="#{serviceController.definedAmountDescription}"
+                                                class="form-control"
+                                                type="text" required="false">
+
+                                        </p:inputText>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-2" style="height:100%">
+
+                                    <div class="form-group">
+
+                                        <p:commandButton
+                                                type="submit"
+                                                styleClass="btn btn-sm btn-success"
+                                                actionListener="#{serviceController.addPresetAmount}"
+                                                process="@this definedAmount definedAmountDescription"
+                                                update="growl form:preset-wrapper"
+                                                value="Add Preset" />
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="separator-2"></div>
+
+
+
+
+                        </div>
+
+                    </p:outputPanel>
+
+
+                </p:outputPanel>
+
+
+
+
+
+
+
+                <div class="form-group">
+                <label for="minimumAmount">Minimum Allowed Amount</label>
+                <p:inputText
+                        pt:placeholder="minumum allowed amount" prependId="false"
+                        id="minimumAmount"
+                        requiredMessage="Please enter minimum allowed amount"
+                        value="#{serviceController.service.minimumAmount}"
+                        class="form-control"
+                        type="text" required="true">
+
+                </p:inputText>
+                <p style="font-size: 12px;color: #0c6db7">minimum payment amount allowed on service, if set to 0 this field will not be validated</p>
+
+                <p:message for="minimumAmount" />
+            </div>
+
+            <div class="form-group">
+                <label for="maximumAmount">Maximum Allowed Amount</label>
+                <p:inputText
+                        pt:placeholder="minumum allowed amount" prependId="false"
+                        id="maximumAmount"
+                        requiredMessage="Please enter maximum allowed amount"
+                        value="#{serviceController.service.maximumAmount}"
+                        class="form-control"
+                        type="text" required="true">
+
+                </p:inputText>
+                <p style="font-size: 12px;color: #0c6db7">maximum allowed payment amount if set to 0, this field will not be validated</p>
+                <p:message for="maximumAmount" />
+            </div>
+
+
+                <br/><br/>
+                <h2>Service Integration</h2>
+                <div class="separator-2"></div>
+
+
+            <div class="form-group">
+                <label for="validationUrl">Service Validation URL</label>
+                <p:inputText
+                        pt:placeholder="http://..." prependId="false"
+                        id="validationUrl"
+                        requiredMessage="Please enter service validation url "
+                        value="#{serviceController.service.validationUrl}"
+                        class="form-control"
+                        type="text" required="true">
+
+                </p:inputText>
+                <p style="font-size: 12px;color: #0c6db7"><span style="color: #ff0000;">Required*</span> api for user identifier validation</p>
+                <p:message for="validationUrl" />
+            </div>
+
+            <div class="form-group">
+                <label for="validationUrl">Callback URL</label>
+                <p:inputText
+                        pt:placeholder="http://..." prependId="false"
+                        id="callbackUrl"
+                        value="#{serviceController.service.callBackUrl}"
+                        class="form-control"
+                        type="text" required="true">
+
+                </p:inputText>
+                <p style="font-size: 12px;color: #0c6db7"> Successful callback api url, if left blank a manual
+                    receipt will have to be generated for your customers</p>
+                <p:message for="callbackUrl" />
+            </div>
+
+
+                <div class="form-group">
+                    <label for="checkStatusUrl">Check Status URL</label>
+                    <p:inputText
+                            pt:placeholder="http://..." prependId="false"
+                            id="checkStatusUrl"
+                            value="#{serviceController.service.checkStatusUrl}"
+                            class="form-control"
+                            type="text" required="true">
+
+                    </p:inputText>
+                    <p style="font-size: 12px;color: #0c6db7">Check Status api URL used to get service status</p>
+                    <p:message for="checkStatusUrl" />
+                </div>
+
+
+                <div class="form-group">
+                    <label for="toggleStatusUrl">Toggle Status URL</label>
+                    <p:inputText
+                            pt:placeholder="http://..." prependId="false"
+                            id="toggleStatusUrl"
+                            value="#{serviceController.service.remoteControlUrl}"
+                            class="form-control"
+                            type="text" required="false">
+
+                    </p:inputText>
+                    <p style="font-size: 12px;color: #0c6db7">Toggle Status url used to enable remote control service with billsnpay UI please leave as default if note supported</p>
+                    <p:message for="toggleStatusUrl" />
+                </div>
+
+
+
+
+
+                <div class="form-group">
+
+                    <label for="clientId">Client ID</label>
+
+                    <p:inputText
+                            prependId="false"
+                            id="clientId"
+                            value="#{serviceController.service.serviceClientID}"
+                            class="form-control"
+                            disabled="true"
+                            type="text" required="true"/>
+
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="clientSecret">Client Secret</label>
+
+                    <p:inputText
+                            prependId="false"
+                            id="clientSecret"
+                            value="#{serviceController.service.serverGeneratedKey}"
+                            class="form-control"
+                            disabled="true"
+                            type="text" required="true"/>
+
+
+                </div>
+
+             <!--   <div class="form-group">
+
+
+                    <h:panelGrid columns="2" style="margin-bottom:10px" cellpadding="5">
+                        <h:outputText style="margin-right: 2px;" value="Show Advanced Settings : " />
+                        <p:selectBooleanCheckbox value="#{serviceController.showAdvancedSettings}">
+                            <p:ajax update="advancedSettingsPanel" />
+                        </p:selectBooleanCheckbox>
+
+                    </h:panelGrid>
+
+
+                </div>
+
+-->
+
+
+
+                <br/><br/>
+                <h2>Customization</h2>
+                <div class="separator-2"></div>
+
+
+                <div class="form-group">
+
+
+                    <label for="logo">Upload service Icon</label>
+
+                    <p:fileUpload id="logo" fileUploadListener="#{serviceController.handleFileUpload}"
+                                  mode="advanced" dragDropSupport="false"
+                                  auto="true"
+                                  update="growl" sizeLimit="1000000" fileLimit="1"
+                                  allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+
+
+                </div>
+
+                <p:commandButton
+                        type="submit"
+                        styleClass="btn btn-sm btn-default"
+                        process="@form" actionListener="#{serviceController.updateService}"
+                        update="growl form"
+                        value="Update" />
+
+
+
+
+            </h:form>
+
+        </div>
+
+
+         <div class="main col-md-2">
+         </div>
+
+
+        </div>
+
+
+    </ui:define>
+
+
+</ui:composition>

@@ -1,0 +1,11 @@
+rootProject.name = 'bills-and-pay'
+include 'bnp-web'
+include 'app-uaa-server'
+include 'bnp-core'
+include 'bnp-service'
+include 'bnp-repository'
+include 'app-notification-server'
+include 'app-settlement-server'
+include 'bnp-camel-core'
+include 'bnp-api'
+

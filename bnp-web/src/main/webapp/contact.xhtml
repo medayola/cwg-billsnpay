@@ -1,0 +1,239 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+    <ui:define name="title">
+        Contact Us
+    </ui:define>
+
+    <ui:define name="container-overload">
+
+
+
+        <style>
+            body {
+                color: #777777 !important;
+            }
+
+            .dark-translucent-bg, .dark-translucent-bg h1, .dark-translucent-bg h2, .dark-translucent-bg h3, .dark-translucent-bg h4, .dark-translucent-bg h5, .dark-translucent-bg h6 {
+                color: #4B4B4B;
+            }
+
+        </style>
+        <div class="contactus-form">
+        <h:form id="contactus-form" prependId="false" class="margin-clear" role="form" novalidate="novalidate">
+
+        <p:growl id="growl" showDetail="false" />
+
+        <p:messages id="contactusErrors" showDetail="false" autoUpdate="true" closable="true" />
+
+        <div class="main-container dark-translucent-bg" style="background-image:url('/resources/img/testbg.jpg');">
+      <!--  <div class="container" style="background-color: white; width: 30%; border-radius: 5px;">-->
+
+
+        <!-- main-container start -->
+        <!-- ================ -->
+       <!-- <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+
+                    <div class="main col-md-8" style="width: auto;margin: 35px auto;">
+                    <h4 class="modal-title" id="myModalLabel">Contact Us</h4>
+
+                </div>
+
+                <div class="modal-body">
+
+                        <h2> Contact US</h2>
+
+                    <div class="form-group has-feedback">
+                        <label for="name">Name*</label>
+                        <p:inputText
+
+                                id="name" name="name"
+                                requiredMessage="required"
+                                value="#{contactUsController.contactUsVm.name}"
+                                class="form-control"
+                                type="text" required="true">
+
+                        </p:inputText>
+                        <p:message for="name" />
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <label for="phoneNo">Phone*</label>
+                        <p:inputText
+                                pt:placeholder="phoneNo" prependId="false"
+                                id="phoneNo" name="phoneNo"
+                                requiredMessage="required"
+                                value="#{contactUsController.contactUsVm.phone}"
+                                class="form-control"
+                                type="text" required="true">
+                        </p:inputText>
+                        <p:message for="phoneNo" />
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <label for="email">Email*</label>
+                        <p:inputText
+                                pt:placeholder="email" prependId="false"
+                                 id="email" name="email"
+                                requiredMessage="required"
+                                value="#{contactUsController.contactUsVm.name}"
+                                class="form-control"
+                                type="text"
+                                required="true">
+                        </p:inputText>
+                        <p:message for="email" />
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <label for="description">Subject*</label>
+                        <p:inputText
+                                pt:placeholder="Description" prependId="false"
+                                id=""
+                                requiredMessage="required"
+                                value="#{contactUsController.contactUsVm.name}"
+                                class="form-control"
+                                type="text"
+                                required="true">
+                        </p:inputText>
+                        <p:message for="description" />
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <p:inputText
+                                pt:placeholder="Address" prependId="false"
+                                id="address"
+                                requiredMessage="required"
+                                value="#{billManagementController.quickBillDto.address}"
+                                class="form-control"
+                                type="text"
+                                required="true">
+                        </p:inputText>
+                        <p:message for="address" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <p:inputText
+                                pt:placeholder="Phone Number" prependId="false"
+                                id="phoneNumber"
+                                requiredMessage="required"
+                                value="#{billManagementController.quickBillDto.phoneNumber}"
+                                validatorMessage="Invalid phone number"
+                                class="form-control"
+                                type="text"
+                                required="true">
+                            <f:validateRegex pattern="(^[+]?[0-9]+$)?" />
+                            <f:validateLength minimum="11" maximum="11" />
+                        </p:inputText>
+                        <p:message for="phoneNumber" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <p:inputText
+                                pt:placeholder="Amount" prependId="false"
+                                id="amount"
+                                requiredMessage="required"
+                                value="#{billManagementController.quickBillDto.amount}"
+                                class="form-control"
+                                type="number"
+                                required="true">
+                        </p:inputText><p:message for="amount" />
+
+                    </div>
+
+
+
+
+
+                    <div class="form-group">
+                        <label for="duedate">Due Date</label>
+
+
+                        <p:calendar pt:placeholder="Due Date"
+                                    id="duedate" value="#{billManagementController
+                                    .quickBillDto.dueDate}" mode="inline">
+                        </p:calendar>
+                        <p:message for="duedate" />
+                    </div>
+
+
+                </div>
+
+                <script>
+                    function closeModal(){
+                        $("button#closeQuickBillModal").click();
+                    }
+                </script>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-dark"
+                            id="closeQuickBillModal"
+                            data-dismiss="modal">Close</button>
+                    <p:commandButton
+                            type="submit"
+                            styleClass="btn btn-sm btn-default"
+                            process="@form" actionListener="#{billManagementController.quickBillConsumer}"
+                            update="growl quickBillForm"
+                            complete="alert('finish')"
+                            value="Send Bill" />
+
+
+                </div>
+            </div>
+        </div>
+</div>
+      </div>
+            </h:form>
+        </div>
+
+
+
+
+
+
+
+
+
+         main-container end -->
+
+
+        <script>
+
+            function successSubmit(){
+
+                $("#MessageSent").removeClass("hidden");
+                $("#MessageNotSent").addClass("hidden");
+                $(".submitButton").removeClass("btn-default").addClass("btn-success").prop('value', 'Message Sent');
+                $("#contactus-form .form-control").each(function() {
+                    $(this).prop('value', '').parent().removeClass("has-success").removeClass("has-error");
+                });
+                var count = 10;
+                var countdown = setInterval(function(){
+                    $("#countdown").html("You will be redirected in "+count + " seconds!");
+                    if (count == 0) {
+                        clearInterval(countdown);
+                        window.open('/login.srf', "_self");
+                    }
+                    count--;
+                }, 1000);
+            }
+
+        </script>
+
+    </ui:define>
+
+
+</ui:composition>
+

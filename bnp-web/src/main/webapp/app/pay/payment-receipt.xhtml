@@ -1,0 +1,257 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+                xmlns:p="http://primefaces.org/ui">
+
+
+
+    <f:metadata>
+        <f:viewParam name="transactionId" value="#{receiptController.transactionId}"/>
+        <f:viewAction action="#{receiptController.printReceipt}"/>
+    </f:metadata>
+
+
+
+    <ui:define name="title">
+        Receipt
+    </ui:define>
+
+
+
+
+    <ui:define name="body">
+
+
+
+
+        <!--this is the modal for payment confirmation-->
+        <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+            <a id="suggestion-modal" href="#myModal" data-toggle="modal" data-target="#myModal"></a>
+
+            <h:form id="feedback-form" prependId="false">
+
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+                        <h4 class="modal-title" id="myModalLabel">Feedback Form</h4>
+                    </div>
+
+                        <div class="modal-body">
+
+                            <h3>Please give us a quick feedback</h3>
+
+                            <p:growl id="growl" showDetail="false" />
+                            <div class="form-group">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <h4>Email:</h4>
+
+                                <p:inputText
+
+                                        id="email"
+                                        styleClass="form-control"
+                                             requiredMessage="please enter your email address"
+                                             value="#{receiptController.email}"/>
+                            </div>
+
+                            <div class="form-group">
+
+                                <h4>Feedback: </h4>
+                                <p:inputTextarea
+                                        id="feedbackTxt" rows="10"
+                                                 cols="50"
+                                                 styleClass="form-control"
+                                                    value="#{receiptController.feedback}"
+                                                 minQueryLength="4" />
+                            </div>
+
+
+
+                        </div>
+
+
+                    <div class="modal-footer">
+
+
+                        <button type="button" class="btn btn-sm btn-danger"
+                                id="closeQuickBillModal"
+                                data-dismiss="modal">Cancel</button>
+
+                        <button type="button" class="btn btn-sm btn-success"
+                                id="submitFeedBackForm">Submit</button>
+
+                        <script>
+                            $(document).ready(function(){
+                                $("button#submitFeedBackForm").click(function(){
+
+                                    var feedback = $("#feedbackTxt").val();
+                                    var email = $("#email").val();
+
+                                    if($.trim(feedback) == ""){
+                                        alert("Please enter your feedback");
+                                        return;
+                                    }
+
+                                    if($.trim(email) == ""){
+                                        alert("please enter your email address");
+                                        return;
+                                    }
+
+                                    $("#subFeedBackBtn").click();
+
+
+                                });
+
+                            });
+                        </script>
+                        <div style="display: none;">
+                            <p:commandButton type="submit"
+                                             id="subFeedBackBtn"
+                                             value="Submit"
+                                             actionListener="#{receiptController.submitFeedBack}"
+                                             styleClass="btn btn-sm btn-success"/>
+
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            </h:form>
+
+
+
+        </div>
+
+
+
+        <h:form id="receiptForm" prependId="false">
+
+            <script>
+                function showError(error){
+                    alert(error);
+                }
+                function postFormSubmit(status, description){
+                    if(status == "true"){
+                        $("button#closeQuickBillModal").click();
+
+                    }else{
+
+                        alert(description);
+                    }
+                }
+
+                $(document).ready(function(){
+
+                    var showModal = $("input#feedback").val();
+                    if(showModal == "true"){
+                        setTimeout(function() {
+                            $("input#feedback").val("false");
+                            $("a#suggestion-modal").click();
+                        }, 5000);
+
+                    }
+                });
+
+
+            </script>
+            <p:inputText id="feedback" value="#{receiptController.showFeedBackForm}" type="hidden"/>
+
+
+            <div class="row wrapper border-bottom white-bg page-heading">
+                <div class="col-lg-8">
+                    <h2 class="page-title">Payment Receipt</h2>
+
+
+
+
+                </div>
+
+
+            </div>
+
+
+            <div class="row" align="center">
+
+                <c:if test="#{receiptController.showFeedBackForm eq true}">
+
+
+                <h3>
+
+                    Your Payment to <span style="color:#00A0D1">#{receiptController.billTransaction.bill.biller.name}</span>
+                    for <span style="color:#00A0D1">#{receiptController.billTransaction.bill.name}</span> was received Successfully
+                </h3>
+
+                </c:if>
+
+                <h3><span style="color:#00A0D1">Payment Reference :</span> #{receiptController.payment.paymentReference}</h3>
+
+                <h3><span style="color:#00A0D1">Payment Date: </span>#{receiptController.paymentDate}</h3>
+                <h3><span style="color:#00A0D1">Amount Paid : </span>#{receiptController.billTransaction.transactionCurrencySymbol}
+                    <h:outputText value="#{receiptController.amountPaid}">
+                        <f:convertNumber pattern="#,###.00" />
+                    </h:outputText></h3>
+
+                <p:outputPanel rendered="#{receiptController.containsExtraReceiptData}">
+                    <h3 style="color:#00A0D1">Extra Data</h3>
+
+                    <h:outputText value="#{receiptController.extraReceiptData}"/>
+                </p:outputPanel>
+
+
+
+
+                <br></br>
+
+
+                <p:commandButton id="dwnload" value="Download Receipt" ajax="false"
+                                 actionListener="#{receiptController.prepareFile}"
+                                 onclick="PrimeFaces.monitorDownload(start, stop);"
+                                 styleClass="btn btn-primary" update="dwnload" >
+                    <p:fileDownload value="#{receiptController.file}" />
+                </p:commandButton>
+
+                <c:if test="#{receiptController.showMakeAnotherDonationButton eq true}">
+
+                    <br></br>
+                    <h:outputLink styleClass="btn btn-sm btn-default"
+                                  value="#{receiptController.returnUrl}" >Make another donation</h:outputLink>
+
+
+                </c:if>
+
+
+
+            </div>
+
+
+            <p:dialog modal="true" widgetVar="statusDialog" header="Downloading..." draggable="false" closable="false" resizable="false">
+                <p:graphicImage value="#{resource['img/animated_strip.gif']}" />
+            </p:dialog>
+            <script type="text/javascript">
+                function start() {
+                    PF('statusDialog').show();
+                }
+
+                function stop() {
+                    PF('statusDialog').hide();
+                }
+            </script>
+        </h:form>
+    </ui:define>
+
+
+
+</ui:composition>

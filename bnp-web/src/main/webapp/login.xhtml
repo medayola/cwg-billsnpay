@@ -1,0 +1,105 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui">
+
+
+
+    <ui:define name="title">
+        Login
+    </ui:define>
+
+    <ui:define name="container-overload">
+
+
+        <style>
+            .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+                box-shadow: 0 0px 0 rgba(255, 255, 255, 0.2) inset, 0 1px 2px rgba(0, 0, 0, 0.05);
+                text-shadow: 0 0 0 rgba(255, 255, 255, 0.75);
+            }
+        </style>
+
+            <!-- main-container start -->
+            <!-- ================ -->
+            <div class="main-container dark-translucent-bg" style="background-image:url('/resources/img/testbg.jpg');">
+                <div class="container">
+                    <div class="row">
+                        <!-- main start -->
+                        <!-- ================ -->
+                        <div class="main object-non-visible" data-animation-effect="fadeInUpSmall" data-effect-delay="100">
+                            <div class="form-block center-block p-30 light-gray-bg border-clear">
+                                <h2 class="title">Login</h2>
+
+                                <h:form class="form-horizontal" role="form" id="loginform">
+
+                                    <p:messages id="messages" globalOnly="true" style=" font-weight: normal; !important;"
+                                                showDetail="false" autoUpdate="true" closable="true" />
+
+
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                                    <div class="form-group has-feedback">
+                                        <label for="username" class="col-sm-3 control-label">User Name</label>
+                                        <div class="col-sm-8">
+
+                                            <p:inputText
+                                                    pt:placeholder="Email or Phone number" id="username"
+                                                    value="#{loginController.username}" class="form-control" type="text" required="true"
+                                                    requiredMessage="please enter phone number or email"/>
+
+                                            <p:message for="username" display="text"/>
+
+                                            <i class="fa fa-user form-control-feedback"></i>
+                                        </div>
+                                    </div>
+                                    <div class="form-group has-feedback">
+                                        <label for="password" class="col-sm-3 control-label">Password</label>
+                                        <div class="col-sm-8">
+
+                                            <p:password
+                                                    pt:placeholder="Password" id="password"
+                                                    value="#{loginController.password}" class="form-control" type="text" required="true"
+                                                    requiredMessage="Please enter password"/>
+
+                                            <p:message for="password" display="text"/>
+
+                                            <i class="fa fa-lock form-control-feedback"></i>
+                                        </div>
+                                    </div>
+
+
+                                    <div style="padding: 10px; color: #FF5E5E; font-size: small;" >
+                                        <h:outputText id="idErrorMsg"
+                                                      value="#{(loginController.loginError != null)?loginController.loginError:''}" />
+                                        <!--<h:message id="idUserNameMsg" for="username" />-->
+                                        <!--<h:message id="idPasswordMsg" for="password" />-->
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-sm-offset-3 col-sm-8">
+
+                                            <p:commandButton id="idSubmitBtnx"
+                                                             value="Login" update="messages"
+                                                             action="#{loginController.login}" ajax=""
+                                                             style="margin: 0px; float: right; margin-top: 3px;"
+                                                             styleClass="btn btn-primary block full-width m-b"/>
+                                            <ul class="space-top">
+                                                <li><a href="/password-reset.srf">Forgot your password?</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </h:form>
+                            </div>
+                        <!--    <p class="text-center space-top">Don't have an account yet? <a href="page-signup.html">Sing up</a> now.</p>
+                      -->  </div>
+                        <!-- main end -->
+                    </div>
+                </div>
+            </div>
+            <!-- main-container end : added extra comment for training purposes -->
+
+
+    </ui:define>
+
+
+</ui:composition>

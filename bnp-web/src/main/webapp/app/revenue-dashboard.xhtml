@@ -1,0 +1,158 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <ui:define name="title">
+        Revenue Dashboard
+    </ui:define>
+
+    <ui:define name="custom-includes">
+
+        <script src="/resources/js/chartjs/Chart.bundle.min.js"></script>
+        <script src="/resources/js/jquery.mtz.monthpicker.js"></script>
+
+
+
+        <script src="/resources/js/revenue-dashboard.js"> </script>
+
+
+    </ui:define>
+
+    <ui:define name="body">
+
+        <div class="row">
+
+            <h1 class="page-title">Revenue Dashboard</h1>
+            <div class="separator-2"></div>
+
+        </div>
+
+        <div class="row">
+
+
+        <div class="col-md-2 col-xs-4">
+
+            <label for="frequency"> Frequency</label>
+            <select id="frequency" class="form-control">
+                <option value="D">Daily</option>
+                <option value="W">Weekly</option>
+                <option value="M">Monthly</option>
+                <option value="Y">Yearly</option>
+            </select>
+        </div>
+
+            <div class="col-md-2 col-xs-4">
+
+                <label for="filter"> Filter</label>
+                <select id="filter" class="form-control">
+                </select>
+            </div>
+
+            <div id="custom-date-div" class="col-md-2 col-xs-4">
+
+                <label id="custom-date-label" for="custom-filter-input"> Select Month</label>
+
+                <input  id="custom-filter-input" class="form-control"/>
+
+            </div>
+
+
+        </div>
+
+        <br/><br/>
+
+        <div class="row">
+
+            <div class="stats">
+                <div class="row">
+                    <div class="col-md-2 col-xs-4 text-center">
+                        <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                            <span class="icon without-bg text-center"><i class="text-default fa fa-diamond"></i></span>
+                            <h3>Total number of Billers</h3>
+                            <span id="totalNumberOfBillers" class="counter" data-to="#{revenueDashboardController.revenueDashboardDto.totalNumberOfBillers}" data-speed="2000">0</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 col-xs-4 text-center">
+                        <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                            <span class="icon without-bg text-center"><i class="text-default fa fa-diamond"></i></span>
+                            <h3>Total number of Bills Sent</h3>
+                            <span id="totalBillsSentOut" class="counter"  data-to="#{revenueDashboardController.revenueDashboardDto.totalBillsSentOut}" data-speed="2000">0</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 col-xs-4 text-center">
+                        <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                            <span class="icon without-bg text-center"><i class="text-default fa fa-diamond"></i></span>
+                            <h3>Donations Made</h3>
+                            <span id="totalDonationsMade" class="counter" data-to="#{revenueDashboardController.revenueDashboardDto.totalDonationsMade}" data-speed="2000">0</span>
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-md-2 col-xs-4 text-center">
+                        <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                            <span class="icon without-bg text-center"><i class="text-default fa fa-diamond"></i></span>
+                            <h3>Total number of Bills Paid</h3>
+                            <span id="totalNumberOfBillsPaid" class="counter" data-to="#{revenueDashboardController.revenueDashboardDto.totalNumberOfBillsPaid}" data-speed="2000">0</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 col-xs-4 text-center">
+                        <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                            <span class="icon without-bg text-center"><i class="text-default fa fa-diamond"></i></span>
+                            <h3>Revenue made (₦)</h3>
+                            <span id="totalRevenueMade" class="counter" data-to="#{revenueDashboardController.revenueDashboardDto.totalRevenueMade}" data-speed="2000">0</span>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-2 col-xs-4 text-center">
+                        <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                            <span class="icon without-bg text-center"><i class="text-default fa fa-diamond"></i></span>
+                            <h3>Top Biller</h3>
+                            <span id="topBiller">#{revenueDashboardController.revenueDashboardDto.topBiller}</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div style="display: none">
+
+                <h:form prependId="false">
+                    <p:remoteCommand name="rc" update="msgs" actionListener="#{revenueDashboardController.updateDashBoard}" />
+
+                    <p:growl id="msgs" showDetail="true" />
+                    <p:inputText id="filterBean"  value="#{revenueDashboardController.filter}"/>
+                    <p:inputText id="frequencyBean"  value="#{revenueDashboardController.frequency}"/>
+                    <p:inputText id="customFilterBean"  value="#{revenueDashboardController.customFilter}"/>
+                    <p:commandButton type="button" onclick="rc()" value="Execute" icon="ui-icon-refresh" />
+                </h:form>
+
+
+            </div>
+
+
+
+        </div>
+
+        <div class="row">
+
+        <div id="canvas-div" class="col-md-12">
+            <canvas id="myChart" width="200" height="400"></canvas>
+
+        </div>
+
+        </div>
+
+    </ui:define>
+
+
+
+</ui:composition>

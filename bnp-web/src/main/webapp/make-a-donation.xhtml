@@ -1,0 +1,607 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough" xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+    <!--this will disable browser caching on this page-->
+    <f:event type="preRenderView"
+             listener="#{facesContext.externalContext.response.setHeader('Cache-Control', 'no-cache, no-store')}" />
+
+    <f:metadata>
+        <f:viewParam name="targetId" value="#{makeADonationController.targetId}"/>
+        <f:viewParam name="billerId" value="#{makeADonationController.billerId}"/>
+        <f:viewParam name="referrerId" value="#{makeADonationController.referrerId}"/>
+        <f:viewAction action="#{makeADonationController.initMakeADonationController}"/>
+
+    </f:metadata>
+
+
+    <ui:define name="title">
+        Make A Donation
+    </ui:define>
+
+    <ui:define name="body">
+
+
+        <h:form id="make-a-donation-form" prependId="false">
+
+            <p:outputPanel id="donation-form-panel" rendered="#{makeADonationController.showThanksForDonationScreen eq false}">
+                    <p:messages id="donationErrors" showDetail="false" autoUpdate="true" closable="true" />
+
+                    <div style="display: none;">
+                        <p:commandButton id="change-bg" value="Change Bg"
+                                         process="@this"
+                                         actionListener="#{makeADonationController.changeBg}"/>
+                    </div>
+
+                    <p:growl id="growl" showDetail="false"/>
+                    <div id="main-background"  class="row" style="margin-top: 20px; padding: 50px;
+                    background-size: 100% 100%;
+                    transition: linear all 1s;
+                    -webkit-transition-delay: 1s;
+                    transition-delay: 1s;
+                    background: url(#{makeADonationController.defaultBillerBackdrop}) no-repeat fixed;">
+
+                        <script>
+
+                            setInterval(function(){
+
+                                $("button#change-bg").click();
+
+                            }, 9000);
+
+                            function changeBg(imageUrl){
+
+                                $("div#main-background").css({
+                                    'background-image': imageUrl
+                                });
+                            }
+
+
+                            $(document).ready(function(){
+
+                                $("input#billId").val($("select#cause").val());
+                                $("input#billId").blur();
+
+                                $("div#donation-form").css({ opacity: 0.9 });
+
+                                $("div#main-background").click(function(){
+
+                                    $("button#change-bg").click();
+
+                                });
+
+                            });
+                        </script>
+                        <div class="col-lg-3"></div>
+                        <div id="donation-form" style="background: #ffffff" class="col-lg-6">
+
+                            <div class="ibox-content">
+                                <h1 align="center">Make A Donation</h1>
+                                <div style="width: 100%"></div>
+
+
+                                <c:if test="#{makeADonationController.directMode eq false}">
+
+                                        <div class="form-group">
+
+
+
+                                            <!--  update="city"-->
+                                            <label>I want to make this Donation to </label>
+
+                                            <script>
+
+                                                function blurHiddenTargetId(){
+
+                                                    $("input#billId").blur();
+
+                                                }
+
+                                                $(document).ready(function(){
+
+                                                    $("select.proxyBtn").change(function(){
+
+                                                        var targetId = $(this).attr("data-target");
+
+                                                        console.log("input#"+targetId);
+
+                                                        $("input#"+targetId).val($(this).val());
+
+                                                        $("input#"+targetId).blur();
+
+                                                    });
+                                                });
+
+                                            </script>
+                                            <select class="proxyBtn form-control" data-target="foundationId" >
+
+                                                <ui:repeat value="#{makeADonationController.foundations}" var="foundation">
+
+                                                    <option value="#{foundation.id}">#{foundation.name}</option>
+
+                                                </ui:repeat>
+
+                                            </select>
+
+                                            <p:inputText type="hidden" id="foundationId" value="#{makeADonationController.selectedFoundationId}">
+
+                                                <p:ajax event="blur"
+                                                        update="billId billIdProxy description"
+                                                        listener="#{makeADonationController.getFoundationCreatedDonations}"/>
+
+                                            </p:inputText>
+<!--
+                                            <p:selectOneMenu id="foundationIdx" value="#{makeADonationController.selectedFoundationId}" styleClass="form-control">
+                                                <f:selectItems value="#{makeADonationController.foundFoundations}" />
+                                                <p:ajax event="change"
+                                                        update="billId description"
+                                                         listener="#{makeADonationController.getFoundationCreatedDonations}"/>
+
+                                            </p:selectOneMenu>-->
+
+
+                                        </div>
+
+                                        <div class="form-group">
+                                            <!--  update="city"-->
+                                            <label>Cause </label>
+
+                                            <p:outputPanel id="billIdProxy">
+
+                                                <script>
+                                                    $(document).ready(function(){
+
+                                                        $("input#billId").val($("select#cause").val());
+                                                        $("input#billId").blur();
+                                                       // console.log($("select#cause").val());
+
+                                                        $("select#cause").change(function(){
+
+                                                            $("input#billId").val($(this).val());
+                                                            $("input#billId").blur();
+                                                        });
+                                                    });
+
+
+                                                </script>
+                                                <select id="cause" class="proxyBtn form-control" data-target="billId" onchange="blurHiddenTargetId();" >
+
+                                                <ui:repeat value="#{makeADonationController.donationBills}" var="bill">
+
+                                                  <option value="#{bill.id}">#{bill.name}</option>
+
+                                                </ui:repeat>
+
+                                                </select>
+
+                                            </p:outputPanel>
+
+                                            <p:inputText type="hidden" id="billId"
+                                                         value="#{makeADonationController.makeADonationDto.billId}">
+                                                <p:ajax event="blur"
+                                                        update="description"
+                                                        listener="#{makeADonationController.onDonationTargetSelection}"/>
+
+                                            </p:inputText>
+
+                                            <!--<p:selectOneMenu id="billId" value="#{makeADonationController.makeADonationDto.billId}"
+                                                             styleClass="form-control">
+                                                <f:selectItems value="#{makeADonationController.foundDonations}" />
+                                                <p:ajax event="change"
+                                                        update="description"
+                                                        listener="#{makeADonationController.onDonationTargetSelection}"/>
+                                            </p:selectOneMenu>-->
+                                        </div>
+
+                                </c:if>
+
+
+                                <c:if test="#{makeADonationController.directMode eq true}">
+
+                                </c:if>
+
+
+
+                                <div class="form-group">
+
+                                    <p:outputPanel id="description">
+
+                                        <h3>
+                                            <h:outputText value="#{makeADonationController.customDonationBillDto.description}"/>
+
+                                        </h3>
+
+                                        <h3 style="color: #00A0D1">
+                                            <h:outputText value="#{makeADonationController.customDonationBillDto.totalNumberOfDonations}"/>
+                                            person(s) have donated ( ₦ <h:outputText value="#{makeADonationController.customDonationBillDto.amountCollectedSoFar}">
+                                            <f:convertNumber currencySymbol=""  type="currency" /></h:outputText>) so far
+                                        </h3>
+
+                                        <h:outputLink target="_blank" value="#{makeADonationController.customDonationBillDto.url}">
+
+                                          <h6 style="color: #0cd143">For more information visit: <h:outputText value="#{makeADonationController.customDonationBillDto.url}"/></h6>
+
+                                        </h:outputLink>
+
+                                    </p:outputPanel>
+
+                                </div>
+
+
+
+                                <div class="form-group ">
+                                    <label>Amount</label>
+
+
+                                    <div class="controls form-inline">
+
+                                        <p:selectOneMenu id="currencyId" style="top: 15px; margin-right: 10px" value="#{makeADonationController.makeADonationDto.currencyId}"
+                                                        >
+                                            <f:selectItems value="#{makeADonationController.foundCurrencies}" />
+                                        </p:selectOneMenu>
+
+                                        <p:inputText id="bg" value="#{makeADonationController.defaultBillerBackdrop}" type="hidden" />
+
+                                        <p:inputText id="input1"
+                                                     styleClass="form-control"
+                                                       pt:placeholder="Amount"
+                                                       value="#{makeADonationController.makeADonationDto.amount}"
+                                                       requiredMessage="Please enter a valid amount"
+                                                       minValue="1"
+                                                       required="true"
+                                                       maxValue="1000000"
+                                                     type="number"
+                                        />
+
+
+                                    </div>
+
+
+                                    <script>
+
+                                        $(document).ready(function(){
+                                            $("input#input1_input").addClass("form-control");
+                                        });
+
+
+                                    </script>
+
+                             <!--       <p:inputText
+                                            pt:placeholder="Amount" prependId="false"
+                                            minValue="1"
+                                            maxValue="1000000"
+                                            requiredMessage="Please enter a valid amount"
+                                            value="#{makeADonationController.makeADonationDto.amount}"
+                                            class="form-control"
+                                            styleClass="form-control"
+                                            type="amount" required="true"/>-->
+
+                                    <p:inputText
+                                            pt:placeholder="Amount" prependId="false"
+                                            id="showNumberOfPledgeField"
+                                            requiredMessage="Please enter a valid amount"
+                                            value="#{makeADonationController.showNumberOfPledgeField}"
+                                            class="form-control"
+                                            type="hidden" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Type</label>
+                                    <p:selectOneRadio  id="frequencyTable" value="#{makeADonationController.makeADonationDto.recurrentFrequency}">
+                                        <f:selectItem itemLabel="One Time " itemValue="N"   />
+                                        <f:selectItem itemLabel="Monthly " itemValue="M" />
+
+                                        <p:ajax event="change" update="showNumberOfPledgeField" oncomplete="updateForm()"  listener="#{makeADonationController.updateForm}">
+
+                                        </p:ajax>
+                                    </p:selectOneRadio>
+
+                                </div>
+
+
+                                <script>
+
+                                    $(document).ready(function(){
+                                        updateForm();
+                                    });
+                                    function updateForm(){
+
+                                        var showNumberOfPayment = $("input#showNumberOfPledgeField").val();
+
+                                        var selector = "div#numberOfPaymentDiv";
+                                        if(showNumberOfPayment == "true"){
+                                            $(selector).show();
+                                        }else{
+                                            $(selector).hide();
+                                        }
+                                    }
+
+
+                                </script>
+
+                                    <div id="numberOfPaymentDiv"  style="display: none;" class="form-group ">
+                                        <label>Number Of Payments</label>
+                                        <p:inputText
+                                                pt:placeholder="Number of payments" prependId="false"
+                                                requiredMessage="Enter a valid number"
+                                                value="#{makeADonationController.makeADonationDto.numberOfPayments}"
+                                                class="form-control"
+                                                type="amount" required="false"/>
+                                    </div>
+
+
+
+
+                                <div class="form-group">
+                                    <p>We need your contact information to keep you updated on all the progress made on this cause</p>
+                                </div>
+
+
+
+
+                                <div class="form-group ">
+                                    <label>First Name</label>
+                                    <p:inputText
+                                            pt:placeholder="First Name" prependId="false"
+                                            requiredMessage="please enter your firstname"
+                                            value="#{makeADonationController.makeADonationDto.firstName}"
+                                            class="form-control"
+                                            type="text" required="false">
+                                    </p:inputText>
+                                </div>
+
+
+                                <div class="form-group ">
+                                    <label>Last Name</label>
+                                    <p:inputText
+                                            pt:placeholder="Last Name" prependId="false"
+                                            requiredMessage="please enter your firstname"
+                                            value="#{makeADonationController.makeADonationDto.lastName}"
+                                            class="form-control"
+                                            type="text" required="false">
+                                    </p:inputText>
+                                </div>
+
+
+
+
+                                <div class="form-group ">
+                                    <label>Email</label>
+                                    <p:inputText
+                                            pt:placeholder="Email" prependId="false"
+                                            requiredMessage="Please enter a valid email"
+                                            value="#{makeADonationController.makeADonationDto.email}"
+                                            class="form-control"
+                                            validatorMessage="Invalid Email"
+                                            type="email" required="true">
+
+                                        <f:validateRegex
+
+                                                pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+
+
+
+                                    </p:inputText>
+                                </div>
+
+
+                                <div class="form-group ">
+                                    <label>Phone Number</label>
+                                    <p:inputText
+                                            pt:placeholder="Phone Number" prependId="false"
+                                            requiredMessage="Please enter a valid phone Number"
+                                            value="#{makeADonationController.makeADonationDto.phoneNumber}"
+                                            class="form-control"
+                                            validatorMessage="Invalid Phone Number"
+                                            type="text" required="true">
+
+
+                                    </p:inputText>
+                                </div>
+
+                                <div class="form-group">
+                                    <p:selectBooleanCheckbox styleClass="ui-checkbox" value="#{makeADonationController.makeADonationDto.remainAnonymous}" />
+                                    <h:outputText value=" I would like my donation to remain annonymous." />
+
+
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <p:commandButton
+                                            styleClass="btn btn-sm btn-success"
+                                            value="Donate"
+                                            actionListener="#{makeADonationController.makeDonation}"
+                                            update="make-a-donation-form"   process="@form"/>
+
+
+                                    <script>
+                                        function showPledgeModal(){
+                                            $('#pledgeModal').modal('show');
+                                            //fix to get the right pledge selected
+                                           // alert($("select#cause").val());
+                                           /*$("input#billId").val($("select#cause").val());
+                                            $("input#billId").blur();*/
+                                        }
+
+
+
+                                    </script>
+
+
+                                    <div style="display: none;">
+
+
+                                        <p:commandButton
+                                                id="pledge-main-btn"
+                                                styleClass="btn btn-sm btn-success"
+                                                actionListener="#{makeADonationController.pledge}"
+                                                update="make-a-donation-form"/>
+
+                                    </div>
+
+
+
+
+                                    <p:commandButton
+                                            styleClass="btn btn-sm btn-info"
+                                            style="margin-left: 10px;"
+                                            actionListener="#{makeADonationController.showPledgeModal}"
+                                            value="Pledge"
+                                            id="pledge-donation"
+                                            update="make-a-donation-form"/>
+
+
+                                </div>
+
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-lg-3"></div>
+
+            </p:outputPanel>
+
+
+            <div class="modal fade" id="pledgeModal" tabindex="-1"
+                 role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+                            <h4 class="modal-title" id="myModalLabel">Pledge Form</h4>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <h2>Pledge Form</h2>
+
+                            <div class="form-group">
+                                <label for="duedate">Redemption Date</label>
+
+
+
+                                <h:form id="dueDateUpdate">
+                                    <p:calendar pt:placeholder="redemption Date"
+                                                id="duedate"
+                                                value="#{makeADonationController.redemptionDate}"
+                                                mode="inline">
+
+                                        <p:ajax event="dateSelect"
+                                                listener="#{makeADonationController.onDateSelected}"
+                                                update="dueDateUpdate"/>
+
+                                    </p:calendar>
+                                    <p:message for="duedate" />
+
+                                </h:form>
+
+                            </div>
+
+
+
+
+                        </div>
+
+                        <script>
+                            function closeModal(){
+                                $("button#closeQuickBillModal").click();
+                            }
+
+                            function submitPledge(){
+                                closeModal();
+                                var sizeOfSelector =
+                                        $("button#pledge-main-btn").size();
+
+                                console.log("size of selector " + sizeOfSelector);
+
+
+                                $("button#pledge-main-btn").click();
+                                console.log("i was clicked");
+                            }
+
+
+                        </script>
+                        <div class="modal-footer">
+
+
+                            <button type="button" class="btn btn-sm btn-danger"
+                                    id="closeQuickBillModal"
+                                    data-dismiss="modal">Back</button>
+
+
+                            <button type="button" class="btn btn-sm btn-success"
+                                    id="pledgeButton"
+                                    onclick="submitPledge()"
+                                    data-dismiss="modal">Pledge</button>
+
+                            <!-- <p:commandButton
+                                           type="button"
+                                           styleClass="btn btn-sm btn-default"
+                                           process=":make-a-donation-form"
+                                           actionListener="#{makeADonationController.pledge}"
+                                           update="growl"
+                                           complete="alert('finish')"
+                                           value="Pledge" />-->
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <p:outputPanel id="thank-you" rendered="#{makeADonationController.showThanksForDonationScreen eq true}">
+
+                <div class="row">
+                    <div class="col-lg-3">
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <h2 align="center">Thank You for your pledge</h2>
+
+                        <p align="center">
+
+
+                            <h:outputLink styleClass="btn btn-sm btn-default"
+                                          value="#{makeADonationController.donationUrl}" >Make another pledge</h:outputLink>
+
+
+                        </p>
+                    </div>
+
+                    <div class="col-lg-3">
+
+                    </div>
+
+                </div>
+            </p:outputPanel>
+        </h:form>
+
+
+
+
+
+    </ui:define>
+
+
+
+</ui:composition>

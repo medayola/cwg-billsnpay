@@ -1,0 +1,243 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <f:metadata>
+        <f:viewAction action="#{adminUserManagementController.getAdminUsers}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Admin Users
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+
+            <div class="row">
+
+            <div class="main col-md-12">
+
+                <h1 class="page-title">Users</h1>
+                        <button type="button" class="btn btn-sm btn-default"
+                                data-toggle="modal" data-target="#newUserDialogue"> New User*</button>
+                <div class="separator-2"></div>
+
+                <p:dataTable id="reportTable" prependId="false"
+                             widgetVar="reportTable"
+                             var="row" value="#{adminUserManagementController.sysUsers}" rows="10"
+                             paginator="true"
+                             filteredValue="#{adminUserManagementController.filteredUsers}"
+                             emptyMessage="no users found"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15">
+
+                    <p:column filterBy="#{row.appUser.appUserDetail.firstName}" headerText="First Name"
+                              filterMatchMode="contains">
+                        <h:outputText value="#{row.appUser.appUserDetail.firstName}" />
+
+                    </p:column>
+
+                    <p:column filterBy="#{row.appUser.appUserDetail.lastName}" headerText="Last Name"
+                              filterMatchMode="contains">
+                        <h:outputText value="#{row.appUser.appUserDetail.lastName}" />
+
+                    </p:column>
+
+
+                    <p:column filterBy="#{row.appUser.email}" headerText="Email"
+                              filterMatchMode="contains">
+                        <h:outputText value="#{row.appUser.email}" />
+
+                    </p:column>
+
+
+                    <p:column filterBy="#{row.group}" headerText="Group"
+                              filterMatchMode="contains">
+                        <h:outputText value="#{row.group}" />
+
+                    </p:column>
+
+
+                </p:dataTable>
+
+            </div>
+
+            </div>
+
+
+            <div class="modal fade" id="newUserDialogue" tabindex="-1" role="dialog"
+                 aria-labelledby="newUserDialogueLabel" aria-hidden="true">
+
+                <h:form id="newUserForm">
+
+                    <p:growl id="growl" showDetail="false" />
+
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+                                <h4 class="modal-title" id="newUserDialogueLabel">Create New System User</h4>
+                            </div>
+
+                            <div class="modal-body">
+
+                                <h3>New User</h3>
+
+
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <p:inputText
+                                            pt:placeholder="First Name" prependId="false"
+                                            id="firstName"
+                                            requiredMessage="required"
+                                            value="#{adminUserManagementController.userToCreate.firstName}"
+                                            class="form-control"
+                                            type="text" required="true">
+
+                                    </p:inputText>
+                                    <p:message for="firstName" />
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="middleName">Middle Name</label>
+                                    <p:inputText
+                                            pt:placeholder="Middle Name" prependId="false"
+                                            id="middleName"
+                                            requiredMessage="required"
+                                            value="#{adminUserManagementController.userToCreate.middleName}"
+                                            class="form-control"
+                                            type="text" required="true">
+
+                                    </p:inputText>
+                                    <p:message for="middleName" />
+                                </div>
+
+
+
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <p:inputText
+                                            pt:placeholder="Last Name" prependId="false"
+                                            id="lastName"
+                                            requiredMessage="required"
+                                            value="#{adminUserManagementController.userToCreate.lastName}"
+                                            class="form-control"
+                                            type="text" required="true">
+
+                                    </p:inputText>
+                                    <p:message for="lastName" />
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <p:inputText
+                                            pt:placeholder="Email" prependId="false"
+                                            id="email"
+                                            requiredMessage="required"
+                                            value="#{adminUserManagementController.userToCreate.email}"
+                                            class="form-control"
+                                            type="text" required="true">
+
+                                    </p:inputText>
+                                    <p:message for="email" />
+                                </div>
+
+
+                                <p:inputText prependId="false" id="appGroupId"
+                                             type="hidden" value="#{adminUserManagementController.userToCreate.appGroupId}"/>
+
+
+
+                                <div class="form-group">
+
+                                    <label for="displayGroupId">User Group</label>
+
+                                    <select id="displayGroupId" class="form-control m-b ebpp-select">
+                                        <ui:repeat
+                                                value="#{adminUserManagementController.userGroups}" var="group">
+
+                                            <option value="#{group.id}">#{group.name}</option>
+
+                                        </ui:repeat>
+                                    </select>
+                                </div>
+
+
+
+
+                            </div>
+
+                            <script>
+                                function closeModal(){
+                                    console.log("quick modal close called");
+                                    $("button#closeModal").click();
+                                }
+                            </script>
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-sm btn-dark"
+                                        id="closeModal"
+                                        data-dismiss="modal">Close</button>
+
+                                <p:commandButton
+                                        type="submit"
+                                        styleClass="btn btn-sm btn-success"
+                                        process="@form" actionListener="#{adminUserManagementController.createNewAdminUser}"
+                                        update="growl newUserForm"
+                                        complete="closeModal();"
+                                        value="Create User" />
+
+
+                                <script>
+
+                                    $(document).ready(function(){
+
+                                        //initialise the appgroup id
+                                        updateGroupValue();
+
+                                        $("select#displayGroupId").change(function(){
+
+                                            updateGroupValue();
+                                        });
+                                    });
+
+                                    function updateGroupValue(){
+
+                                        $("input#newUserForm\\:appGroupId")
+                                                .val($("select#displayGroupId").val());
+
+                                    }
+                                </script>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </h:form>
+            </div>
+
+
+
+
+
+
+
+
+    </ui:define>
+
+
+
+</ui:composition>

@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<!--[if IE 9]> <html lang="en" class="ie9"> <![endif]-->
+<!--[if gt IE 9]> <html lang="en" class="ie"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:p="http://primefaces.org/ui"
+>
+<!--<![endif]-->
+
+<f:event type="preRenderView"
+         listener="#{facesContext.externalContext.response.setHeader('Cache-Control', 'no-cache, no-store')}" />
+
+<f:metadata>
+
+    <f:viewAction action="#{serviceSearchController.initHomePage}"/>
+    <f:viewAction action="#{airtimePurchaseController.initHashMapping}"/>
+    <f:viewParam name="openAirtimeDialogue" value="#{airtimePurchaseController.openAirtimeDialogue}"/>
+</f:metadata>
+
+
+<h:head>
+    <meta charset="utf-8"/>
+    <title>BillsnPay</title>
+    <meta name="description" content="The Project a Bootstrap-based, Responsive HTML5 Template"/>
+    <meta name="author" content="htmlcoder.me"/>
+
+    <!-- Mobile Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="resources/img/favicon.ico.png"/>
+
+    <!-- Web Fonts -->
+    <link href='http://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=Raleway:700,400,300' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=PT+Serif' rel='stylesheet' type='text/css'/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="/resources/web-theme/bootstrap/css/bootstrap.css" rel="stylesheet"/>
+
+    <!-- Font Awesome CSS -->
+    <link href="/resources/web-theme/fonts/font-awesome/css/font-awesome.css" rel="stylesheet"/>
+
+    <!-- Fontello CSS -->
+    <link href="/resources/web-theme/fonts/fontello/css/fontello.css" rel="stylesheet"/>
+
+    <!-- Plugins -->
+    <link href="/resources/web-theme/plugins/magnific-popup/magnific-popup.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/rs-plugin-5/css/settings.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/rs-plugin-5/css/layers.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/rs-plugin-5/css/navigation.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/css/animations.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/owl-carousel/owl.carousel.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/owl-carousel/owl.transitions.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/hover/hover-min.css" rel="stylesheet"/>
+    <link href="/resources/css/image-picker.css" rel="stylesheet"/>
+
+    <!-- The Project's core CSS file -->
+    <link href="/resources/web-theme/css/style.css" rel="stylesheet" />
+    <!-- The Project's Typography CSS file, includes used fonts -->
+    <!-- Used font for body: Roboto -->
+    <!-- Used font for headings: Raleway -->
+    <link href="/resources/web-theme/css/typography-default.css" rel="stylesheet" />
+    <!-- Color Scheme (In order to change the color scheme, replace the blue.css with the color scheme that you prefer)-->
+    <link href="/resources/web-theme/css/skins/blue.css" rel="stylesheet"/>
+
+
+    <!-- Custom css -->
+    <link href="/resources/web-theme/css/custom.css" rel="stylesheet"/>
+</h:head>
+
+<!-- body classes:  -->
+<!-- "boxed": boxed layout mode e.g. <body class="boxed"> -->
+<!-- "pattern-1 ... pattern-9": background patterns for boxed layout mode e.g. <body class="boxed pattern-1"> -->
+<!-- "transparent-header": makes the header transparent and pulls the banner to top -->
+<!-- "gradient-background-header": applies gradient background to header -->
+<!-- "page-loader-1 ... page-loader-6": add a page loader to the page (more info @components-page-loaders.html) -->
+<body class="no-trans front-page transparent-header gradient-background-header ">
+
+<!-- scrollToTop -->
+<!-- ================ -->
+<div class="scrollToTop circle"><i class="icon-up-open-big"></i></div>
+
+<!-- page wrapper start -->
+<!-- ================ -->
+<div class="page-wrapper">
+
+    <!-- header-container start -->
+    <div class="header-container">
+
+        <!-- header-top start -->
+        <!-- classes:  -->
+        <!-- "dark": dark version of header top e.g. class="header-top dark" -->
+        <!-- "colored": colored version of header top e.g. class="header-top colored" -->
+        <!-- ================ -->
+        <div class="header-top  colored">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xs-2 col-sm-5">
+                        <!-- header-top-first start -->
+                        <!-- ================ -->
+                        <div class="header-top-first clearfix">
+                            <ul class="social-links circle small clearfix hidden-xs">
+
+
+                                <li class="twitter"><a target="_blank" href="http://www.twitter.com/billsnpay2"><i class="fa fa-twitter"></i></a></li>
+                                <li class="linkedin"><a target="_blank" href="https://www.linkedin.com/company/billsnpay"><i class="fa fa-linkedin"></i></a></li>
+                                <li class="facebook"><a target="_blank" href="https://www.facebook.com/BillsnPay-897932020305145/"><i class="fa fa-facebook"></i></a></li>
+                            </ul>
+                            <div class="social-links hidden-lg hidden-md hidden-sm circle small">
+                                <div class="btn-group dropdown">
+                                    <button type="button" class="btn dropdown-toggle" data-toggle="dropdown"><i class="fa fa-share-alt"></i></button>
+                                    <ul class="dropdown-menu dropdown-animation">
+                                        <li class="twitter"><a target="_blank" href="http://www.twitter.com/billsnpay2"><i class="fa fa-twitter"></i></a></li>
+                                        <li class="linkedin"><a target="_blank" href="https://www.linkedin.com/company/billsnpay"><i class="fa fa-linkedin"></i></a></li>
+                                        <li class="facebook"><a target="_blank" href="https://www.facebook.com/BillsnPay-897932020305145/"><i class="fa fa-facebook"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- header-top-first end -->
+                    </div>
+                    <div class="col-xs-10 col-sm-7">
+
+                        <!-- header-top-second start -->
+                        <!-- ================ -->
+                        <div id="header-top-second"  class="clearfix text-right">
+                            <ul class="list-inline">
+                                <li><i class="fa fa-phone pr-5 pl-10"></i>+234 814138119 </li>
+                               <li><i class="fa fa-phone pr-5 pl-10"></i>+234 8077099770</li>
+                               <li><i class="fa fa-phone pr-5 pl-10"></i>+234 01-2809800</li>
+                                <li><i class="fa fa-envelope-o pr-5 pl-10"></i> info@billsnpay.com</li>
+                            </ul>
+                        </div>
+                        <!-- header-top-second end -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- header-top end -->
+
+        <!-- header start -->
+        <!-- classes:  -->
+        <!-- "fixed": enables fixed navigation mode (sticky menu) e.g. class="header fixed clearfix" -->
+        <!-- "dark": dark version of header e.g. class="header dark clearfix" -->
+        <!-- "full-width": mandatory class for the full-width menu layout -->
+        <!-- "centered": mandatory class for the centered logo layout -->
+        <!-- ================ -->
+        <header class="header  fixed fixed-before  dark clearfix">
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3  hidden-xs ">
+                        <!-- header-left start -->
+                        <!-- ================ -->
+                        <div class="header-left clearfix">
+
+                            <!-- logo -->
+                            <div id="logo" class="logo">
+                                <a href="index.html"><img width="60" id="logo_img" src="/resources/img/billsnpay_white.png" alt="Billsnpay"/></a>
+                            </div>
+
+                            <!-- name-and-slogan -->
+                            <div class="site-slogan">
+                                Electronic bills presentment and payment platform
+                            </div>
+
+                        </div>
+                        <!-- header-left end -->
+
+                    </div>
+                    <div class="col-md-9">
+
+                        <!-- header-right start -->
+                        <!-- ================ -->
+                        <div class="header-right clearfix">
+
+                            <!-- main-navigation start -->
+                            <!-- classes: -->
+                            <!-- "onclick": Makes the dropdowns open on click, this the default bootstrap behavior e.g. class="main-navigation onclick" -->
+                            <!-- "animated": Enables animations on dropdowns opening e.g. class="main-navigation animated" -->
+                            <!-- "with-dropdown-buttons": Mandatory class that adds extra space, to the main navigation, for the search and cart dropdowns -->
+                            <!-- ================ -->
+                            <div class="main-navigation  animated with-dropdown-buttons">
+
+                                <!-- navbar start -->
+                                <!-- ================ -->
+                                <nav class="navbar navbar-default" role="navigation">
+                                    <div class="container-fluid">
+
+                                        <!-- Toggle get grouped for better mobile display -->
+                                        <div class="navbar-header">
+                                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse-1">
+                                                <span class="sr-only">Toggle navigation</span>
+                                                <span class="icon-bar"></span>
+                                                <span class="icon-bar"></span>
+                                                <span class="icon-bar"></span>
+                                            </button>
+
+                                            <!-- header-left start -->
+                                            <!-- ================ -->
+                                            <div class="header-left clearfix  visible-xs ">
+
+                                                <!-- logo -->
+                                                <div id="logo-mobile" class="logo">
+                                                    <!--TODO change the image logo here-->
+                                                    <a href="index.html"><img id="logo-img-mobile" src="/resources/img/billsnpay_white.png" alt="Billsnpay"/></a>
+                                                </div>
+
+                                                <!-- name-and-slogan -->
+                                                <div class="site-slogan hidden-xs">
+                                                   Electronic bills presentment and payment platform
+                                                </div>
+
+                                            </div>
+                                            <!-- header-left end -->
+
+                                        </div>
+
+
+
+                                        <!-- Collect the nav links, forms, and other content for toggling -->
+                                        <div class="collapse navbar-collapse" id="navbar-collapse-1">
+                                            <!-- main-menu -->
+                                            <ul class="nav navbar-nav ">
+
+                                                <li class="mega-menu">
+                                                    <a id="airtime-purchase-link" data-toggle="modal" href="#" data-target="#purchase-airtime" >Purchase Airtime</a>
+                                                </li>
+
+
+                                                <li class="mega-menu">
+                                                    <a href="/service.srf">Make a Payment</a>
+                                                </li>
+
+
+                                                <!-- mega-menu start -->
+                                                <li class="active mega-menu">
+                                                    <a href="/quickpay.srf" class="dropdown-toggle" >Quick Pay</a>
+                                                </li>
+
+
+
+                                                <li class="mega-menu">
+                                                    <a href="/make-a-donation.srf">Make a Donation</a>
+                                                </li>
+
+                                            </ul>
+                                            <!-- main-menu end -->
+
+                                            <!-- header buttons -->
+                                            <div class="header-dropdown-buttons">
+
+
+                                                <c:if test="${empty request.remoteUser}" >
+
+
+
+
+                                                    <a href="/login.srf" class="btn btn-sm hidden-xs btn-default">Log In <i class="fa fa-user pl-5"></i></a>
+                                                    <a href="/login.srf" class="btn btn-lg visible-xs btn-block btn-default">Log In <i class="fa fa-user pl-5"></i></a>
+
+                                                </c:if>
+
+                                                <c:if test="${not empty request.remoteUser}" >
+
+                                                    <a href="/app/dashboard.srf" class="btn btn-sm hidden-xs btn-default">Dashboard<i class="fa fa-laptop pl-5"></i></a>
+                                                    <a href="/app/dashboard.srf" class="btn btn-lg visible-xs btn-block btn-default">Dashboard<i class="fa fa-laptop pl-5"></i></a>
+
+
+                                                </c:if>
+
+                                             </div>
+                                            <!-- header buttons end-->
+
+                                        </div>
+
+                                    </div>
+                                </nav>
+                                <!-- navbar end -->
+
+                            </div>
+                            <!-- main-navigation end -->
+                        </div>
+                        <!-- header-right end -->
+
+                    </div>
+                </div>
+            </div>
+
+        </header>
+        <!-- header end -->
+    </div>
+    <!-- header-container end -->
+
+    <!-- banner start -->
+    <!-- ================ -->
+    <div class="banner clearfix">
+
+        <!-- slideshow start -->
+        <!-- ================ -->
+        <div class="slideshow">
+
+            <!-- slider revolution start -->
+            <!-- ================ -->
+            <div class="slider-revolution-5-container">
+                <div id="slider-banner-fullwidth-hero" class="slider-banner-fullwidth-hero dotted rev_slider" data-version="5.0">
+                    <ul class="slides">
+                        <!-- slide 1 start -->
+                        <!-- ================ -->
+                        <li data-transition="random" data-slotamount="default" data-masterspeed="default" data-title="Unlimited Options and Layouts">
+
+                            <!-- main image -->
+                            <img src="/resources/img/billnpayslider1.jpg"
+                                 alt="slidebg1" data-bgposition="center bottom"
+                                 data-kenburns="on" data-duration="30000"
+                                 data-ease="Linear.easeNone"
+                                 data-scalestart="100" data-scaleend="120"
+                                 data-rotatestart="0" data-rotateend="0"
+                                 data-offsetstart="0 0" data-offsetend="0 0" data-bgparallax="10"
+                                 class="rev-slidebg" data-no-retina=""/>
+
+                            <!-- Transparent Background -->
+                            <div class="tp-caption dark-translucent-bg"
+                                 data-x="center"
+                                 data-y="center"
+                                 data-start="0"
+                                 data-transform_in="opacity:0;s:600;e:Power2.easeInOut;"
+                                 data-transform_out="opacity:0;s:600;s:300;"
+                                 data-width="5000"
+                                 data-height="5000">
+                            </div>
+
+
+                            <!-- LAYER NR. 1 -->
+                            <div class="tp-caption large_white text-center hidden-xs"
+                                 data-x="center"
+                                 data-y="200"
+                                 data-start="500"
+                                 data-transform_idle="o:1;"
+                                 data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;"
+                                 data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                            >BillsnPay
+                            </div>
+
+                            <!-- LAYER NR. 2 -->
+                            <div class="tp-caption large_white tp-resizeme hidden-xs"
+                                 data-x="center"
+                                 data-y="250"
+                                 data-start="750"
+                                 data-transform_idle="o:1;"
+                                 data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;"
+                                 data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;">
+                                <div class="separator light"></div>
+                            </div>
+
+                            <!-- LAYER NR. 3 -->
+                            <div class="tp-caption medium_white text-center hidden-xs"
+                                 data-x="center"
+                                 data-y="290"
+                                 data-start="750"
+                                 data-transform_idle="o:1;"
+                                 data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;"
+                                 data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                 data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                 data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">Receiving payments for your services just got easier. <br/> Start Collecting your payments today <br/>
+                            </div>
+
+                            <!-- LAYER NR. 5 -->
+                            <div class="tp-caption text-center"
+                                 id="last-layer"
+                                 data-x="center"
+                                 data-y="430"
+                                 data-start="1000"
+                                 data-transform_idle="o:1;"
+                                 data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;"
+                                 data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                 data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                 data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;"
+                                 data-width="5000"
+                                 data-height="5000">
+
+
+
+                                <div id="searchResult" style="background-color: #fff" >
+                                    <div id="biller-result">
+                                        <div>
+                                            <p class="category">BILLERS</p>
+                                        </div>
+
+                                        <div class="biller-result-item" style="margin: 10px; background-color:#000;height:50px">
+
+                                        </div>
+
+                                        <div class="biller-result-item" style="margin: 10px; background-color:#000;height:50px">
+
+                                        </div>
+
+                                        <!--  <div class="biller-result-item" style="margin: 10px; background-color:#000;height:50px">
+
+                                          </div>
+  -->
+
+                                    </div>
+                                    <div id="service-result">
+
+                                        <div>
+
+                                            <p class="category" >SERVICES</p>
+
+                                        </div>
+
+
+                                        <div class="biller-result-item" style="margin: 10px; background-color:#000;height:50px">
+
+                                        </div>
+
+                                        <div class="biller-result-item" style="margin: 10px; background-color:#000;height:50px">
+
+                                        </div>
+
+                                        <div class="biller-result-item" style="margin: 10px; background-color:#000;height:50px">
+
+                                        </div>
+
+
+
+
+                                    </div>
+                                </div>
+
+
+                                <h:form prependId="false" id="search-form">
+
+                                    <p:inputText id="search" value="#{serviceSearchController.searchQuery}"
+                                                 pt:placeholder="Search for a Biller or Service."/>
+                                    <!--  <input type="text" name="search" id="search" placeholder="Search for a Biller or Service."/>
+
+                                    -->
+                                    <p:commandButton id="searchBtn" value="SEARCH"
+                                                     actionListener="#{serviceSearchController.searchServiceOrBiller}"/>
+                                </h:form>
+
+
+                                <!--    <input type="submit" id="searchBtn" value="SEARCH"/>-->
+
+                            </div>
+
+
+
+                            <!-- LAYER NR. 4 -->
+                            <div class="tp-caption text-center"
+                                 data-x="center"
+                                 data-y="430"
+                                 data-start="1000"
+                                 id="last-layer-2"
+                                 data-transform_idle="o:1;"
+                                 data-transform_in="y:[100%];opacity:0;s:2000;e:Power4.easeInOut;"
+                                 data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                 data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                 data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;"><a href="/signup.srf" id="signUpChange" class="btn btn-default btn-xl margin-clear radius-50 smooth-scroll">Become a biller</a>
+                            </div>
+
+
+
+
+
+                        </li>
+                        <!-- slide 1 end -->
+                    </ul>
+                </div>
+            </div>
+            <!-- slider revolution end -->
+
+        </div>
+        <!-- slideshow end -->
+
+    </div>
+    <!-- banner end -->
+
+    <div id="page-start"></div>
+
+    <!-- section start -->
+    <!-- ================ -->
+    <section class="light-gray-bg pv-30 clearfix">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <h1 class="text-center large">Welcome to Bills<span class="text-default">n</span>Pay</h1>
+                    <div class="separator"></div>
+                    <p class="large text-center">A must have for all small , medium or enterprise buisness owner, Send out electronic bills to your clientelle ,
+                        receive payments and so much more for free. its easy to set up and requires no previous IT knowledge . Sign up today to begin</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- section end -->
+
+    <!-- section start -->
+    <!--section shows testimonials-->
+    <!-- ================ -->
+   <!--
+   <section class="pv-40 clearfix">
+        <div class="white-bg owl-carousel content-slider-with-large-controls">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="testimonial text-center">
+                            <div class="testimonial-image">
+                                <img src="images/testimonial-1.jpg" alt="Jane Doe" title="Jane Doe" class="img-circle"/>
+                            </div>
+                            <h3>Just Perfect!</h3>
+                            <div class="separator"></div>
+                            <div class="testimonial-body">
+                                <blockquote>
+                                    <p>Sed ut perspiciatis unde omnis iste natu error sit voluptatem accusan tium dolore laud antium, totam rem dolor sit amet tristique pulvinar, turpis arcu rutrum nunc, ac laoreet turpis augue a justo.</p>
+                                </blockquote>
+                                <div class="testimonial-info-1">- Jane Doe</div>
+                                <div class="testimonial-info-2">By Company</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="testimonial text-center">
+                            <div class="testimonial-image">
+                                <img src="images/testimonial-2.jpg" alt="Jane Doe" title="Jane Doe" class="img-circle"/>
+                            </div>
+                            <h3>Amazing!</h3>
+                            <div class="separator"></div>
+                            <div class="testimonial-body">
+                                <blockquote>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et cupiditate deleniti ratione in. Expedita nemo, quisquam, fuga adipisci omnis ad mollitia libero culpa nostrum est quia eos esse vel!</p>
+                                </blockquote>
+                                <div class="testimonial-info-1">- Jane Doe</div>
+                                <div class="testimonial-info-2">By Company</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   -->
+    <!-- section end -->
+
+
+
+    <!-- section -->
+    <!-- ================ -->
+    <section class="pv-40 dark-translucent-bg" style="">
+        <div class="container">
+            <h1 class="large text-center text-default">Why choose <span class="text-default">Us</span></h1>
+            <div class="separator"></div>
+            <p class="text-center large">BillsnPay has a lot of tools and features to make your billing cycle seamless</p>
+            <br/>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-box-2 object-non-visible right" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon white-bg small circle text-default"><i class="fa fa-check"></i></span>
+                        <div class="body">
+                            <h3 class="title">Bill Creation &amp; Design</h3>
+                            <p>Easily create bills and send out to your consumers, hassle free.</p>
+                            <div class="separator-3"></div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="feature-box-2 object-non-visible right" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon default-bg small circle"><i class="icon-check"></i></span>
+                        <div class="body">
+                            <h3 class="title">Custom Templates</h3>
+                            <p>Design custom billing templates that promote your companys brand</p>
+                            <div class="separator-3"></div>
+                        </div>
+                    </div>
+                    <div class="feature-box-2 object-non-visible right" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon white-bg small circle text-default"><i class="fa fa-check"></i></span>
+                        <div class="body">
+                            <h3 class="title">Reports</h3>
+                            <p>Realtime dashboards and reports to help your buisness grow</p>
+                            <div class="separator-3"></div>
+                        </div>
+                    </div>
+                    <div class="feature-box-2 object-non-visible right" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon default-bg small circle"><i class="fa fa-check"></i></span>
+                        <div class="body">
+                            <h3 class="title">Batch Uploading</h3>
+                            <p>Upload bills to customers in batches and automate future uploads</p>
+                            <div class="separator-3"></div>
+                        </div>
+                    </div>
+                    <br/>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-box-2 object-non-visible" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon default-bg small circle"><i class="fa fa-check"></i></span>
+                        <div class="body">
+                            <h3 class="title">Bill Tracking</h3>
+                            <p>Realtime dashboards keep you updated on all uploaded bills activities</p>
+                            <div class="separator-2"></div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="feature-box-2 object-non-visible" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon white-bg small circle text-default"><i class="fa fa-check"></i></span>
+                        <div class="body">
+                            <h3 class="title">Notfications</h3>
+                            <p>Automatic notifications on all billing activities</p>
+                            <div class="separator-2"></div>
+                        </div>
+                    </div>
+                    <div class="feature-box-2 object-non-visible" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon default-bg small circle"><i class="fa fa-check"></i></span>
+                        <div class="body">
+                            <h3 class="title">Quick Payment</h3>
+                            <p>Simple payment flow</p>
+                            <div class="separator-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="feature-box-2 object-non-visible" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon white-bg small circle text-default"><i class="fa fa-check"></i></span>
+                        <div class="body">
+                            <h3 class="title">Receipt Generation</h3>
+                            <p>Automatic custom receipt generation</p>
+                            <div class="separator-2"></div>
+                        </div>
+                    </div>
+                    <br/>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- section end -->
+
+    <!-- section start -->
+    <!-- ================ -->
+
+    <!-- section end -->
+
+    <!-- footer top start -->
+    <!-- ================ -->
+    <div class="light-gray-bg footer-top border-clear">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- footer top end -->
+    <!-- footer start (Add "dark" class to #footer in order to enable dark footer) -->
+    <!-- ================ -->
+    <footer id="footer" class="clearfix ">
+
+        <!-- .footer start -->
+        <!-- ================ -->
+        <div class="footer">
+            <div class="container-fluid">
+                <div class="footer-inner">
+                    <div class="row">
+                        <div class="col-sm-6 col-md-3 col-lg-2 col-lg-offset-1">
+                            <div class="footer-content">
+                                <h2 class="title">Find Us</h2>
+                                <ul class="list-icons">
+                                    <li><i class="fa fa-map-marker pr-10 text-default"></i> www.billsnpay.com</li>
+                                    <li><i class="fa fa-phone pr-10 text-default"></i> +234 803 960 1464</li>
+                                    <li><a href="mailto:info@billsnpay.com"><i class="fa fa-envelope-o pr-10"></i>info@billsnpay.com</a></li>
+                                </ul>
+                              <!--  <a class="collapsed map-show btn-lg-link padding-hor-clear" data-toggle="collapse" href="#collapseMap" aria-expanded="false" aria-controls="collapseMap"><i class="fa fa-map pr-20"></i>Show Map</a>
+                           -->
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3 col-lg-2 col-lg-offset-1">
+                            <div class="footer-content">
+                                <h2 class="title">Follow Us</h2>
+                                <ul class="social-links circle animated-effect-1">
+
+                                    <li class="facebook"><a target="_blank" href="https://www.facebook.com/BillsnPay-897932020305145/"><i class="fa fa-facebook"></i></a></li>
+                                    <li class="twitter"><a target="_blank" href="http://www.twitter.com/billsnpay2"><i class="fa fa-twitter"></i></a></li>
+                                    <li class="linkedin"><a target="_blank" href="https://www.linkedin.com/company/billsnpay"><i class="fa fa-linkedin"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="clearfix visible-sm"></div>
+                        <div class="col-md-6 col-lg-4 col-lg-offset-1">
+                            <div class="footer-content">
+                                <h2 class="title">Contact Us</h2>
+                                <div class="alert alert-success hidden" id="MessageSent2">
+                                    We have received your message, we will contact you very soon.
+                                </div>
+                                <div class="alert alert-danger hidden" id="MessageNotSent2">
+                                    Oops! Something went wrong please refresh the page and try again.
+                                </div>
+                                <form role="form" id="footer-form" class="margin-clear">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="form-group has-feedback mb-10">
+                                                <label class="sr-only" for="name2">Name</label>
+                                                <input type="text" class="form-control" id="name2" placeholder="Name" name="name2"/>
+                                                <i class="fa fa-user form-control-feedback"></i>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group has-feedback mb-10">
+                                                <label class="sr-only" for="name2">Phone Number</label>
+                                                <input type="text" class="form-control" id="phoneNumber" placeholder="Phone Number" name="phoneNumber"/>
+                                                <i class="fa fa-phone form-control-feedback"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group has-feedback mb-10">
+                                                <label class="sr-only" for="email2">Email address</label>
+                                                <input type="email" class="form-control" id="email2" placeholder="Enter email" name="email2"/>
+                                                <i class="fa fa-envelope form-control-feedback"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group has-feedback mb-10">
+                                        <label class="sr-only" for="message2">Message</label>
+                                        <textarea class="form-control" rows="4" id="message2" placeholder="Message" name="message2"/>
+                                        <i class="fa fa-pencil form-control-feedback"></i>
+                                    </div>
+                                    <input type="submit" value="Send" class="margin-clear submit-button radius-50 btn btn-default"/>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <!-- section start -->
+                    <!-- ================ -->
+                    <section id="collapseMap">
+                        <div id="map-canvas"></div>
+                    </section>
+                    <!-- section end -->
+                </div>
+            </div>
+        </div>
+        <!-- .footer end -->
+
+        <!-- .subfooter start -->
+        <!-- ================ -->
+        <div class="subfooter default-bg">
+            <div class="container">
+                <div class="subfooter-inner">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p class="text-center">Copyright © 2016 BillsnPay. A CWG Plc Initiative. All Rights Reserved</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- .subfooter end -->
+
+    </footer>
+    <!-- footer end -->
+
+
+    <div class="modal fade" id="purchase-airtime" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+                            <h4 class="modal-title" id="myModalLabel">Airtime Purchase</h4>
+                        </div>
+
+                        <h:form id="purchase-airtime-form">
+
+                        <div class="modal-body">
+
+
+                            <div class="row" style="margin-left:5px">
+                                <span style="color: #ff2b1c">
+                                 <h:outputText value="#{airtimePurchaseController.errorMsg}" id="errorMsg"/>
+                                </span>
+
+
+                            </div>
+                                <div class="form-group">
+                                    <label for="phoneNumberAirtime">Phone Number</label>
+
+                                    <p:inputMask
+                                            pt:placeholder="Phone Number" prependId="false"
+                                            id="phoneNumberAirtime"
+                                            requiredMessage="required"
+                                            value="#{airtimePurchaseController.phoneNumber}"
+                                            mask="9999 999 9999"
+                                            class="form-control"
+                                            type="text" required="true">
+
+                                        <p:ajax event="keyup"  listener="#{airtimePurchaseController.valuateProvider}" />
+
+                                    </p:inputMask>
+                                    <p:message for="phoneNumberAirtime" />
+                                </div>
+
+                                <p:inputText type="hidden"
+                                             id="selectedIndex" value="#{airtimePurchaseController.selectedIndex}"/>
+
+
+
+                                <div class="form-group">
+                                    <select id="telco-provider" class="show-html">
+                                        <option></option>
+                                        <option
+                                                data-img-src='resources/img/telecom/MTN-logo.png'
+                                                value='1'>Mtn</option>
+
+                                        <option
+                                                data-img-src='resources/img/telecom/glo.png'
+                                                value='2'>Glo</option>
+
+                                        <option
+                                                data-img-src='resources/img/telecom/9mobile.png'
+                                                value='3'>9Mobile</option>
+                                        <option
+                                                data-img-src='resources/img/telecom/airtel.png'
+                                                value='4'>Airtel</option>
+                                    </select>
+                                </div>
+
+                                <script>
+
+                                    function selectNetwork(networkId){
+                                        console.log("Selected netword id : " + networkId);
+                                       // $("div.thumbnail").removeClass("selected");
+                                        // Syncs the picker with the current selected values on the 'select' element
+                                        $("select#telco-provider").val(networkId);
+                                        $("select#telco-provider")
+                                            .data('picker').sync_picker_with_select();
+
+                                    }
+                                </script>
+
+                            <div class="form-group">
+
+                                <div style="display: none">
+
+                                    <p:inputText
+                                            pt:placeholder="Amount" prependId="false"
+                                            id="hiddenRequestType"
+                                            requiredMessage="required"
+                                            value="#{airtimePurchaseController.selectedRequestType}"
+                                            class="form-control" required="true"/>
+
+
+                                    <p:inputText
+                                            pt:placeholder="Amount" prependId="false"
+                                            id="openAirtimeDialogue"
+                                            requiredMessage="required"
+                                            value="#{airtimePurchaseController.openAirtimeDialogue}"
+                                            class="form-control" required="true"/>
+
+                                    <p:commandButton
+                                            id="update-requestType"
+                                            type="submit"
+                                            styleClass="btn btn-sm btn-default"
+                                            process="@this hiddenRequestType selectedIndex" actionListener="#{airtimePurchaseController.resolveRequestTypeSelection}"
+                                            value="Calculate" />
+
+
+                                </div>
+
+
+                                <label for="requestType">Recharge Type</label>
+                                <select id="requestType" name="requestType" class="form-control">
+
+                                    <option value="mobile-recharge">Mobile Top up</option>
+                                    <c:if test="#{airtimePurchaseController.mobileDataPurchaseEnabled}">
+                                        <option value="data-recharge">Data Recharge</option>
+                                    </c:if>
+
+                                </select>
+
+
+                                <script>
+
+                                    $(document).ready(function(){
+
+                                        $("button#purchase-airtime-form\\:update-requestType").click();
+
+                                        $("select#requestType").change(function(){
+                                            console.log("updating the selected request function");
+                                            $("input#purchase-airtime-form\\:hiddenRequestType").val($(this).val());
+                                            $("button#purchase-airtime-form\\:update-requestType").click();
+                                        });
+                                    });
+
+                                    /**
+                                     *function is called to fix the ui of the select list
+                                     * @param presetAmount
+                                     */
+                                    function postUpdateRequestFunction(presetAmount){
+
+                                        console.log("preset amount : "+ presetAmount);
+                                        /**
+                                        if(presetAmount == "true"){
+
+                                            console.log("it is true will fix ui here");
+                                           $($("label#purchase-airtime-form\\:amountSelectLabel").html()).insertAfter($("div#btn-hidden-div"));
+                                            $("label#purchase-airtime-form\\:amountSelectLabel").html("");
+                                            addOnClickHandler();
+                                        }**/
+                                    }
+                                </script>
+
+
+
+                            </div>
+
+
+                                <div class="form-group">
+
+                                    <p:outputPanel id="amountFieldWrapper">
+
+                                        <label for="amount"><h:outputText value="Data Bundle"
+                                                rendered="#{airtimePurchaseController.presetAmountInput eq true}"/>
+                                            <h:outputText value="Amount (₦)"
+                                                          rendered="#{airtimePurchaseController.presetAmountInput eq false}"/></label>
+
+                                        <div style="display: none;" id="btn-hidden-div">
+
+                                            <p:inputText
+                                                    pt:placeholder="Amount" prependId="false"
+                                                    rendered="#{airtimePurchaseController.presetAmountInput eq true}"
+                                                    id="amountHidden"
+                                                    requiredMessage="required"
+                                                    value="#{airtimePurchaseController.amount}"
+                                                    class="form-control"
+                                                    minValue="100"
+                                                    maxValue="1000000"
+                                                    type="number" required="true">
+                                            </p:inputText>
+
+
+
+                                        </div>
+
+
+                                        <p:outputPanel id="amountSelectLabel" rendered="#{airtimePurchaseController.presetAmountInput eq true}">
+
+                                            <select  id="presetAmountSelect" name="presetAmountSelect" class="form-control">
+
+                                                <ui:repeat value="#{airtimePurchaseController.presetAmountInputs}" var="presetAmount">
+                                                    <option value="#{presetAmount.amount}"><h:outputText value="#{presetAmount.amountDescription}"/></option>
+                                                </ui:repeat>
+                                            </select>
+
+
+                                        </p:outputPanel>
+
+                                        <p:remoteCommand partialSubmit="true"
+                                                         process="@this"
+                                                         name="calculateAmountPayable" actionListener="#{airtimePurchaseController.calculateAmountPayable}" style="display: none;" />
+
+                                        <script>
+
+                                            function updateForm(){
+
+                                                $("input#purchase-airtime-form\\:amountHidden").val($("select#presetAmountSelect").val());
+                                                console.log("amount to call amount payable")
+                                                // calculateAmountPayable({amount: '1000'});
+                                                var amount = $("select#presetAmountSelect").val()
+
+                                                calculateAmountPayable([{name:'x', value: amount}, {name:'y', value:20}]);
+                                            }
+
+                                            function addOnClickHandler(){
+
+                                                updateForm();
+
+                                                //calc-amount-payable
+
+                                                $("select#presetAmountSelect").change(function(){
+
+                                                    updateForm();
+
+                                                });
+                                            }
+
+                                            $(document).ready(function(){
+                                               addOnClickHandler();
+
+
+                                            });
+
+
+                                            function showAirtimeModal() {
+
+                                                if($("input#purchase-airtime-form\\:openAirtimeDialogue").val() === "true"){
+                                                    $("a#airtime-purchase-link").delay(20000).click();
+
+                                                    try{
+                                                        console.log("register page loaded");
+
+                                                        exo.onPageLoaded();
+
+                                                    }catch(err){
+
+                                                    }
+                                                }
+
+                                            }
+
+                                        </script>
+
+
+                                        <p:inputText
+                                                pt:placeholder="Amount" prependId="false"
+                                                rendered="#{airtimePurchaseController.presetAmountInput eq false}"
+                                                id="amount"
+                                                requiredMessage="required"
+                                                value="#{airtimePurchaseController.amount}"
+                                                class="form-control"
+                                                minValue="100"
+                                                maxValue="1000000"
+                                                type="number" required="true">
+
+                                            <p:ajax event="change" process="@this"
+                                                    listener="#{airtimePurchaseController.resolveRequestTypeSelection}"/>
+
+
+                                        </p:inputText>
+
+
+                                    </p:outputPanel>
+
+
+                                    <p:message for="amount" />
+                                </div>
+
+                            <p:outputPanel id="paymentSummary">
+
+
+                                <span style="color: #3697d9"><h:outputText value="#{airtimePurchaseController.amountDescription}" /></span>
+
+                                <div class="form-group">
+
+                                    <label for="requestType">Your discounted payment for this purchase is </label>
+
+
+                                    <!--paymentSummary-->
+                                    <p:inputText
+                                            pt:placeholder="Amount" prependId="false"
+                                            id="amountToPay"
+                                            requiredMessage="required"
+                                            value="#{airtimePurchaseController.amountToBeCharged}"
+                                            class="form-control"
+                                            disabled="true"
+                                            minValue="100"
+                                            maxValue="1000000"
+                                            type="text" required="false"/>
+
+                                </div>
+
+
+                            </p:outputPanel>
+
+
+
+
+
+                            <script>
+                                function closeModal(){
+                                    $("button#closeQuickBillModal").click();
+                                }
+                            </script>
+                            <div class="modal-footer">
+
+                                <p:commandButton
+                                        type="submit"
+                                        styleClass="btn btn-sm btn-default"
+                                        process="@form" actionListener="#{airtimePurchaseController.purchaseAirtime}"
+                                        complete="alert('finish')"
+                                        value="Purchase" />
+
+
+
+                            </div>
+                        </div>
+
+
+
+                        </h:form>
+                    </div>
+
+                </div>
+
+
+
+    </div>
+
+
+
+
+</div>
+<!-- page-wrapper end -->
+
+<!-- JavaScript files placed at the end of the document so the pages load faster -->
+<!-- ================================================== -->
+<!-- Jquery and Bootstap core js files -->
+<script type="text/javascript" src="/resources/web-theme/plugins/jquery.min.js"></script>
+<script type="text/javascript" src="/resources/web-theme/bootstrap/js/bootstrap.min.js"></script>
+<!-- Modernizr javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/modernizr.js"></script>
+<script type="text/javascript" src="/resources/web-theme/plugins/rs-plugin-5/js/jquery.themepunch.tools.min.js?rev=5.0"></script>
+<script type="text/javascript" src="/resources/web-theme/plugins/rs-plugin-5/js/jquery.themepunch.revolution.min.js?rev=5.0"></script>
+<!-- Isotope javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/isotope/isotope.pkgd.min.js"></script>
+<!-- Magnific Popup javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- Appear javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/waypoints/jquery.waypoints.min.js"></script>
+<!-- Count To javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/jquery.countTo.js"></script>
+<!-- Parallax javascript -->
+<script src="/resources/web-theme/plugins/jquery.parallax-1.1.3.js"></script>
+<!-- Contact form -->
+<script src="/resources/web-theme/plugins/jquery.validate.js"></script>
+<!-- Google Maps javascript -->
+<!--<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?v=3.exp&amp;key=your_google_map_key"></script>
+<script type="text/javascript" src="/resources/web-theme/js/google.map.config.js"></script>-->
+<!-- Background Video -->
+<script src="/resources/web-theme/plugins/vide/jquery.vide.js"></script>
+<!-- Owl carousel javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/owl-carousel/owl.carousel.js"></script>
+<!-- Pace javascript -->
+<script type="text/javascript" data-pace-options='{ "ajax": false }' src="/resources/web-theme/plugins/pace/pace.min.js"></script>
+
+<!-- SmoothScroll javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/jquery.browser.js"></script>
+<script type="text/javascript" src="/resources/web-theme/plugins/SmoothScroll.js"></script>
+<!-- Initialization of Plugins -->
+<script type="text/javascript" src="/resources/web-theme/js/template.js"></script>
+<!-- Custom Scripts -->
+<script type="text/javascript" src="/resources/web-theme/js/custom.js"></script>
+
+<!-- Search Script -->
+<script type="text/javascript" src="./resources/web-theme/js/search.js"></script>
+
+<script type="text/javascript" src="./resources/js/image-picker.js"></script>
+
+<script>
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-90662214-1', 'auto');
+    ga('send', 'pageview');
+</script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">var Tawk_API=Tawk_API||{},
+    Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),
+    s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/5891b52a2051070a0c59f51c/default';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
+</script>
+
+
+
+<script>
+
+
+    $("select#telco-provider").imagepicker({
+        clicked:function(){
+            console.log($(this).val());
+
+            $("input#purchase-airtime-form\\:selectedIndex").val($(this).val());
+            //console.log("value of the hidden value " + $("input#purchase-airtime-form\\:selectedIndex").val());
+            $("button#purchase-airtime-form\\:update-requestType").click();
+
+        }
+    });
+
+    $(document).ready(function(){
+        //refresh the form
+
+        $("input#purchase-airtime-form\\:phoneNumberAirtime").val("");
+        $("input#purchase-airtime-form\\:selectedIndex").val("");
+        $("select#telco-provider")
+            .data('picker').sync_picker_with_select();
+    });
+
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+apply plugin: 'war'
+apply plugin: 'spring-boot'
+apply plugin: 'application'
+
+
+springBoot {
+    executable = true
+}
+
+bootRun {
+    addResources = true
+}
+
+mainClassName = 'com.cwg.billsnpay.SettlementServer'
+
+dependencies {
+
+    compile project(":bnp-camel-core")
+
+}

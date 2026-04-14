@@ -1,0 +1,319 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <f:metadata>
+        <f:viewParam name="reportType" value="#{billerReportController.reportType}"/>
+        <f:viewAction action="#{billerReportController.getUnpaidReportData}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Reports
+    </ui:define>
+
+
+    <ui:define name="body">
+
+        <h:form id="reportForm" prependId="false">
+
+            <p:growl id="growl" showDetail="false" />
+
+            <div style="display: none;">
+
+                <p:inputText
+                        prependId="false"
+                        id="statusUpdateType"
+                        value="#{billerReportController.statusUpdateType}"
+                        class="form-control"
+                        type="hidden">
+
+                </p:inputText>
+
+
+                <p:commandButton
+                        type="submit"
+                        prependId="false"
+                        id="updateStatusBtn"
+                        styleClass="btn btn-sm btn-default"
+                        process="@form" actionListener="#{billerReportController.updateBillStatus}"
+                        update="growl reportForm"
+                        value="Update" />
+
+
+            </div>
+
+
+        <div class="row">
+            <!-- main start -->
+            <!-- ================ -->
+            <div class="main col-md-12">
+
+                <h1 class="page-title">Unpaid Bills</h1>
+
+
+                <a href="#" id="open-options" data-toggle="modal"
+                   data-target="#billModalStatus"></a>
+
+                <div class="separator-2"></div>
+
+
+                <p:dataTable id="reportTable" prependId="false"
+                             widgetVar="reportTable"
+                             var="row" value="#{billerReportController.foundTransactions}" rows="10"
+                             paginator="true"
+                             filteredValue="#{billerReportController.filteredTransactions}"
+                             emptyMessage="no bills sent found for this criteria"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15">
+
+                    <f:facet name="header">
+                        <p:outputPanel>
+                            <h:outputText value="Search" />
+                            <p:inputText id="globalFilter" onkeyup="PF('reportTable').filter()"
+                                         style="width:150px" placeholder="Enter keyword"/>
+                        </p:outputPanel>
+                    </f:facet>
+
+                    <p:column headerText="Bill Reference">
+                        <h:outputText value="#{row.billReference}" />
+                    </p:column>
+
+                    <p:column filterBy="#{row.nameOnReciept}" headerText="Consumer Name" filterMatchMode="contains">
+                        <h:outputText value="#{row.nameOnReciept}" />
+                    </p:column>
+
+                    <p:column filterBy="#{row.billName}" headerText="Bill Name" filterMatchMode="contains">
+                        <h:outputText value="#{row.billName}" />
+                    </p:column>
+
+
+                    <p:column  headerText="Amount Due">
+                        <h:outputText value="#{row.currencySymbol}"/>
+                        <h:outputText value="#{row.amountPayable}">
+                        <f:convertNumber currencySymbol=""  type="currency" />
+                    </h:outputText>
+                    </p:column>
+
+
+
+                    <p:column headerText="Issue Date">
+                        <h:outputText value="#{row.issueDateFormatted}" />
+                    </p:column>
+
+                    <p:column headerText="Email">
+                        <h:outputText value="#{row.memberEmail}" />
+                    </p:column>
+
+                    <p:column headerText="Phone Number">
+                        <h:outputText value="#{row.memberPhoneNumber}" />
+                    </p:column>
+
+                    <p:column headerText="Action">
+
+                        <p:commandLink
+                                id="show-menu" href="#" style="color:#fff; margin-left: 10px"
+                                ajax="true" async="true"
+                                       class="btn radius-30 btn-dark btn-sm">
+                            <i class="fa fa-pencil-square"></i>
+                            <p:ajax event="click" oncomplete="showStatusChangeDialogue();"
+                                    udpate="formPanel"
+                                    async="true"
+                                    listener="#{billerReportController.setSelectedTransaction(row)}"/>
+                        </p:commandLink>
+
+
+
+                        <p:tooltip id="toolTipFade" for="show-menu" value="Update Status" position="top"/>
+
+
+                    </p:column>
+
+
+                </p:dataTable>
+
+                <script>
+
+                    function showStatusChangeDialogue(){
+                       console.log("status dialogue showing size of selector : "+ $("a#open-options").length);
+                       $("a#open-options").click();
+                      //  $('#billModalStatus').modal('show');
+
+                      //  console.log(jQuery.fn.jquery);
+                    }
+                </script>
+
+                <h3>Export Report to</h3>
+                <h:commandLink style="width: 60px !important;">
+                    <img width="50" style="margin-right: 0px!important; display : inline; " height="50" src="/resources/img/icons/Graphicloads-Filetype-Excel-xls.ico"/>
+                    <p:dataExporter type="xls" target="reportTable" fileName="unpaid" pageOnly="false"/>
+                </h:commandLink>
+
+                <h:commandLink>
+                    <img width="50" height="50"  style="margin-right: 0px!important; display : inline;" src="/resources/img/icons/Graphicloads-Filetype-Pdf.ico"/>
+                 <!--   <p:graphicImage name="/resources/img/icons/Graphicloads-Filetype-Pdf.ico" />-->
+                    <p:dataExporter type="pdf" target="reportTable" fileName="unpaid" pageOnly="false" />
+                </h:commandLink>
+
+
+            </div>
+
+
+
+            <div class="modal fade" id="billModalStatus" tabindex="-1" role="dialog"
+                    aria-labelledby="billModalStatusLabel" aria-hidden="true">
+
+
+                    <p:outputPanel id="formPanel">
+
+
+
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+                                    <h4 class="modal-title" id="billModalStatusLabel">Update Bill Status</h4>
+                                </div>
+
+                                <div class="modal-body">
+
+                                    <h2>Update Bill Status</h2>
+
+
+                                    <div class="form-group">
+                                        <select id="display-status" class="form-control m-b ebpp-select">
+                                            <option value="O">Paid Offline</option>
+                                            <option value="C">Canceled</option>
+                                        </select>
+                                   </div>
+
+
+                       <!--             <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <p:inputText
+                                                pt:placeholder="First Name" prependId="false"
+                                                id="firstName"
+                                                requiredMessage="required"
+                                                value="#{billManagementController.quickBillDto.firstName}"
+                                                class="form-control"
+                                                type="text" required="true">
+
+                                        </p:inputText>
+                                        <p:message for="firstName" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="phoneNumber">Phone Number</label>
+                                        <p:inputText
+                                                pt:placeholder="Phone Number" prependId="false"
+                                                id="phoneNumber"
+                                                requiredMessage="required"
+                                                value="#{billManagementController.quickBillDto.phoneNumber}"
+                                                validatorMessage="Invalid phone number"
+                                                class="form-control"
+                                                type="text"
+                                                required="true">
+                                            <f:validateRegex pattern="(^[+]?[0-9]+$)?" />
+                                            <f:validateLength minimum="11" maximum="11" />
+                                        </p:inputText>
+                                        <p:message for="phoneNumber" />
+                                    </div>
+              -->
+
+                                </div>
+
+                                <script>
+                                    function closeModal(){
+                                        $("button#closeQuickBillModal").click();
+                                    }
+                                </script>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-sm btn-dark"
+                                            id="closeModal"
+                                            data-dismiss="modal">Close</button>
+
+                                    <button type="button" class="btn btn-sm btn-success" onclick="confirmStatusChange();">
+                                        Update Status </button>
+
+                                    <script>
+                                        function confirmStatusChange(){
+
+                                            var shouldUpdate =
+                                                    confirm("Do you want to update this bill ? , Warning!!! action cannot be undone ");
+
+                                            if(shouldUpdate){
+                                                //first close modal then call update
+
+                                                $("button#closeModal").click();
+
+                                                $("input#statusUpdateType")
+                                                        .val($("select#display-status").val());
+
+                                                $("button#updateStatusBtn").click();
+                                            }
+
+                                        }
+                                    </script>
+                               <!--     <p:commandButton
+                                            type="submit"
+                                            styleClass="btn btn-sm btn-default"
+                                            process="@form" actionListener="#{billManagementController.quickBillConsumer}"
+                                            update="growl quickBillForm"
+                                            complete="alert('finish')"
+                                            value="Send Bill" />-->
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </p:outputPanel>
+
+
+            </div>
+
+
+         <!--   &lt;!&ndash; sidebar start &ndash;&gt;
+            &lt;!&ndash; ================ &ndash;&gt;
+            <aside class="col-md-2 col-lg-2 col-md-pull-9 col-lg-pull-10">
+                <div class="sidebar">
+                    <div class="block clearfix">
+                        <nav>
+                            <ul class="nav nav-stacked">
+                          &lt;!&ndash;      <li>
+                                    <h:outputLink id="paid" value="/app/biller/bs/bills/template/create.srf">
+                                        <span class="icon default-bg circle"><i class="fa fa-plus"></i></span>
+                                    </h:outputLink>
+                                    <p:tooltip id="toolTipFade"
+                                               for="paid" value="Paid Bills" position="right"/>
+
+                                </li>
+
+                                <li>
+                                    <h:outputLink id="unpaid" value="/app/biller/bs/bills/template/create.srf">
+                                        <span class="icon default-bg circle"><i class="fa fa-plus"></i></span>
+                                    </h:outputLink>
+                                    <p:tooltip id="tip-unpaid"
+                                               for="unpaid" value="Pending Bills" position="right"/>
+
+                                </li>&ndash;&gt;
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </aside>
+
+-->
+        </div>
+
+        </h:form>
+
+
+    </ui:define>
+
+</ui:composition>

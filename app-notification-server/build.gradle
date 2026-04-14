@@ -1,0 +1,20 @@
+apply plugin: 'war'
+apply plugin: 'spring-boot'
+apply plugin: 'application'
+
+
+springBoot {
+    executable = true
+}
+
+bootRun {
+    addResources = true
+}
+
+mainClassName = 'com.app.base.NotificationServer'
+
+dependencies {
+
+    compile project(":bnp-camel-core")
+
+}

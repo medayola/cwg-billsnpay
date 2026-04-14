@@ -1,0 +1,100 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <f:metadata>
+
+        <f:viewAction action="#{editBillNotificationController.initController}"/>
+        <f:viewParam name="templateId" value="#{editBillNotificationController.billId}"/>
+    </f:metadata>
+
+
+
+
+
+    <ui:define name="title">
+        <h:outputText value="#{editBillNotificationController.bill.name}" /> Notification Settings
+    </ui:define>
+
+
+    <ui:define name="body">
+
+        <h:form id="update-notification-form" prependId="false">
+
+        <p:growl id="growl" showDetail="true" />
+
+        <p:messages id="growl-errors" showDetail="true" autoUpdate="true" closable="true" />
+
+        <div class="row" style="margin-top: 20px;">
+
+        <div class="col-lg-3"></div>
+        <div class="col-lg-6">
+
+            <div class="ibox-content">
+
+                <h1 align="center"> <h:outputText value="#{editBillNotificationController.bill.name}" /> Notification Template Settings</h1>
+
+
+                <div class="form-group">
+
+                    <label for="receiptTemplateId">Receipt Template</label>
+                    <p:selectOneMenu requiredMessage="Choose a receipt template"
+                                     required="true"
+                                     id="receiptTemplateId" value="#{editBillNotificationController.receiptTemplateId}" styleClass="form-control">
+                        <f:selectItem itemLabel="Select Template Type" itemValue="" noSelectionOption="true" />
+                        <f:selectItems value="#{editBillNotificationController.receiptTemplates}" />
+                    </p:selectOneMenu>
+
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="invoiceTemplateId">Invoice Template</label>
+                    <p:selectOneMenu
+                                     id="invoiceTemplateId" value="#{editBillNotificationController.invoiceTemplateId}" styleClass="form-control">
+                        <f:selectItem itemLabel="Select Template Type" itemValue="" noSelectionOption="true" />
+                        <f:selectItems value="#{editBillNotificationController.invoiceTemplates}" />
+                    </p:selectOneMenu>
+
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <p:commandButton
+                            styleClass="btn btn-sm btn-default"
+                            value="Update"
+                            actionListener="#{editBillNotificationController.updateBillNotificationTemplates}"
+                            update="update-notification-form"   process="@form"/>
+
+                </div>
+
+
+
+
+
+
+            </div>
+
+
+        </div>
+
+        <div class="col-lg-3"></div>
+
+        </div>
+
+
+        </h:form>
+    </ui:define>
+
+
+
+</ui:composition>

@@ -1,0 +1,94 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <div class="stats">
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <c:if test="#{p:ifGranted('ROLE_CREATE_ADMIN')}">
+
+                    <a href="/app/admin/user/home.srf">
+                        <div class="col-md-3 col-xs-6 text-center">
+                            <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                                <span class="icon without-bg text-center"><i class="text-default fa fa-user"></i></span>
+                                <h3>Manage Users<br/></h3>
+                            </div>
+                        </div>
+                    </a>
+
+                </c:if>
+
+
+                <c:if test="#{p:ifGranted('ROLE_CREATE_ADMIN')}">
+
+                    <a href="/app/customization/home.srf">
+                        <div class="col-md-3 col-xs-6 text-center">
+                            <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                                <span class="icon without-bg text-center"><i class="text-default fa fa-cog"></i></span>
+                                <h3>Customizations<br/></h3>
+                            </div>
+                        </div>
+                    </a>
+
+                </c:if>
+
+
+
+                <c:if test="#{p:ifGranted('ROLE_VIEW_SETTLEMENT_REPORT')}">
+
+                    <a href="/app/admin/settlement/home.srf">
+                        <div class="col-md-3 col-xs-6 text-center">
+                            <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                                <span class="icon without-bg text-center">
+                                    <i class="text-default fa fa-user"></i></span>
+                                <h3>Biller Settlements<br/></h3>
+                            </div>
+                        </div>
+                    </a>
+
+                </c:if>
+
+
+                <c:if test="#{p:ifGranted('ROLE_VIEW_REVENUE_DASHBOARD')}">
+
+                    <a href="/app/revenue-dashboard.srf">
+                        <div class="col-md-3 col-xs-6 text-center">
+                            <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                                <span class="icon without-bg text-center">
+                                    <i class="text-default fa fa-tachometer"></i></span>
+                                <h3>Revenue Dashboard<br/></h3>
+                            </div>
+                        </div>
+                    </a>
+
+                </c:if>
+
+
+
+
+                <a href="/logout">
+
+
+                    <div class="col-md-3 col-xs-6 text-center">
+                        <div class="feature-box shadow-narrow bordered pv-20 light-gray-bg object-non-visible" data-animation-effect="fadeIn" data-effect-delay="300">
+                            <span class="icon without-bg text-center"><i class="text-default fa fa-power-off"></i></span>
+                            <h3>Log out</h3>
+                        </div>
+                    </div>
+                </a>
+
+
+
+            </div>
+          </div>
+
+
+
+
+    </div>
+
+</ui:composition>

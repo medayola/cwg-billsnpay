@@ -1,0 +1,119 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <f:metadata>
+        <f:viewParam name="billRef" value="#{transactionSearchController.searchQuery}"/>
+        <f:viewAction action="#{transactionSearchController.searchByReference}"/>
+    </f:metadata>
+
+
+
+    <ui:define name="title">
+        Quick Pay
+    </ui:define>
+
+
+    <ui:define name="container-overload">
+
+        <h:form id="quick-bill-form">
+
+
+            <!-- section start -->
+            <!-- ================ -->
+            <div class="dark-bg section">
+                <div class="container">
+                    <!-- filters start -->
+                    <div class="sorting-filters text-center mb-20">
+                        <h2 class="title object-non-visible" data-animation-effect="fadeIn" data-effect-delay="100"><strong>Quick Pay</strong></h2>
+
+                        <div class="separator object-non-visible mt-10" data-animation-effect="fadeIn" data-effect-delay="100"></div>
+                        <p class="text-center object-non-visible" data-animation-effect="fadeIn" data-effect-delay="100">
+                            In a hurry? Quickly enter your bill reference or unique number to make a payment
+                        </p>
+                             <div class="form-group">
+                                <label></label>
+                                <div class="row grid-space-10">
+                                    <div class="col-sm-3">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <p:inputText
+                                                pt:placeholder="Search"
+                                                prependId="false"
+                                                style="text-align: center;"
+                                                requiredMessage="enter bill reference or unique identifier"
+                                                value="#{transactionSearchController.searchQuery}"
+                                                class="form-control"
+                                                type="text"
+                                                required="true">
+
+                                            <p:ajax event="change" update="search-results"
+                                                    listener="#{transactionSearchController.searchByReference}"/>
+                                            <p:ajax event="blur" update="search-results"
+                                                    listener="#{transactionSearchController.searchByReference}"
+                                            />
+
+                                        </p:inputText>
+                                    </div>
+                                    <div class="col-sm-3">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-sm-5">
+                                </div>
+                                <div class="col-sm-2">
+                                    <p:commandButton value="Find" update="search-results">
+
+                                        <p:ajax event="click" update="search-results"
+                                                listener="#{transactionSearchController.searchByReference}"/>
+
+                                    </p:commandButton>
+
+                                </div>
+                                <div class="col-sm-5">
+                                </div>
+                            </div>
+                    </div>
+                    <!-- filters end -->
+                </div>
+            </div>
+            <!-- section end -->
+
+
+
+            <ui:include src="/WEB-INF/templates/bill-search-results.xhtml"/>
+
+
+
+
+        </h:form>
+
+
+        <script>
+
+            $(document).ready(function(){
+
+
+                $('form').on('keyup keypress', function(e) {
+                    var keyCode = e.keyCode || e.which;
+                    if (keyCode === 13) {
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+
+
+            });
+
+
+        </script>
+
+    </ui:define>
+
+
+</ui:composition>

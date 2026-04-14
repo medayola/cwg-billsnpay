@@ -1,0 +1,22 @@
+apply plugin: 'spring-boot'
+apply plugin: 'application'
+apply plugin: 'war'
+
+configurations{
+    provided
+}
+
+
+dependencies {
+    compile 'org.springframework.security.oauth:spring-security-oauth2:2.0.10.RELEASE'
+    compile "com.google.guava:guava:18.0"
+    compile "org.springframework.boot:spring-boot-starter-tomcat"
+    provided "org.springframework.boot:spring-boot-starter-tomcat"
+
+    compile project(':bnp-service')
+
+
+
+}
+
+

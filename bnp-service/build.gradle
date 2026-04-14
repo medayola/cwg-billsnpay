@@ -1,0 +1,92 @@
+dependencies {
+    compile project(":bnp-repository")
+
+
+
+    compile "org.springframework.boot:spring-boot-actuator"
+    compile "org.springframework.boot:spring-boot-autoconfigure"
+    compile "org.springframework.boot:spring-boot-loader-tools"
+    compile "org.springframework.boot:spring-boot-starter-logging"
+    compile "org.springframework.boot:spring-boot-starter-aop"
+    compile("org.springframework.boot:spring-boot-starter-amqp")
+
+    compile("org.springframework.boot:spring-boot-starter-web") {
+        exclude module: 'spring-boot-starter-tomcat'
+    }
+
+    compile "javax.servlet:javax.servlet-api:3.1.0"
+
+    compile "com.google.zxing:core:3.2.1"
+
+    compile "javax.inject:javax.inject:${JAVAX_INJECT_VERSION}"
+
+
+    compile "org.springframework.security:spring-security-core"
+
+
+    compile 'com.google.guava:guava:r08'
+
+
+    compile group: 'org.apache.commons', name: 'commons-lang3', version: '3.0'
+
+    compile "io.dropwizard.metrics:metrics-core"
+    compile "io.dropwizard.metrics:metrics-annotation:${DROPWIZARD_METRICS_VERSION}"
+    compile "io.dropwizard.metrics:metrics-ehcache:${DROPWIZARD_METRICS_VERSION}"
+    compile "io.dropwizard.metrics:metrics-graphite:${DROPWIZARD_METRICS_VERSION}"
+    compile "io.dropwizard.metrics:metrics-healthchecks:${DROPWIZARD_METRICS_VERSION}"
+    compile "io.dropwizard.metrics:metrics-jvm:${DROPWIZARD_METRICS_VERSION}"
+    compile "io.dropwizard.metrics:metrics-servlet:${DROPWIZARD_METRICS_VERSION}"
+    compile "io.dropwizard.metrics:metrics-json:${DROPWIZARD_METRICS_VERSION}"
+    compile("io.dropwizard.metrics:metrics-servlets:${DROPWIZARD_METRICS_VERSION}") {
+        exclude(module: 'metrics-healthchecks')
+    }
+
+    compile("net.logstash.logback:logstash-logback-encoder:${LOGSTASH_LOGBACK_ENCODER_VERSION}") {
+        exclude(module: 'ch.qos.logback')
+    }
+
+    compile("org.hibernate:hibernate-ehcache") {
+        exclude(module: 'ehcache-core')
+    }
+    compile "org.hibernate:hibernate-envers"
+    compile "org.hibernate:hibernate-validator"
+
+    compile("com.ryantenney.metrics:metrics-spring:${METRICS_SPRING_VERSION}") {
+        exclude(module: 'metrics-core')
+        exclude(module: 'metrics-healthchecks')
+    }
+    compile "fr.ippon.spark.metrics:metrics-spark-reporter:${METRICS_SPARK_REPORTER_VERSION}"
+
+    //CACHE
+    compile "com.hazelcast:hazelcast:${HAZELCAST_VERSION}"
+    compile "com.hazelcast:hazelcast-hibernate4:${HAZELCAST_VERSION}"
+    compile "com.hazelcast:hazelcast-spring:${HAZELCAST_VERSION}"
+
+    compile("org.ehcache:ehcache:3.1.0")
+    compile("net.sf.ehcache:ehcache-core:2.6.11")
+    compile("javax.cache:cache-api:1.0.0")
+
+    compile 'commons-beanutils:commons-beanutils-core:1.8.3'
+
+
+    compile "org.apache.httpcomponents:httpclient:4.5.2"
+
+    //compile 'org.springframework.security.oauth:spring-security-oauth2:2.0.10.RELEASE'
+
+    compile 'org.apache.poi:poi:3.16-beta1'
+    compile 'org.apache.poi:poi-ooxml:3.16-beta1'
+    compile 'org.apache.poi:poi-ooxml-schemas:3.16-beta1'
+
+
+    compile 'org.freemarker:freemarker:2.3.23'
+
+    /**************************************************************************/
+    /**************************** retrofit *******************************/
+    /**************************************************************************/
+
+    compile 'com.squareup.retrofit2:retrofit:2.1.0'
+    compile 'com.squareup.retrofit2:converter-gson:2.1.0'
+    compile 'com.squareup.retrofit2:converter-jackson:2.1.0'
+    compile 'com.squareup.okhttp3:logging-interceptor:3.3.0'
+
+}

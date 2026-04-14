@@ -1,0 +1,176 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+    <ui:define name="title">
+        Contact Us
+    </ui:define>
+
+    <ui:define name="container-overload">
+
+        <style>
+            body {
+                color: #777777 !important;
+            }
+
+            .dark-translucent-bg, .dark-translucent-bg h1, .dark-translucent-bg h2, .dark-translucent-bg h3, .dark-translucent-bg h4, .dark-translucent-bg h5, .dark-translucent-bg h6 {
+                color: #4B4B4B;
+            }
+
+        </style>
+
+        <!-- main-container start -->
+        <!-- ================ -->
+        <div class="main-container dark-translucent-bg" style="background-image:url('/resources/img/testbg.jpg');">
+            <div class="container" style="background-color: white; width: 30%; border-radius: 5px;">
+
+                <div class="row">
+
+                    <!-- main start -->
+                    <!-- ================ -->
+                    <div class="main col-md-8" style="width: auto;margin: 35px auto;">
+                        <!-- page-title start -->
+                        <!-- ================ -->
+
+
+                        <h1 class="page-title">Contact Us</h1>
+                        <div class="separator-2"></div>
+                        <!-- page-title end -->
+                        <p>It would be great to hear from you!
+                            For any enquiries or challenges, fill in the form below.
+                            We are looking forward to hearing from you!</p>
+
+                        <!--<p>It would be great to hear from you! Just drop us a line and ask for anything with which you
+                            think we could be helpful. We are looking forward to hearing from you!</p>-->
+
+                        <div class="alert alert-success hidden" id="MessageSent">
+                            We have received your message, we will contact you very soon.
+                            <span id="countdown"></span> Thanks.
+                        </div>
+                        <div class="alert alert-danger hidden" id="MessageNotSent">
+                            Oops! Something went wrong, please verify that you are not a robot or refresh the page and
+                            try again.
+                        </div>
+
+                        <div class="contactus-form">
+                            <h:form id="contactus-form" prependId="false" class="margin-clear" role="form" novalidate="novalidate">
+
+                                <p:growl id="growl" showDetail="false" />
+
+                                <p:messages id="contactusErrors" showDetail="false" autoUpdate="true" closable="true" />
+
+
+
+                                <div class="form-group has-feedback">
+                                    <label for="name">Name*</label>
+                                    <p:inputText class="form-control"
+                                                 prependId="false"
+                                                 id="name" name="name"
+                                                 value="#{contactUsController.contactUsVm.name}"
+                                                 placeholder="" type="text"/>
+                                    <i class="fa fa-user form-control-feedback"></i>
+                                    <span class="help-block">
+                                        <p:message for="name" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                                </div>
+
+                                <div class="form-group has-feedback">
+                                    <label for="phoneNo">Phone*</label>
+                                    <p:inputText
+                                            class="form-control"
+                                            id="phoneNo"
+                                            name="phoneNo"
+                                            value="#{contactUsController.contactUsVm.phone}"
+                                            placeholder=""
+                                            type="tel"/>
+                                    <i class="fa fa-phone form-control-feedback"></i>
+                                    <span class="help-block">
+                                        <p:message for="phoneNo" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                                </div>
+
+                                <div class="form-group has-feedback">
+                                    <label for="email">Email*</label>
+                                    <p:inputText class="form-control"
+                                                 id="email" name="email"
+                                                 value="#{contactUsController.contactUsVm.email}"
+                                                 placeholder="" type="email"/>
+                                    <i class="fa fa-envelope form-control-feedback"></i>
+                                    <span class="help-block">
+                                        <p:message for="email" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                                </div>
+
+                                <div class="form-group has-feedback">
+                                    <label for="subject">Subject*</label>
+                                    <p:inputText class="form-control"
+                                                 id="subject" name="subject"
+                                                 value="#{contactUsController.contactUsVm.subject}"
+                                                 placeholder="" type="text"/>
+                                    <i class="fa fa-navicon form-control-feedback"></i>
+                                    <span class="help-block">
+                                        <p:message for="subject" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                                </div>
+                                <div class="form-group has-feedback">
+                                    <label for="message">Message*</label>
+                                    <p:inputTextarea class="form-control" rows="6"
+                                                     id="message" name="message"
+                                                     value="#{contactUsController.contactUsVm.message}"
+                                                     placeholder="">
+                                    </p:inputTextarea>
+                                    <span class="help-block">
+                                        <p:message for="message" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                                    <i class="fa fa-pencil form-control-feedback"></i>
+                                </div>
+
+                                <p:commandButton value="Submit"
+                                                 prependId="false"
+                                                 id="submitButton"
+                                                 class="submit-button btn btn-default"
+                                                 action="#{contactUsController.saveNew}"
+                                                 process="@form"/>
+
+                            </h:form>
+                        </div>
+                    </div>
+                    <!-- main end -->
+
+                </div>
+            </div>
+        </div>
+        <!-- main-container end -->
+
+
+        <script>
+
+            function successSubmit(){
+
+                $("#MessageSent").removeClass("hidden");
+                $("#MessageNotSent").addClass("hidden");
+                $(".submitButton").removeClass("btn-default").addClass("btn-success").prop('value', 'Message Sent');
+                $("#contactus-form .form-control").each(function() {
+                    $(this).prop('value', '').parent().removeClass("has-success").removeClass("has-error");
+                });
+                var count = 10;
+                var countdown = setInterval(function(){
+                    $("#countdown").html("You will be redirected in "+count + " seconds!");
+                    if (count == 0) {
+                        clearInterval(countdown);
+                        window.open('/login.srf', "_self");
+                    }
+                    count--;
+                }, 1000);
+            }
+
+        </script>
+
+    </ui:define>
+
+
+</ui:composition>
+

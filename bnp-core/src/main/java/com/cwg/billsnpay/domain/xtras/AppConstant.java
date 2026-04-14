@@ -1,0 +1,291 @@
+package com.cwg.billsnpay.domain.xtras;
+
+import java.text.DecimalFormat;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * @author : Clement Nosariemen Ojo
+ * @email *: clement.ojo@live.com, clement.ojo@cwlgroup.com
+ * @date **: November 19, 2016  13:11 PM
+ * -------------------------------------------------------------
+ */
+public interface AppConstant {
+
+	DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("MMM d yyyy  HH:mm a");
+	DateTimeFormatter dateFormatNoDate = DateTimeFormatter.ofPattern("MMM d yyyy");
+
+	DecimalFormat decimalFormat = new DecimalFormat("#,###.00");
+
+	String BILLS_N_PAY_DEFAULT_SERVICE_URL = "http://www.billsnpay.com";
+
+	String REQUEST_TYPE_SERVICE = "service";
+
+	String BASE_PACKAGE = "com.cwg.billsnpay";
+	String[] BASE_PACKAGES_ARRAY = new String[]{"com.cwg.billsnpay"};
+
+	String SPRING_PROFILE_DEVELOPMENT = "dev";
+	String SPRING_PROFILE_PRODUCTION = "prod";
+
+	String DEFAULT_LOGO = "cwg.jpg";
+	String QUICK_BILL = "Quick Bill";
+	String AMOUNT = "Amount";
+
+	String SYSTEM_ACCOUNT = "SYSTEM";
+	String ROOT_USER = "admin@billsnpay.com";
+	String CHECKSUM = "NA";
+
+	String SPRING_PROFILE_NO_LIQUIBASE = "no-liquibase";
+	String SPRING_PROFILE_HEROKU = "heroku";
+
+	Character NEW_ENTITY = 'N';
+	Character DELETE_ENTITY = 'D';
+	Character SEEN_ENTITY = 'S';
+
+	String GET_REQUEST = "GET";
+	String POST_REQUEST = "POST";
+
+	String SERVICE_ID_PREFIX = "BnpS_";
+
+	String SERVICE_SECRET_PREFIX = "BnpK_";
+
+	enum Gender {
+		Male,
+		Female
+	}
+
+	interface Currency{
+
+		String DOLLARS = "406BA959E3524F16977951287B3A1A47";
+		String NAIRA = "9481EAF28AA2458683E96A05670F1796";
+	}
+	interface BillCategory {
+		String OTHERS = "UT1DE9E420B6490F88B564B27A4C79F3";
+	}
+
+	interface ServiceType{
+
+		String ADHOC = "6575BE1C88FA48B5B54C6A759585479A";
+		String LINKED = "B8E5032516B8415FAB9400FD17F5EF58";
+	}
+
+	interface SysRevenueType{
+
+		String REVENUE_TYPE_COMMISSION = "D14D4F8DCD274226BD97C0A208F091BB";
+		String REVENUE_TYPE_CONVENIENCE_FEE = "0C7DA442DC86468BB158B27F8A6AE919";
+	}
+
+
+	interface AuthorityConstant {
+		String AUTH_SERVICE_READ = "AUTH_SERVICE_READ";
+		String AUTH_SERVICE_WRITE = "AUTH_SERVICE_READ";
+		String API_CLIENT = "API_CLIENT";
+	}
+
+	interface NotificationRoute {
+		String IMMEDIATE = "notification.send.now";
+	}
+
+	interface SettlementMode{
+		String BANK_TRANSFER = "3DFE0459FE2E407A9BA8DA5E5D623019";
+	}
+
+	interface SettlementStrategy{
+		String T_PLUS_ONE = "32CA22E2B0F045ED8405F5E2ADA8C2A0";
+	}
+
+	interface SettlementStatus{
+
+		String OPEN = "8537483CCDBA4740B913C42C7AA23F87";
+		String SETTLED = "203E1E46081B470EA013D8FFC6C7BF4C";
+	}
+
+
+	interface TEMPLATE_TYPE{
+		String PAYMENT_RECEIPT = "0E8ECC6371324B5E8127F4CBF0033296";
+		String NEW_BILL_SMS_ALERT = "38918767A8724ABA869A1E036E21DBFF";
+		String DUE_REMINDER_EMAIL_ALERT = "629024D18C61451FAF39E66836CD7E8E";
+		String NEW_BILL_EMAIL_ALERT = "A8DFB5B866AA4FF8B683D00FA65DE3E0";
+		String DUE_SMS_REMINDER_ALERT = "B49D6DB658764258B003DDD1273DFDEC";
+		String REMINDER_EMAIL_ALERT = "C0B166BD6709442AA935FE7E6E6C4FEA";
+		String REMINDER_SMS_ALERT = "EB40597462204F9A82BE8DE4D9741B90";
+		String INVOICE = "C21641FE65B149898BAC882F8B9764F8";
+
+	}
+
+	interface GroupConstant {
+		String BILLER = "62DDA60EA8211E5B2EAA6D61DF395A9";
+		String CONSUMER = "162DDA60EA8211E5B2EAA6D61DF395A9";
+		String SYSTEM_ADMIN = "";
+	}
+
+	interface Frequency{
+		Character MONTHLY = 'M';
+		Character YEARLY = 'Y';
+	}
+	interface Flag{
+		Character YES = 'Y';
+		Character NO = 'N';
+	}
+
+	interface BatchUploadStatus{
+		Character OPEN = 'O';
+		Character UPLOADED = 'U';
+		Character CANCELED = 'C';
+	}
+
+	interface BillerType{
+
+		String COMMERCIAL = "53A0922006894028876414958971A7B3";
+		String NGO = "1179A3A2A5A34D388443431606BC02B3";
+	}
+
+
+	interface RoleConstant {
+		String ROLE_BILLER = "ROLE_BILLER";
+		String ROLE_CONSUMER = "ROLE_CONSUMER";
+		String ROLE_SYS_ADMIN = "ROLE_SYS_ADMIN";
+		String ROLE_VIEW_REVENUE_DASHBOARD = "ROLE_VIEW_REVENUE_DASHBOARD";
+		String ROLE_VIEW_SETTLEMENT_REPORT = "ROLE_VIEW_SETTLEMENT_REPORT";
+		String ROLE_SETTLE_BILLER = "ROLE_SETTLE_BILLER";
+		String ROLE_RECEIVE_SETTLEMENT_REPORT_VIA_EMAIL = "ROLE_RECEIVE_SETTLEMENT_REPORT_VIA_EMAIL";
+		String ROLE_CREATE_ADMIN = "ROLE_CREATE_ADMIN";
+		String ROLE_RECEIVE_TRANSACTION_ALERT = "ROLE_RECEIVE_TRANSACTION_ALERT";
+		String ROLE_PERFORM_BILLER_SETTLEMENT = "ROLE_PERFORM_BILLER_SETTLEMENT";
+		String ROLE_VIEW_BILLERS = "ROLE_VIEW_BILLERS";
+		String ROLE_CREATE_BILLER = "ROLE_CREATE_BILLER";
+		String ROLE_UPDATE_BILLER_INFO = "ROLE_UPDATE_BILLER_INFO";
+		String ROLE_ROOT_BILLER = "ROLE_ROOT_BILLER";
+		String ROLE_NGO = "ROLE_NGO";
+	}
+
+	interface BillBreakDownPreferenceType {
+		String PERCENTAGE = "1DF1968B54E34DEF8F753CE656DFE9AF";
+		String FLAT_RATE = "2DF1968B54E34DEF8F753CE656DFE9AF";
+	}
+
+	interface ProcessingFeeBurdenBearerType {
+
+		String BILLER = "06194C1D7C0F42E8821DE865FEFC169B";
+		String CONSUMER = "16194C1D7C0F42E8821DE865FEFC169B";
+		String BOTH = "26194C1D7C0F42E8821DE865FEFC169B";
+
+	}
+
+	interface PaymentStatus {
+		String PAID = "2DB901E5533A40CD90153E3CE93CAD1F";
+		String NOT_PAID = "5399CB301B4E476BB0768150A470F552";
+		String PARTIAL = "58E87B5B45524E78A1A39CD0C79FCB0A";
+		String PAID_OFFLINE = "FF3CAD37673A4539B2C041EC442CBFBD";
+
+	}
+
+	interface AddressType{
+
+		String RESIDENCE = "010309BBA50E48D6AB2B00719BFE9E2C";
+		String OFFICE = "01A9E0134B7E4F808DF07AA5627FD0B5";
+		String OTHERS = "11A9E0134B7E4F808DF07AA5627FD0B5";
+	}
+
+	interface PledgeStatus{
+
+		Character STATUS_CANCELED = 'C';
+		Character STATUS_FINISHED = 'F';
+	}
+
+
+	interface AppUserType{
+
+		String SYSTEM_ADMIN = "5CBCB39FE1CB4F169C5C11D44AD0BAB0";
+
+	}
+
+	interface APP_USER {
+		String SYSTEM = "1A39B9B1979648F3832EF1B54F6CF717";
+		String SYSTEM_USER_NAME = "a@a.com";
+		String SYSTEM_USER_PASSWORD = "1";
+	}
+
+	interface BillType {
+		String STATIC = "0FD26A5FC24E49D7BA7401231E0BEFA9";
+		String DYNAMIC = "42E186B7435B4A55A86D2DC5E8B21899";
+	}
+
+	interface CountryConstant {
+		String NIGERIA = "575ecf9fd8f29";
+	}
+
+	interface SentNotificationConstants{
+
+		String NOTIFICATION_TYPE_EMAIL = "EMAIL";
+		String NOTIFICATION_TYPE_SMS = "SMS";
+	}
+
+
+	interface NotificationType {
+		String EMAIL = "4433DA8F6DB947A6BE6D55411C3C4R65";
+		String SMS = "7833DA8F6DB947A6BE6D55411C3C1Y66";
+		String SYSTEM_NEW_CONSUMER = "9933DA8F6DB947A6BE6D55411C3C1Y66";
+		String SYSTEM_NEW_BILL = "1233DA8F6DB947A6BE6D55411C3C1Y66";
+		String SYSTEM_BILL_PAID = "70933DA8F6DB947A6BE6D55411C3C1Y66";
+		String SYSTEM_BILL_RECEIPT = "3333DA8F6DB947A6BE6D55411C3C1Y66";
+	}
+
+	interface ExcelExtension {
+		String EXCEL_EXT_XLS = ".xls";
+		String EXCEL_EXT_XLSX = ".xlsx";
+	}
+
+	enum NotificationTemplateType {
+
+		CONTACT_US,
+		INVOICE,
+		FEEDBACK,
+		PLEDGE_RECEIPT,
+		SERVICE_OFFLINE_NOTIFICATION,
+		PAYMENT_RECEIPT,
+		SETTLEMENT_RECEIPT,
+		BILLER_ADMIN_CREATION,
+		PASSWORD_RESET,
+		ACCOUNT_ACTIVATION,
+		SYSTEM_SETTLEMENT_REPORT,
+		SYSTEM_EMPTY_SETTLEMENT_REPORT,
+		USER_CREATION,
+		CONSUMER_PAID,
+		TRANSACTION_ALERT,
+		BILL_NEW,
+		BILL_NOTIFICATION_BEFORE_EXPIRY,
+		BILL_NOTIFICATION_AFTER_EXPIRY,
+
+	}
+
+	enum UserAccountNotificationType {
+		FIRST_TIME_LOGIN,
+		PASSWORD_CHANGE
+	}
+
+	interface AuthorityConstants {
+		String AUTH_SERVICE_READ = "AUTH_SERVICE_READ";
+		String AUTH_SERVICE_WRITE = "AUTH_SERVICE_WRITE";
+		String API_CLIENT = "API_CLIENT";
+	}
+
+	interface CLIENT{
+
+		String BILLS_N_PAY_APP_CLIENT = "BILLS_N_PAY_APP_CLIENT";
+		String BILLS_N_PAY_USER_CLIENT = "BILLS_N_PAY_USER_CLIENT";
+		String BILLS_N_PAY_USER_PASSWORD = "NHJ')tg7c53+deK};Sfxgu_evr4pQEk7";
+		String BILLS_N_PAY_APP_PASSWORD = "xdX(z3J\\#k(mcJE84Y,e*}b:{t4TU#\\k";
+
+	}
+
+	interface SERVICE_INPUT_SCHEME{
+
+		String VARIABLE = "672A0806024B4159A47A440CF6DE064C";
+		String FIXED = "DB408B95F31E40DAA6E1A2D23ECC99AF";
+	}
+
+	interface SCOPE{
+		String BILLS_N_PAY_APP = "BILLS_N_PAY_APP";
+		String BILLS_N_PAY_USER = "BILLS_N_PAY_USER";
+	}
+}

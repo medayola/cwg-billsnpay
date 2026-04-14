@@ -1,0 +1,97 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+
+    <f:metadata>
+        <f:viewAction action="#{transactionSearchController.getUserPaidBills}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Transaction History
+    </ui:define>
+
+    <ui:define name="body">
+
+
+        <div class="row wrapper border-bottom white-bg page-heading">
+            <div class="col-lg-8">
+                <h1 class="page-title">Transaction History</h1>
+                <ol class="breadcrumb">
+                    <li>
+                        <a href="/app/dashboard.srf">Dashboard</a>
+                    </li>
+                    <li class="active">
+                        <strong>TransactionHistory</strong>
+                    </li>
+                </ol>
+            </div>
+
+
+        </div>
+
+
+        <div class="row">
+            <h:form id="paidBillsForm" prependId="false">
+
+                <p:growl id="growl" showDetail="true" />
+
+                <p:dataTable id="paidBillsTemplate" prependId="false" var="row"
+                             value="#{transactionSearchController.paidBills}" rows="10"
+                             paginator="true"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15">
+
+                    <p:column headerText="Bill Name">
+                        <h:outputText value="#{row.billName}" />
+                    </p:column>
+
+
+                    <p:column headerText="Bill Amount">
+                        <h:outputText value="#{row.transactionCurrencySymbol}" />
+                        <h:outputText value="#{row.amountPayable}" />
+                    </p:column>
+
+                    <p:column headerText="Amount Paid">
+                        <h:outputText value="#{row.transactionCurrencySymbol}" />
+                        <h:outputText value="#{row.amountPayable}" />
+                    </p:column>
+
+
+
+                    <p:column headerText="action">
+
+                        <a  style="color:#fff; margin-left: 10px" class="btn radius-30 btn-dark btn-sm" href="/app/pay/payment-receipt.srf?transactionId=#{row.id}">
+                            <i class="fa fa-file-pdf-o"></i>
+
+                        </a>
+                        <!-- <p:commandLink id="paid-bill" href="#" style="color:#fff; margin-left: 10px" class="btn radius-30 btn-dark btn-sm">
+                             <i class="fa fa-file-pdf-o"></i>
+                             <p:ajax event="click" oncomplete=""
+                                     listener="#{transactionSearchController.downloadReceipt(row)}"/>
+                         </p:commandLink>-->
+<!--
+
+                        <p:tooltip id="toolTipFade" for="paid-bill" value="Download Receipt" position="top"/>
+-->
+
+
+                    </p:column>
+
+
+                </p:dataTable>
+            </h:form>
+        </div>
+
+
+
+
+    </ui:define>
+
+
+
+</ui:composition>

@@ -1,0 +1,444 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+     <f:metadata>
+         <f:viewParam name="templateId" value="#{customerUploadController.templateId}"/>
+        <f:viewAction action="#{customerUploadController.initBillingForm}"/>
+
+    </f:metadata>
+
+
+    <ui:define name="title">
+        Bill
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+
+        <div class="row">
+
+            <h1 class="page-title">Billing Form (<h:outputText  value="#{customerUploadController.selectedBill.name}"/>)</h1>
+
+            <p:growl id="growl" showDetail="false" />
+
+            <h:form prependId="false" id="bill-form">
+
+
+
+                <p:inputText
+                        prependId="false"
+                        id="recurrentFlag"
+                        requiredMessage="required"
+                        value="#{customerUploadController.recurrentFlag}"
+                        class="form-control"
+                        required="true"
+                        type="hidden" />
+
+
+                <div style="display: none;">
+
+
+
+                    <p:inputText
+                            prependId="false"
+                            id="recurrentFrequency"
+                            requiredMessage="required"
+                            value="#{customerUploadController.recurrentFrequency}"
+                            class="form-control"
+                            type="text"/>
+
+                    <p:inputText
+                            prependId="false"
+                            id="customBillHeader"
+                            requiredMessage="required"
+                            value="#{customerUploadController.customBillHeader}"
+                            class="form-control"
+                            type="text"/>
+
+                    <p:commandButton
+                            id="uploadBtn"
+                            prependId="false"
+                            styleClass="btn btn-sm btn-default"
+                            process="@this recurrentFlag customBillHeader recurrentFrequency"
+                            actionListener="#{customerUploadController.upload}"
+                            value="Send Bills" />
+
+
+
+                </div>
+
+
+               <!-- <p:growl id="growl" showDetail="true" />-->
+
+                <div class="row" style="margin-top: 10px;">
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-4">
+
+                            <label for="firstName">First Name</label>
+
+                            <p:inputText
+                                    pt:placeholder="First Name" id="firstName"
+                                    value="#{customerUploadController.currentRow.memberFirstName}"
+                                    class="form-control"
+                                    type="text" required="true"
+                                    requiredMessage="please enter member first name"/>
+
+                            <p:message for="firstName" display="text"/>
+
+                        </div>
+                    </div>
+
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-4">
+
+                            <label for="firstName">Last Name</label>
+
+                            <p:inputText
+                                    pt:placeholder="Last Name" id="memberLastName"
+                                    value="#{customerUploadController.currentRow.memberLastName}"
+                                    class="form-control"
+                                    type="text" required="true"
+                                    requiredMessage="please enter member last name"/>
+
+                            <p:message for="memberLastName" display="text"/>
+
+                        </div>
+                    </div>
+
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-4">
+
+                            <label for="firstName">Name on Invoice</label>
+
+                            <p:inputText
+                                    pt:placeholder="Name on Invoice" id="nameToAppearOnInvoice"
+                                    value="#{customerUploadController.currentRow.nameToAppearOnInvoice}"
+                                    class="form-control"
+                                    type="text" required="true"
+                                    requiredMessage="please enter name on invoice"/>
+
+                            <p:message for="nameToAppearOnInvoice" display="text"/>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="row" style="margin-top: 10px;">
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-4">
+
+                            <label for="memberRegistrationNumber">Unique Number</label>
+
+                            <p:inputText
+                                    pt:placeholder="Unique Number" id="memberRegistrationNumber"
+                                    value="#{customerUploadController.currentRow.memberRegistrationNumber}"
+                                    class="form-control"
+                                    type="text" required="true"
+                                    requiredMessage="please enter consumer's unique number"/>
+
+                            <p:message for="memberRegistrationNumber" display="text"/>
+
+                        </div>
+                    </div>
+
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-8">
+
+                            <label for="address">Address</label>
+
+                            <p:inputText
+                                    pt:placeholder="Address" id="address"
+                                    value="#{customerUploadController.currentRow.memberAddress}"
+                                    class="form-control"
+                                    type="text" required="true"
+                                    requiredMessage="please enter addresss"/>
+
+                            <p:message for="address" display="text"/>
+
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <div class="row">
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-4">
+
+                            <label for="email">Email</label>
+
+                            <p:inputText
+                                    pt:placeholder="Email" id="email"
+                                    value="#{customerUploadController.currentRow.email}"
+                                    class="form-control"
+                                    type="text" required="true"
+                                    requiredMessage="please enter consumer email"/>
+
+                            <p:message for="email" display="text"/>
+
+                        </div>
+                    </div>
+
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-4">
+
+                            <label for="phoneNumber">Phone Number</label>
+
+                            <p:inputText
+                                    pt:placeholder="Phone Number" id="phoneNumber"
+                                    value="#{customerUploadController.currentRow.phoneNumber}"
+                                    class="form-control"
+                                    type="text" required="true"
+                                    requiredMessage="please enter consumer's phone number"/>
+
+                            <p:message for="phoneNumber" display="text"/>
+
+                        </div>
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-4">
+
+                            <label for="duedate">Due Date</label>
+
+                            <p:calendar id="duedate" value="#{customerUploadController.dueDate}" />
+
+                            <p:message for="duedate" />
+
+                        </div>
+
+                    </div>
+
+                    <script>
+                        $(document).ready(function(){
+                            $("input#duedate_input").addClass("form-control");
+                        });
+                    </script>
+
+
+
+
+                </div>
+
+                <p:outputPanel id="amounts">
+
+                <div class="row">
+
+
+                    <ui:repeat value="#{customerUploadController.billFormAmountFieldList}" var="billForm">
+
+                        <div class="form-group has-feedback">
+                            <div class="col-sm-4">
+
+                                <label>#{billForm.label}</label>
+
+                                <p:inputText
+                                        pt:placeholder="#{billForm.label}"
+                                        value="#{billForm.amount}"
+                                        class="form-control"
+                                        type="text" required="true"
+
+                                        rendered="#{billForm.variableAmount}"
+                                        requiredMessage="enter amount">
+
+                                    <p:ajax event="blur" oncomplete="#{customerUploadController.updateAmountTotals()}" update="amounts">
+
+                                    </p:ajax>
+
+
+                                </p:inputText>
+
+                                <p:inputText
+                                        pt:placeholder="#{billForm.label}"
+                                        value="#{billForm.amount}"
+                                        class="form-control"
+                                        disabled="true"
+                                        readonly="true"
+                                        type="text" required="true"
+                                        rendered="#{!billForm.variableAmount}"
+                                        requiredMessage="enter amount"/>
+
+
+                            </div>
+                        </div>
+
+                    </ui:repeat>
+
+
+                    <div class="form-group has-feedback">
+                        <div class="col-sm-4">
+
+                            <label>Total Payable</label>
+
+                            <p:inputText
+                                    id="total-payable"
+                                    pt:placeholder="Total Payable"
+                                    value="#{customerUploadController.currentTotal}"
+                                    class="form-control"
+                                    disabled="true"
+                                    readonly="true"
+                                    type="text" required="true"
+                                    requiredMessage="enter amount"/>
+
+
+                        </div>
+                    </div>
+
+                </div>
+
+                </p:outputPanel>
+
+
+                <div class="form-group">
+
+                    <p:commandButton
+                            styleClass="btn btn-sm btn-default"
+                            update="bill-form billlist"
+                            value="Add"
+                            actionListener="#{customerUploadController.addUploadFileRow}" />
+
+                </div>
+
+
+                <div class="row">
+
+
+                    <p:dataTable id="billlist" prependId="false" var="bill" value="#{customerUploadController.uploadedFileRowDtoList}" rows="10"
+                                 paginator="true"
+                                 emptyMessage="No consumers billed yet"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15">
+
+
+                        <p:column headerText="Registration Number">
+                            <h:outputText value="#{bill.memberRegistrationNumber}" />
+                        </p:column>
+
+                        <p:column headerText="Name">
+                            <h:outputText value="#{bill.nameToAppearOnInvoice}" />
+                        </p:column>
+
+                        <p:column headerText="Address">
+                            <h:outputText value="#{bill.memberAddress}" />
+                        </p:column>
+
+                        <p:column headerText="Email">
+                            <h:outputText value="#{bill.email}" />
+                        </p:column>
+
+                        <p:column headerText="Phone Number">
+                            <h:outputText value="#{bill.phoneNumber}" />
+                        </p:column>
+
+
+                        <p:column headerText="Amount Payable">
+                            <h:outputText value="#{bill.amountPayable}" />
+                        </p:column>
+
+                        <p:column headerText="Actions">
+
+                            <p:commandLink id="delete" href="#" style="color:#fff; margin-left: 10px"
+                                           class="btn radius-30 btn-danger btn-sm">
+                                <i class="fa fa-times"></i>
+                                <p:ajax event="click"
+                                        update="bill-form"
+                                        listener="#{customerUploadController.removeRow(bill)}"/>
+                            </p:commandLink>
+
+                            <p:tooltip id="delete-tt" for="delete"
+                                       value="remove" position="top"/>
+
+                        </p:column>
+
+                    </p:dataTable>
+
+                </div>
+
+
+
+
+
+                    <div class="row">
+
+                        <p:commandButton
+                                id="upload"
+                                prependId="false"
+                                styleClass="btn btn-sm btn-success"
+                                process="@this"
+                                rendered="#{customerUploadController.showUploadButton eq true}"
+                                update="bill-form growl"
+                                actionListener="#{customerUploadController.billConsumers}"
+                                value="Confirm and Bill" />
+
+
+                    </div>
+
+
+
+
+
+
+
+
+            </h:form>
+
+
+
+
+
+        </div>
+
+       <!-- <p:dataTable id="billTemplateTable" prependId="false" var="row" value="#{serviceController.services}" rows="10"
+                     paginator="true"
+                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     rowsPerPageTemplate="5,10,15">
+
+            <p:column headerText="Name">
+                <h:outputText value="#{row.name}"/>
+            </p:column>
+
+
+            <p:column headerText="Service Type">
+                <h:outputText value="#{row.serviceType.name}"/>
+            </p:column>
+
+            <p:column headerText="Action">
+                <h:outputLink id="edit-target"
+                              class="btn radius-30 btn-dark btn-sm"
+                              style="color:#fff; margin-left: 10px"
+                              value="/app/service/edit-adhoc-service.srf?id=#{row.id}">
+                    <i class="fa fa-edit"></i>
+                </h:outputLink>
+
+                <p:tooltip id="editToolTipFade" for="edit-target"
+                           value="Edit Service" position="top"/>
+
+            </p:column>
+
+
+
+
+        </p:dataTable>
+-->
+    </ui:define>
+
+
+</ui:composition>

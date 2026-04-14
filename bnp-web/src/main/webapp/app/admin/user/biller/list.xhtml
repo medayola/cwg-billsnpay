@@ -1,0 +1,117 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+>
+
+    <f:metadata>
+        <f:viewAction action="#{billerManagementController.getBillerList}"/>
+    </f:metadata>
+
+
+    <ui:define name="title">
+        Registered Billers
+    </ui:define>
+
+
+    <ui:define name="body">
+
+        <h:form>
+
+            <p:growl id="growl" showDetail="false" />
+
+
+        <div class="row">
+
+
+             <div class="main col-md-12">
+
+                 <h1 class="page-title">Billers</h1>
+                 <a href="create.srf" class="btn btn-sm btn-default"> Create New Biller*</a>
+                 <div class="separator-2"></div>
+
+
+                 <p:dataTable id="billerTable" prependId="false"
+                              widgetVar="reportTable"
+                              var="row" value="#{billerManagementController.billers}" rows="10"
+                              paginator="true"
+                              filteredValue="#{billerManagementController.filteredBillers}"
+                              emptyMessage="No Billers Currently in the system"
+                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                              rowsPerPageTemplate="5,10,15">
+
+                     <p:column filterBy="#{row.name}" headerText="Biller Name"
+                               filterMatchMode="contains">
+                         <h:outputText value="#{row.name}" />
+
+                     </p:column>
+
+
+                     <p:column headerText="Description">
+                         <h:outputText value="#{row.description}" />
+
+                     </p:column>
+
+                     <p:column headerText="Biller Type">
+                         <h:outputText value="#{row.billerType.name}" />
+
+                     </p:column>
+
+
+                     <p:column  headerText="Sender Id">
+                         <h:outputText value="#{row.senderId}" />
+
+                     </p:column>
+
+                     <p:column  headerText="Admin Email">
+                         <h:outputText value="#{row.appUser.email}" />
+
+                     </p:column>
+
+                     <p:column headerText="Status">
+                         <span style="color:#3fff30">
+                             <h:outputText rendered="#{row.verified eq true}" value="VERIFIED"/>
+                         </span>
+
+                         <span style="color:#ff3a28">
+                             <h:outputText rendered="#{row.verified eq false}" value="UNVERIFIED"/>
+                         </span>
+
+
+                     </p:column>
+
+                     <p:column headerText="Action">
+
+                         <h:outputLink id="edit-target"
+                                       class="btn radius-30 btn-dark btn-sm"
+                                       style="color:#fff; margin-left: 10px"
+                                       value="/app/admin/user/biller/edit.srf?id=#{row.id}">
+                             <i class="fa fa-edit"></i>
+                         </h:outputLink>
+
+                         <p:tooltip id="editToolTipFade" for="edit-target"
+                                    value="Edit Biller" position="top"/>
+
+                     </p:column>
+
+
+
+                 </p:dataTable>
+
+
+
+
+
+             </div>
+
+        </div>
+
+        </h:form>
+
+
+    </ui:define>
+
+
+</ui:composition>

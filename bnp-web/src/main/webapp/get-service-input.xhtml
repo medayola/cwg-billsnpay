@@ -1,0 +1,82 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+    <ui:define name="title">
+        #{customerServiceController.service.name}
+    </ui:define>
+
+    <f:metadata>
+        <f:viewAction action="#{customerServiceController.initPayService}"/>
+        <f:viewParam name="service" value="#{customerServiceController.serviceId}"/>
+    </f:metadata>
+
+
+    <ui:define name="body">
+
+
+        <div class="row">
+
+            <div class="col-md-2"></div>
+        <div class="main col-md-8">
+
+        <h1 class="page-title">#{customerServiceController.service.name}</h1>
+
+            <div class="separator-2"></div>
+
+            <h:form id="serviceForm">
+
+
+
+                    <div class="form-group">
+                        <label for="customerUserId">#{customerServiceController.service.serviceIdentifierName}</label>
+                        <p:inputText
+                                pt:placeholder="#{customerServiceController.service.serviceIdentifierName}" prependId="false"
+                                id="customerUserId"
+                                requiredMessage="Please enter #{customerServiceController.service.serviceIdentifierName}"
+                                value="#{customerServiceController.customerUserId}"
+                                class="form-control"
+                                type="text" required="true">
+
+
+                        </p:inputText>
+                        <p:message for="customerUserId" />
+                    </div>
+
+
+                <p:outputPanel rendered="#{customerServiceController.validationError eq true}">
+                    <p style="color: #ff0000; font-size: 14px"><h:outputText
+                            value="#{customerServiceController.errorDescription}"/></p>
+
+                </p:outputPanel>
+
+                <p:commandButton
+                        type="submit"
+                        styleClass="btn btn-sm btn-default"
+                        process="@form" actionListener="#{customerServiceController.validateUser}"
+                        update="serviceForm"
+                        complete="alert('finish')"
+                        value="Next" />
+
+
+
+
+            </h:form>
+
+        </div>
+
+            <div class="col-md-2"></div>
+
+        </div>
+
+
+    </ui:define>
+
+
+
+</ui:composition>

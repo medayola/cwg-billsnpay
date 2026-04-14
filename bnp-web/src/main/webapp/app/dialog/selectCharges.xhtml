@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Charges</title>
+    <style type="text/css">
+        .ui-widget {
+            font-size: 90%;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <h:form>
+
+        <p:growl id="growl" showDetail="true" />
+
+
+        <p:dataTable id="chargeTable" prependId="false"
+                     var="charge" value="#{chargeDialogueController.chargeList}"
+                     disabledSelection="true"
+                     selectionMode="multiple"
+                     rowKey="#{charge.id}">
+
+            <p:column headerText="Name">
+                <h:outputText value="#{charge.name}" />
+            </p:column>
+
+            <p:column headerText="Amount">
+                <h:outputText value="#{charge.amount}" />
+            </p:column>
+
+
+            <p:column styleClass="csschoice">
+                <h:selectBooleanCheckbox value="#{charge.checked}"/>
+            </p:column>
+
+        </p:dataTable>
+
+        <p:commandButton value="Done"
+                         actionListener="#{chargeDialogueController.finishSelection}" />
+
+        <p:commandButton value="Create"
+                         icon="ui-icon-extlink"
+                         styleClass="btn btn-w-m btn-default"
+                         actionListener="#{chargeDialogueController.createCharge}"
+                         process="@this">
+            <p:ajax event="dialogReturn"
+                    listener="#{chargeDialogueController.onChargeCreated}" update="chargeTable" />
+
+        </p:commandButton>
+
+
+    </h:form>
+</h:body>
+
+</html>

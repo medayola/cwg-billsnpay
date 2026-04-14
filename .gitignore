@@ -1,0 +1,15 @@
+# Created by .ignore support plugin (hsz.mobi)
+
+.idea/workspace.xml
+
+out/
+/logs/
+/.idea/
+**/*.iml
+/build/*
+**/build
+/.gradle/
+**/**/*.log
+/bnp-service/build/
+/**/build/
+/work/

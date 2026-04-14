@@ -1,0 +1,147 @@
+debug: true
+server:
+  port: 9999
+
+server.contextPath: /uaa
+
+management:
+  security:
+    role: HERO
+
+info.component: OAuth Auth Server
+notification.server.url: http://localhost:9991
+#10 secs sms
+api.connection.timeout: 10000
+
+
+external.resources: /home/dusty/Documents/resources/
+biller.image.file.path: /home/dusty/Documents/resources/
+
+
+freemarker.config.template.dir: /home/dusty/Documents/BillsNPay/templates
+profile.image.path: /resources/img/profile
+default.profile.picture: /resources/img/profile/avatar_default1.png
+
+
+#rave pay live settings
+rave.pay.base.url: https://api.ravepay.co
+rave.pay.client.secret: FLWSECK-a7610d1f5c5055b2f8c38b59f7ff5a40-X
+rave.pay.client.public.key: FLWPUBK-5a40fd87f636b9ffabce5c6e3ec7e257-X
+
+
+#rave pay test settings
+#rave.pay.base.url: http://flw-pms-dev.eu-west-1.elasticbeanstalk.com
+#rave.pay.client.secret: FLWSECK-e6db11d1f8a6208de8cb2f94e293450e-X
+#rave.pay.client.public.key: FLWPUBK-7adb6177bd71dd43c2efa3f1229e3b7f-X
+
+
+#live url
+interswitch.get.transaction.status.base.url:  https://webpay.interswitchng.com/
+interswitch.get.transaction.status.api.url: paydirect
+#live code
+interswitch.product.code: 6117
+#test code
+#interswitch.product.code: 6205
+interswitch.interswitch.mac.key: C6836DBCED52B1D18EF86FC7F7277B2CF0A859046A38D5866501CB06A82F1E4BB58AC13CF24D7C17F176BED8FCF392F81168630EFC0536C297EE2F9EFE2A3C6C
+
+#live settings
+nibss.get.transaction.status.base.url:  https://www.cwgpay.com/
+nibss.get.transaction.status.api.url: transtatus
+nibss.product.code: 6012
+nibss.client.id: CWG0001
+nibss.client.secret: d9a0dde4ba144cf0af86759b4798f678
+
+#Not applicable to this server
+excel.fileupload.validation.strict: false
+
+logging.level.root: INFO
+logging.level.com.cwg.billsnpay: DEBUG
+logging.level.org.springframework.security.oauth2: INFO
+logging.level.org.springframework.security.oauth2.config.annotation.web.configurers.FrameworkEndpointHandlerMapping: INFO
+logging.level.org.springframework.security.oauth2.provider.client.ClientCredentialsTokenGranter: INFO
+logging.level.org.springframework.security.oauth2.provider.password.ResourceOwnerPasswordTokenGranter: INFO
+logging.level.org.springframework.security.oauth2.provider.code.AuthorizationCodeTokenGranter: INFO
+logging.level.org.springframework.security.oauth2.provider.implicit.ImplicitTokenGranter: INFO
+logging.level.org.springframework.security.oauth2.provider.approval.ApprovalStoreUserApprovalHandler: INFO
+logging.level.org.springframework.security.oauth2.provider.endpoint.TokenEndpoint: INFO
+logging.level.org.springframework.security.oauth2.provider.approval.AuthorizationEndpoint: INFO
+logging.level.org.springframework.security: INFO
+
+# Set INFO to see the allocated port
+logging.level.org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainer: INFO
+logging.level.org.springframework.boot.context.embedded.undertow.UndertowEmbeddedServletContainer: INFO
+
+# ===================================================================
+# Supersun specific properties
+# ===================================================================
+supersun:
+    async:
+        corePoolSize: 10 #2
+        maxPoolSize: 50
+        queueCapacity: 10000
+
+
+
+
+spring.datasource:
+  hikari:
+    data-source-properties:
+      cachePrepStmts: true
+      prepStmtCacheSize: 250
+      prepStmtCacheSqlLimit: 2048
+      useServerPrepStmts: true
+
+spring.jpa:
+  database-platform: org.hibernate.dialect.MySQLInnoDBDialect
+  database: MYSQL
+  show_sql: true
+  properties:
+    hibernate.cache.use_second_level_cache: false
+    hibernate.cache.use_query_cache: false
+##    hibernate.generate_statistics: true # this is useful when testing but can slow performance in production
+    hibernate.cache.region.factory_class: org.hibernate.cache.ehcache.SingletonEhCacheRegionFactory
+    hibernate.cache.use_minimal_puts: true
+    hibernate.cache.hazelcast.use_lite_member: true
+
+    hibernate.enable_lazy_load_no_trans: true
+
+
+spring:
+  profiles:
+    active: development
+
+  mvc:
+    view:
+      prefix: /WEB-INF/jsp-views/
+      suffix: .jsp
+
+spring.jpa.hibernate.ddl-auto: none
+spring.jpa.open-in-view: true
+
+
+---
+spring:
+  profiles: development
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: root
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  virtualHost: /
+  username: guest
+  password: guest
+
+
+
+excel.file.download.path: /Users/mac/Documents/BillsNPay/resources/
+freemarker.config.template.dir: /Users/mac/Documents/BillsNPay/templates
+biller.image.file.path: /Users/mac/Documents/BillsNPay/resources/
+external.resources: /Users/mac/Documents/BillsNPay/resources/
+receipt.file.download.path: /Users/mac/Documents/BillsNPay/receipts/
+receipt.template.file: /Users/mac/IdeaProjects/software-dev_billsnpay/bnp-web/src/main/webapp/resources/trash/receipt_template.html
+
+
+---

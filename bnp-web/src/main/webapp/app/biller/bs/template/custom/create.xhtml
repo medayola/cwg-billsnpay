@@ -1,0 +1,107 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+>
+
+
+
+    <f:metadata>
+        <f:viewAction action="#{templateController.initCreateNewTemplate}"/>
+
+    </f:metadata>
+
+    <ui:define name="title">
+       Create New Template
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+        <h:form id="create-template-form" prependId="false">
+
+            <p:growl id="growl" showDetail="true" />
+
+            <div class="row" style="margin-top: 20px;">
+
+            <div class="col-lg-3"></div>
+
+
+
+            <div class="col-lg-6">
+
+                <div class="ibox-content">
+                    <h1 align="center">Create a new Template</h1>
+                    <div style="width: 100%"></div>
+
+                    <div class="form-group ">
+                        <label>Name</label>
+                        <!-- <input name="item-amount" type="number" class="form-control"/>-->
+                        <p:inputText
+                                pt:placeholder="Name" prependId="false"
+                                requiredMessage="Template Name"
+                                value="#{templateController.createTemplateDto.name}"
+                                class="form-control"
+                                type="text" required="true"/>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="templateTypeId">Template Type</label>
+                        <p:selectOneMenu requiredMessage="Choose a template type"
+                                         required="true"
+                                         id="templateTypeId" value="#{templateController.createTemplateDto.templateTypeId}" styleClass="form-control">
+                            <f:selectItem itemLabel="Select Template Type" itemValue="" noSelectionOption="true" />
+                            <f:selectItems value="#{templateController.templateTypeList}" />
+                        </p:selectOneMenu>
+
+
+                    </div>
+
+
+                    <div class="form-group">
+
+
+                        <label for="template_file">Template File</label>
+
+                        <p:fileUpload id="template_file" fileUploadListener="#{templateController.handleFileUpload}"
+                                      mode="advanced" dragDropSupport="false"
+                                      auto="true"
+                                      update="growl" sizeLimit="100000" fileLimit="1"
+                                      allowTypes="/(\.|\/)(ftl)$/" />
+
+
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <p:commandButton
+                                styleClass="btn btn-sm btn-default"
+                                value="Create New Template"
+                                actionListener="#{templateController.createNewTemplate}"
+                                update="create-template-form"   process="@form"/>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3"></div>
+
+            </div>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

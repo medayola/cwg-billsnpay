@@ -1,0 +1,141 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+>
+
+
+
+    <f:metadata>
+        <f:viewAction action="#{templateController.initList}"/>
+
+    </f:metadata>
+
+
+    <ui:define name="title">
+        Email/SMS templates
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+
+        <div class="row">
+
+            <!-- main start -->
+            <!-- ================ -->
+            <div class="main col-md-9 col-lg-offset-1 col-md-push-2 col-lg-push-1">
+
+                <!-- page-title start -->
+                <!-- ================ -->
+                <h1 class="page-title">Email / SMS Templates</h1>
+                <div class="separator-2"></div>
+
+
+                <h:form>
+
+                    <p:growl id="growl" showDetail="true" />
+
+                    <p:dataTable id="billTemplateTable" prependId="false" var="row" value="#{templateController.templates}" rows="10"
+                                 paginator="true"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15">
+
+                        <p:column headerText="Name">
+                            <h:outputText value="#{row.name}" />
+                        </p:column>
+
+                        <p:column headerText="Type">
+                            <h:outputText value="#{row.templateType.name}"/>
+                        </p:column>
+
+                        <p:column headerText="Date Created">
+                            <h:outputText value="#{row.createdDate}"/>
+                        </p:column>
+
+                  <!--      <p:column headerText="Action">
+                            <h:outputLink id="view-bd"
+                                          class="btn radius-30 btn-dark btn-sm"
+                                          style="color:#fff; margin-left: 10px"
+                                          value="/app/biller/bs/donation/contribution-breakdown.srf?targetId=#{row.billId}">
+                                <i class="fa fa-eye"></i>
+                            </h:outputLink>
+
+                            <p:tooltip id="toolTipFade" for="view-bd"
+                                       value="View Breakdown" position="top"/>
+
+
+                            <h:outputLink id="edit-target"
+                                          class="btn radius-30 btn-dark btn-sm"
+                                          style="color:#fff; margin-left: 10px"
+                                          value="/app/biller/bs/donation/edit.srf?id=#{row.billId}">
+                                <i class="fa fa-edit"></i>
+                            </h:outputLink>
+
+                            <p:tooltip id="editToolTipFade" for="edit-target"
+                                       value="Edit Target" position="top"/>
+
+                            <h:outputLink id="share-btn"
+                                          class="btn radius-30 btn-dark btn-sm"
+                                          value="#"
+                                          style="color:#fff; margin-left: 10px">
+                                <p:ajax event="click" oncomplete="toggleShareModal()"
+                                        update=":create-share-link:create-panel :create-share-link:generateBtn :create-share-link:shared-link-panel"
+                                        listener="#{donationController.initGenerateShareBtn(row.billId)}"/>
+                                <i class="fa fa-share-alt"></i>
+
+                            </h:outputLink>
+
+
+
+                            <p:tooltip id="toolTipFade2" for="share-btn"
+                                       value="Generate Share Code" position="top"/>
+
+                        </p:column>
+-->
+                    </p:dataTable>
+
+                    <p:dialog modal="true" widgetVar="statusDialog" header="Status" draggable="false" closable="false" resizable="false">
+                        <p:graphicImage name="/demo/images/ajaxloadingbar.gif" />
+                    </p:dialog>
+
+                </h:form>
+
+
+
+            </div>
+            <!-- main end -->
+
+            <!-- sidebar start -->
+            <!-- ================ -->
+            <aside class="col-md-2 col-lg-2 col-md-pull-9 col-lg-pull-10">
+                <div class="sidebar">
+                    <div class="block clearfix">
+                        <nav>
+                            <ul class="nav nav-stacked">
+                                <li>
+                                    <h:outputLink id="new" value="/app/biller/bs/template/custom/create.srf">
+                                        <span class="icon default-bg circle"><i class="fa fa-plus"></i></span>
+                                    </h:outputLink>
+                                    <p:tooltip id="tool"
+                                               for="new" value="Create new Template" position="right"/>
+
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </aside>
+            <!-- sidebar end -->
+
+        </div>
+
+
+
+    </ui:define>
+
+
+</ui:composition>

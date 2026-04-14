@@ -1,0 +1,188 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets" xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+
+    <ui:define name="title">
+        #{customerServiceController.service.name}
+    </ui:define>
+
+    <f:metadata>
+        <f:viewAction action="#{customerServiceController.initCompleteServiceInput}"/>
+    </f:metadata>
+
+
+    <ui:define name="body">
+
+        <div class="row">
+
+        <div class="col-md-2"></div>
+        <div class="main col-md-8">
+
+        <h1 class="page-title">#{customerServiceController.service.name} </h1>
+
+        <div class="separator-2"></div>
+
+        <h:form id="serviceForm">
+
+            <p:growl id="growl" showDetail="false" />
+
+
+            <c:if test="#{customerServiceController.showUserAccountInformation eq true}">
+
+                <div class="form-group">
+                    <label for="accountName">#{customerServiceController.getUserInfoResponse.customerAccountNameHeader}</label>
+                    <p:inputText
+                            id="accountName"
+                            value="#{customerServiceController.getUserInfoResponse.customerAccountName}"
+                            class="form-control"
+                            readonly="true"
+                            type="text">
+
+
+                    </p:inputText>
+                    <p:message for="accountName" />
+                </div>
+
+            </c:if>
+
+
+
+
+
+            <div class="form-group">
+                <label for="accouuntId">#{customerServiceController.service.serviceIdentifierName}</label>
+                <p:inputText
+                        id="accouuntId"
+                        value="#{customerServiceController.getUserInfoResponse.customerUserId}"
+                        class="form-control"
+                        readonly="true"
+                        type="text">
+
+
+                </p:inputText>
+                <p:message for="accouuntId" />
+            </div>
+
+
+
+            <div class="form-group">
+
+
+                <label for="amount"><h:outputText rendered="#{customerServiceController.predefinedAmounts eq true}"
+                                                  value="Choose"/>
+                    <h:outputText rendered="#{customerServiceController.predefinedAmounts eq false}"
+                                  value="Amount"/></label>
+
+
+                <p:selectOneMenu id="selectPredefinedAmount" styleClass="form-control"
+                                 rendered="#{customerServiceController.predefinedAmounts eq true}"
+                                 value="#{customerServiceController.amount}">
+                    <f:selectItems value="#{customerServiceController.presetInputs}" />
+                </p:selectOneMenu>
+
+
+                <p:outputPanel id="standard-input" rendered="#{customerServiceController.predefinedAmounts eq false}">
+
+                    <p:inputText
+                            rendered="#{customerServiceController.presetAmount eq false}"
+                            pt:placeholder="Amount"
+                            prependId="false"
+                            id="amount"
+                            requiredMessage="Please enter valid amount"
+                            value="#{customerServiceController.amount}"
+                            class="form-control"
+                            type="text" required="true">
+
+                    </p:inputText>
+
+                    <p:inputText
+                            rendered="#{customerServiceController.presetAmount eq true}"
+                            pt:placeholder="Amount" prependId="false"
+                            id="amountPreset"
+                            readonly="true"
+                            requiredMessage="Please enter valid amount"
+                            validatorMessage="Invalid amount"
+                            value="#{customerServiceController.amount}"
+                            class="form-control"
+                            type="number" required="true">
+
+                    </p:inputText>
+
+
+                </p:outputPanel>
+
+
+
+                <p:message for="amount" />
+            </div>
+
+            <c:if test="#{customerServiceController.showEmailInputField eq true}">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <p:inputText
+                            pt:placeholder="Email" prependId="false"
+                            id="email"
+                            requiredMessage="Please enter Email"
+                            value="#{customerServiceController.email}"
+                            class="form-control"
+                            type="text" required="true">
+                    </p:inputText>
+                    <p:message for="email" />
+                </div>
+
+            </c:if>
+
+
+
+            <c:if test="#{customerServiceController.showEmailInputField eq true}">
+
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+                    <p:inputText
+                            pt:placeholder="Phone Number" prependId="false"
+                            id="phoneNumber"
+                            requiredMessage="Please enter Phone number"
+                            value="#{customerServiceController.phoneNumber}"
+                            class="form-control"
+                            type="text" required="true">
+                    </p:inputText>
+                    <p:message for="phoneNumber" />
+                </div>
+
+
+            </c:if>
+
+
+
+
+            <p:commandButton
+                    type="submit"
+                    styleClass="btn btn-sm btn-default"
+                    process="@form" actionListener="#{customerServiceController.pay}"
+                    update="serviceForm"
+                    complete="alert('finish')"
+                    value="Pay" />
+
+
+
+
+
+        </h:form>
+
+        </div>
+
+        </div>
+
+
+    </ui:define>
+
+
+</ui:composition>
+
+

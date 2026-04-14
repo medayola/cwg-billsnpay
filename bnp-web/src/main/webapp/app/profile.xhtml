@@ -1,0 +1,207 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui" xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+
+    <f:metadata>
+
+        <f:viewAction action="#{manageBillerAdminController.initEditController}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Profile
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+
+        <div class="row">
+
+            <h1 class="page-title">Profile</h1>
+            <div class="separator-2"></div>
+
+        </div>
+        <div class="row">
+
+            <div class="main col-md-9 col-lg-offset-1 col-md-push-2 col-lg-push-1">
+
+
+                <h:form id="newUserForm">
+
+
+                    <p:growl id="growl" showDetail="false" />
+
+                    <c:if test="#{manageBillerAdminController.showBillerInfo eq true}">
+
+
+                       <!-- <img src="/resources/img/black-default-logo.png" width="200" height="200"/>-->
+
+                        <h2>Biller Information</h2>
+                        <div class="separator-2"></div>
+
+
+                        <div class="form-group">
+                            <label for="billerName">Name</label>
+                            <p:inputText
+                                    pt:placeholder="Last Name" prependId="false"
+                                    id="billerName"
+                                    requiredMessage="User Last name required"
+                                    value="#{manageBillerAdminController.billerName}"
+                                    class="form-control"
+                                    type="text" required="true">
+
+                            </p:inputText>
+                            <p:message for="billerName" />
+                        </div>
+
+
+                        <div class="form-group">
+
+
+                            <label for="backDrop">Change Back Drop Image</label>
+
+                            <p:fileUpload id="backDrop" fileUploadListener="#{manageBillerAdminController.handleBillerImageUpload}"
+                                          mode="advanced" dragDropSupport="false"
+                                          auto="false"
+                                          update="growl" sizeLimit="1000000" fileLimit="1"
+                                          allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+
+                            <p style="font-size: 12px;color: #0c6db7">for best results image should be at least 765 x 416</p>
+
+                        </div>
+
+
+
+                    </c:if>
+
+
+
+
+
+
+
+                    <div class="form-group">
+
+                        <h2>User Information</h2>
+                        <div class="separator-2"></div>
+
+
+                        <label for="firstName">First Name</label>
+                        <p:inputText
+                                pt:placeholder="First Name" prependId="false"
+                                id="firstName"
+                                requiredMessage="first name required"
+                                value="#{manageBillerAdminController.billerAdminToCreate.firstName}"
+                                class="form-control"
+                                type="text" required="true">
+
+                        </p:inputText>
+                        <p:message for="firstName" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="middleName">Middle Name</label>
+                        <p:inputText
+                                pt:placeholder="Middle Name" prependId="false"
+                                id="middleName"
+                                requiredMessage="middle name required"
+                                value="#{manageBillerAdminController.billerAdminToCreate.middleName}"
+                                class="form-control"
+                                type="text" required="true">
+
+                        </p:inputText>
+                        <p:message for="middleName" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <p:inputText
+                                pt:placeholder="Last Name" prependId="false"
+                                id="lastName"
+                                requiredMessage="User Last name required"
+                                value="#{manageBillerAdminController.billerAdminToCreate.lastName}"
+                                class="form-control"
+                                type="text" required="true">
+
+                        </p:inputText>
+                        <p:message for="lastName" />
+                    </div>
+
+
+                    <div class="modal-footer">
+
+                        <p:commandButton
+                                type="submit"
+                                id="submitBtn"
+                                styleClass="btn btn-sm btn-success"
+                                process="@form"
+                                actionListener="#{manageBillerAdminController.updateUserProfile}"
+                                update="growl newUserForm"
+
+                                value="Update Profile" />
+
+                    </div>
+
+
+
+
+
+
+                </h:form>
+
+
+
+            </div>
+
+            <!--profile image is here-->
+            <aside class="col-md-2 col-lg-2 col-md-pull-9 col-lg-pull-10">
+                <div style="width: 100%; background: #fefefe;" align="center">
+                   <!-- <a  href="#">
+                        <h:graphicImage id="idProfilePicture"
+                                        value="/resources/img/profile/#{manageBillerAdminController.appUserProfilePicture}"
+                                        styleClass="img-responsive"
+                                        style="width: 100px; height: 100px; border-radius: 100%; border: solid thin #eeeeee"
+                                        onclick="PF('dlg4').show()" />
+                    </a>-->
+                   <!-- <div class="help-block">Accepts JPEG / PNG / GIF-->
+                   <!-- </div>-->
+                </div>
+                <!--profile image ends here-->
+
+                <!--image upload dialog starts here-->
+               <!-- <p:dialog header="Image/Logo Upload"
+                          widgetVar="dlg4" id="idItems_dlg3"
+                          modal="true" height="165" width="375">
+                    <h:form>
+                        <div class="ui-g-12">
+                            <div>
+                                <p:fileUpload
+                                        fileUploadListener="#{manageBillerAdminController.handleFileUpload}" update="idProfilePicture"
+                                        mode="advanced" dragDropSupport="true" auto="true" oncomplete="PF('dlg4').hide()"
+                                        sizeLimit="1024000" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+                            </div>
+                            <div class="help-block" align="center">Maximum File Size: 1 MB</div>
+
+                        </div>
+                    </h:form>
+                </p:dialog>-->
+                <!--image upload dialog ends here-->
+
+            </aside>
+
+        </div>
+
+
+    </ui:define>
+
+
+
+</ui:composition>

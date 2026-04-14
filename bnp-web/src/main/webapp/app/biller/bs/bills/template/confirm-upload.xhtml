@@ -1,0 +1,349 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+>
+
+
+
+    <f:metadata>
+        <f:viewAction action="#{customerUploadController.confirmUploadFormStep}"/>
+       <!-- <f:event type="preRenderView" listener="#{myBean.initialize}"/>-->
+    </f:metadata>
+
+
+    <ui:define name="title">
+        View Bill Templates
+    </ui:define>
+
+    <ui:define name="body">
+
+
+        <p:dialog header="Quick Upload" widgetVar="upload-dialog" modal="true" >
+
+            <h:form styleClass="dropzone" enctype="multipart/form-data">
+                <p:growl id="billTemplateForm" showDetail="true" />
+
+                <p:fileUpload fileUploadListener="#{customerUploadController.handleFileUpload}" mode="advanced"
+                              dragDropSupport="true"
+                              fileLimit="1"
+                              auto="true"
+                              ajax="false" sizeLimit="100000" allowTypes="/(\.|\/)(xls|xlsx)$/" />
+
+            </h:form>
+
+
+        </p:dialog>
+
+
+
+
+
+        <h:form id="uploadResultBillForm">
+
+            <p:inputText
+                    prependId="false"
+                    id="recurrentFlag"
+                    requiredMessage="required"
+                    value="#{customerUploadController.uploadBatchDto.recurrentFlag}"
+                    class="form-control"
+                    required="true"
+                    type="hidden" />
+
+
+            <div style="display: none;">
+
+
+
+
+
+                    <p:inputText
+                            prependId="false"
+                            id="recurrentFrequency"
+                            requiredMessage="required"
+                            value="#{customerUploadController.uploadBatchDto.recurrentFrequency}"
+                            class="form-control"
+                            type="text"/>
+
+                    <p:inputText
+                            prependId="false"
+                            id="customBillHeader"
+                            requiredMessage="required"
+                            value="#{customerUploadController.uploadBatchDto.customBillHeader}"
+                            class="form-control"
+                            type="text"/>
+
+                    <p:commandButton
+                            id="uploadBtn"
+                            prependId="false"
+                            styleClass="btn btn-sm btn-default"
+                            process="@this recurrentFlag customBillHeader recurrentFrequency"
+                            actionListener="#{customerUploadController.upload}"
+                            value="Send Bills" />
+
+
+
+            </div>
+
+
+
+
+        <div class="row">
+
+        <div class="main col-md-9 col-lg-offset-1 col-md-push-2 col-lg-push-1">
+
+            <h1 class="page-title">Uploaded Bills  Summary</h1>
+
+            <c:if test="#{not customerUploadController.uploadedBillTemplateDto.fileUploadValid eq true}">
+
+                <p:commandLink id="upload" href="#" style="color:#fff; margin-left: 10px"
+                               class="btn radius-30 btn-dark btn-sm">
+                    <i class="fa fa-file-excel-o"></i> Upload
+                    <p:ajax event="click" oncomplete="PF('upload-dialog').show();"
+                            listener="#{customerUploadController.ping}"/>
+                </p:commandLink>
+
+
+                <p:tooltip id="ff" for="upload"
+                           value="upload again" position="top"/>
+
+            <div class="alert alert-danger alert-dismissible" role="alert">
+                <button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">×</span><span class="sr-only">Close</span></button>
+                Uploaded excel is invalid, please validate columns highlighted below
+            </div>
+
+            </c:if>
+
+            <c:if test="#{customerUploadController.uploadedBillTemplateDto.fileUploadValid eq true}">
+
+                <a data-toggle="modal" data-target="#myModal" id="confirm" href="#" style="color:#fff; margin-left: 10px"
+                               class="btn radius-30 btn-primary btn-sm">
+                    <i class="fa fa-file-excel-o"></i> Bill Consumers
+                </a>
+
+                <div class="alert alert-info alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">×</span><span class="sr-only">Close</span></button>
+                    Click Bill Consumers to bill all consumers now
+                </div>
+
+            </c:if>
+
+            <div class="separator-2"></div>
+
+
+            <p:growl id="growl" showDetail="true" />
+
+
+            <p:dataTable id="uploadedBillsTable" prependId="false" var="row"
+                         value="#{customerUploadController.uploadedBillTemplateDto.uploadedFileRowDtos}" rows="10"
+                         paginator="true"
+                         paginatorTemplate="{CurrentPageReport}
+                         {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink}
+                         {LastPageLink} {RowsPerPageDropdown}"
+                         rowsPerPageTemplate="5,10,15">
+
+
+
+
+                <p:column styleClass="#{row.memberRegistrationNumberValid eq false ? 'invalid-row' : 'valid-row'}"
+                          headerText="Registration Number">
+                    <h:outputText value=""/>
+                    <h:outputText value="#{row.memberRegistrationNumber}" />
+                </p:column>
+
+                <p:column styleClass="#{row.memberFirstNameValid eq false? 'invalid-row' : 'valid-row'}"
+                          headerText="First Name">
+                    <h:outputText value="#{row.memberFirstName}" />
+                </p:column>
+
+             <p:column styleClass="#{row.memberLastNameValid eq false ? 'invalid-row' : 'valid-row'}"
+                       headerText="Last Name">
+                    <h:outputText value="#{row.memberLastName}" />
+                </p:column>
+
+                <p:column styleClass="#{row.nameToAppearOnInvoiceValid eq false? 'invalid-row' : 'valid-row'}"
+                          headerText="Invoiced to">
+                    <h:outputText value="#{row.nameToAppearOnInvoice}" />
+                </p:column>
+
+                <p:column styleClass="#{row.memberAddressValid eq false? 'invalid-row' : 'valid-row'}"
+                          headerText="Member Address">
+                    <h:outputText value="#{row.memberAddress}" />
+                </p:column>
+
+                <p:column styleClass="#{row.phoneNumberValid eq false? 'invalid-row' : 'valid-row'}"
+                          headerText="Phone Number">
+                    <h:outputText value="#{row.phoneNumber}" />
+                </p:column>
+
+                <p:column styleClass="#{row.emailValid eq false? 'invalid-row' : 'valid-row'}"
+                          headerText="Email">
+                    <h:outputText value="#{row.email}" />
+                </p:column>
+
+                <p:column styleClass="#{row.billStartDateValid eq false? 'invalid-row' : 'valid-row'}"
+                          headerText="Start date">
+                    <h:outputText value="#{row.billStartDate}" />
+                </p:column>
+
+                <p:column  styleClass="#{row.billDueDateValid eq false? 'invalid-row' : 'valid-row'}"
+                           headerText="Due date">
+                    <h:outputText value="#{row.billDueDate}" />
+                </p:column>
+
+                <p:column styleClass="#{row.billEndDateValid eq false? 'invalid-row' : 'valid-row'}"
+                          headerText="End date">
+                    <h:outputText value="#{row.billEndDate}" />
+                </p:column>
+             </p:dataTable>
+
+         </div>
+
+            <!-- sidebar start -->
+            <!-- ================ -->
+            <aside class="col-md-2 col-lg-2 col-md-pull-9 col-lg-pull-10">
+                <div class="sidebar">
+                    <div class="block clearfix">
+                        <nav>
+                            <ul class="nav nav-stacked">
+                                <li>
+                                    <h:outputLink id="new" value="/app/biller/bs/bills/template/create.srf">
+                                        <span class="icon default-bg circle"><i class="fa fa-plus"></i></span>
+                                    </h:outputLink>
+                                    <p:tooltip id="toolTipFade"
+                                               for="new" value="Create New Bill template" position="right"/>
+
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </aside>
+            <!-- sidebar end -->
+
+
+        </div>
+
+            <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+
+                <div class="modal-dialog">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                            <i class="fa fa-times"></i>
+                                </span><span class="sr-only">Close</span></button>
+                            <h4 class="modal-title" id="myModalLabel">Confirm</h4>
+
+                        </div>
+
+                        <div class="modal-body">
+
+                            <h2>This action cannot be undone !!! </h2>
+
+                            <p>
+                                'Send Bills' will automatically bill all consumers uploaded. please review and
+                                confirm if ok.
+                            </p>
+
+
+                                <!--custom specify header-->
+                                <div class="form-group">
+                                    <label for="customBillHeader">Custom Bill Header</label>
+                                    <p:inputText
+                                            pt:placeholder="Custom Bill Header" prependId="false"
+                                            id="customBillHeaderDisplay"
+                                            requiredMessage="required"
+                                            value="#{customerUploadController.uploadBatchDto.customBillHeader}"
+                                            class="form-control"
+                                            type="text" required="true">
+
+                                    </p:inputText>
+                                    <p:message for="customBillHeader" />
+                                </div>
+
+                                <div class="form-group">
+
+                                    <input type="checkbox" name="autoSchedule" id="autoSchedule"/>
+                                    <h:outputText value="
+                                     I would like this upload, automatically scheduled in the future" />
+
+                                </div>
+
+                                <div class="form-group" id="schedule-freq-group" style="display: none;">
+
+                                    <label for="customBillHeader">Schedule Frequency</label>
+
+                                    <select id="frequency" class="form-control">
+                                        <option value="M">Monthly</option>
+                                        <option value="Y">Yearly</option>
+
+                                    </select>
+
+                                </div>
+
+
+                        </div>
+
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-dark"
+                                    id="closeModal"
+                                    data-dismiss="modal">I want to review</button>
+
+                            <button id="send-bills-btn" onclick="uploadNow();" type="button" class="btn btn-sm btn-default">Send Bills</button>
+
+                            <script>
+
+                                $("input#autoSchedule").change(function(){
+
+                                    if($(this).is(':checked')){
+                                        $("div#schedule-freq-group").show();
+                                        $("input#uploadResultBillForm\\:recurrentFlag").val("Y");
+                                    }else{
+                                        $("div#schedule-freq-group").hide();
+                                        $("input#uploadResultBillForm\\:recurrentFlag").val("N");
+                                    }
+                                });
+
+                                function uploadNow(){
+
+                                    //recurrentFlag recurrentFrequency customBillHeader
+                                    console.log("~"+ $("input#uploadResultBillForm\\:recurrentFlag").val());
+                                    $("input#uploadResultBillForm\\:recurrentFrequency").val($("select#frequency").val());
+                                    $("input#uploadResultBillForm\\:customBillHeader")
+                                            .val($("input#uploadResultBillForm\\:customBillHeaderDisplay").val());
+
+
+                                   $("button#uploadResultBillForm\\:uploadBtn").click();
+                                }
+
+                            </script>
+
+
+
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+             </div>
+
+        </h:form>
+
+
+
+    </ui:define>
+
+
+</ui:composition>

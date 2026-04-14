@@ -1,0 +1,184 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+    <f:metadata>
+        <f:viewAction action="#{recurrentDonationController.initController}"/>
+
+    </f:metadata>
+
+
+    <ui:define name="title">
+        Pledges
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+        <h:form id="pledgesForm">
+
+            <div class="row">
+
+                <!-- main start -->
+                <!-- ================ -->
+                <div class="main col-md-12">
+
+                    <!-- page-title start -->
+                    <!-- ================ -->
+                    <h1 class="page-title">Pledges</h1>
+                    <div class="separator-2"></div>
+
+                    <div style="display: none;">
+
+
+                        <a id="btnDialog" href="#withdrawPledegeModal" data-target="#withdrawPledegeModal" data-toggle="modal">
+                            open
+                        </a>
+
+                        <p:commandButton
+                                type="submit"
+                                id="cancelPledge"
+                                styleClass="btn btn-sm btn-default"
+                                process="@form" actionListener="#{recurrentDonationController.cancelPledge}"
+                                update="growl billTemplateTable"
+                                value="B" />
+                    </div>
+
+                    <script>
+
+                        function openModal(){
+                            console.log("about to open modal");
+                            $("a#btnDialog").click();
+                        }
+                    </script>
+
+                    <p:growl id="growl" showDetail="true" />
+
+                    <p:dataTable id="billTemplateTable" prependId="false" var="row" value="#{recurrentDonationController.userDonorPledges}" rows="10"
+                                 paginator="true"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15">
+
+                        <p:column headerText="Recipient">
+                            <h:outputText value="#{row.name}" />
+                        </p:column>
+
+                        <p:column headerText="Description">
+                            <h:outputText value="#{row.description}"/>
+                        </p:column>
+
+                        <p:column headerText="PledgedAmount">
+                            <h:outputText value="#{row.currencySymbol}"/>
+                            <h:outputText value="#{row.formattedAmount}"/>
+                        </p:column>
+
+                        <p:column headerText="Scheduled">
+
+                            <h:outputText value="#{row.scheduledDate}"/>
+                        </p:column>
+
+                        <p:column headerText="Payments Made">
+                            <h:outputText value="#{row.numberOfPaymentsMade}"/>
+                        </p:column>
+
+                        <p:column headerText="Payments left">
+                            <h:outputText value="#{row.paymentsLeft}"/>
+                        </p:column>
+
+                        <p:column headerText="Total Payments">
+                            <h:outputText value="#{row.numberOfPaymentsPledged}"/>
+                        </p:column>
+
+                        <p:column headerText="action">
+
+                            <p:commandLink id="cancel" href="#" style="color:#fff; margin-left: 10px"
+                                           class="btn radius-30 btn-danger btn-sm">
+                                <i class="fa fa-times"></i>
+                                <p:ajax event="click"
+                                        oncomplete="openModal()"
+                                        listener="#{recurrentDonationController.selectPledge(row)}"/>
+                            </p:commandLink>
+
+                        </p:column>
+
+
+                    </p:dataTable>
+
+                    <p:dialog modal="true" widgetVar="statusDialog" header="Status" draggable="false" closable="false" resizable="false">
+                        <p:graphicImage name="/demo/images/ajaxloadingbar.gif" />
+                    </p:dialog>
+
+
+
+                    <div class="modal fade" id="withdrawPledegeModal" tabindex="-1" role="dialog"
+                         aria-labelledby="billModalStatusLabel" aria-hidden="true">
+
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+                                        <h4 class="modal-title" id="billModalStatusLabel">Withdraw your Pledge</h4>
+                                    </div>
+
+                                    <div class="modal-body">
+
+                                        <h2>Would you like to withdraw your donation pledge ? </h2>
+
+
+                                    </div>
+
+                                    <script>
+                                        function closeModal(){
+                                            $("button#closeModal").click();
+                                        }
+                                    </script>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-sm btn-dark"
+                                                id="closeModal"
+                                                data-dismiss="modal">Cancel</button>
+
+                                        <button type="button" class="btn btn-sm btn-success" onclick="cancelPledge();">
+                                           Yes</button>
+
+                                        <script>
+                                            function cancelPledge(){
+
+                                                $("button#pledgesForm\\:cancelPledge").click();
+                                                closeModal();
+
+                                            }
+                                        </script>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                    </div>
+
+
+
+
+
+                </div>
+                <!-- main end -->
+            </div>
+
+        </h:form>
+
+
+
+    </ui:define>
+
+
+</ui:composition>
+
+
+

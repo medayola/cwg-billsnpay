@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+<h:head>
+    <meta charset="utf-8"/>
+    <title>Welcome BillsnPay</title>
+    <meta name="description" content="Number one payment bills presentment and payment site" />
+    <!-- Mobile Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <meta charset="utf-8"/>
+    <title>BillsnPay |  <ui:insert name="title">BillsnPay</ui:insert></title>
+    <meta name="description" content="Bills and pay for computer warehouse group"/>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="resources/img/favicon.ico.png"/>
+
+
+    <!-- Web Fonts -->
+    <link href='http://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=Raleway:700,400,300' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=PT+Serif' rel='stylesheet' type='text/css'/>
+
+
+
+    <!-- Web Fonts -->
+    <link href='http://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=Raleway:700,400,300' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'/>
+    <link href='http://fonts.googleapis.com/css?family=PT+Serif' rel='stylesheet' type='text/css'/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="/resources/web-theme/bootstrap/css/bootstrap.css" rel="stylesheet"/>
+
+    <!-- Font Awesome CSS -->
+    <link href="/resources/web-theme/fonts/font-awesome/css/font-awesome.css" rel="stylesheet"/>
+
+    <!-- Fontello CSS -->
+    <link href="/resources/web-theme/fonts/fontello/css/fontello.css" rel="stylesheet"/>
+
+    <!-- Plugins -->
+    <link href="/resources/web-theme/plugins/magnific-popup/magnific-popup.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/rs-plugin/css/settings.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/css/animations.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/owl-carousel/owl.carousel.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/owl-carousel/owl.transitions.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/hover/hover-min.css" rel="stylesheet"/>
+
+    <!-- The Project's core CSS file -->
+    <link href="/resources/web-theme/css/style.css" rel="stylesheet"/>
+    <!-- The Project's Typography CSS file, includes used fonts -->
+    <!-- Used font for body: Roboto -->
+    <!-- Used font for headings: Raleway -->
+    <link href="/resources/web-theme/css/typography-default.css" rel="stylesheet" />
+    <!-- Color Scheme (In order to change the color scheme, replace the blue.css with the color scheme that you prefer)-->
+    <link href="/resources/web-theme/css/skins/light_blue.css" rel="stylesheet"/>
+
+
+    <!-- Custom css -->
+    <link href="/resources/web-theme/css/custom.css" rel="stylesheet"/>
+
+
+    <!-- Bootstrap core CSS -->
+    <link href="/resources/web-theme/bootstrap/css/bootstrap.css" rel="stylesheet"/>
+
+    <!-- Font Awesome CSS -->
+    <link href="/resources/web-theme/fonts/font-awesome/css/font-awesome.css" rel="stylesheet"/>
+
+    <!-- Fontello CSS -->
+    <link href="/resources/web-theme/fonts/fontello/css/fontello.css" rel="stylesheet"/>
+
+    <!-- Plugins -->
+    <link href="/resources/web-theme/plugins/magnific-popup/magnific-popup.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/css/animations.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/owl-carousel/owl.carousel.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/owl-carousel/owl.transitions.css" rel="stylesheet"/>
+    <link href="/resources/web-theme/plugins/hover/hover-min.css" rel="stylesheet"/>
+
+    <!-- The Project's core CSS file -->
+    <link href="/resources/web-theme/css/style.css" rel="stylesheet" />
+    <!-- The Project's Typography CSS file, includes used fonts -->
+    <!-- Used font for body: Roboto -->
+    <!-- Used font for headings: Raleway -->
+    <link href="/resources/web-theme/css/typography-default.css" rel="stylesheet"/>
+    <!-- Color Scheme (In order to change the color scheme, replace the blue.css with the color scheme that you prefer)-->
+    <link href="/resources/web-theme/css/skins/light_blue.css" rel="stylesheet"/>
+
+
+    <!-- Custom css -->
+    <link href="/resources/web-theme/css/custom.css" rel="stylesheet"/>
+
+</h:head>
+
+
+
+<!-- body classes:  -->
+<!-- "boxed": boxed layout mode e.g. <body class="boxed"> -->
+<!-- "pattern-1 ... pattern-9": background patterns for boxed layout mode e.g. <body class="boxed pattern-1"> -->
+<!-- "transparent-header": makes the header transparent and pulls the banner to top -->
+<!-- "gradient-background-header": applies gradient background to header -->
+<!-- "page-loader-1 ... page-loader-6": add a page loader to the page (more info @components-page-loaders.html) -->
+<body class="no-trans front-page transparent-header  ">
+
+<!-- scrollToTop -->
+<!-- ================ -->
+<div class="scrollToTop circle"><i class="icon-up-open-big"></i></div>
+
+<!-- page wrapper start -->
+<!-- ================ -->
+<div class="page-wrapper">
+
+    <!-- header-container start -->
+    <div class="header-container">
+
+        <!-- ================ -->
+        <div class="header-top dark ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xs-3 col-sm-6 col-md-9">
+                        <!-- header-top-first start -->
+                        <!-- ================ -->
+                        <div class="header-top-first clearfix">
+                            <ul class="social-links circle small clearfix hidden-xs">
+                                <li class="twitter"><a target="_blank" href="http://www.twitter.com/billsnpay2"><i class="fa fa-twitter"></i></a></li>
+                                <li class="linkedin"><a target="_blank" href="https://www.linkedin.com/company/billsnpay"><i class="fa fa-linkedin"></i></a></li>
+                                <li class="facebook"><a target="_blank" href="https://www.facebook.com/BillsnPay-897932020305145/"><i class="fa fa-facebook"></i></a></li>
+                                <!--<li class="skype"><a target="_blank" href="http://www.skype.com"><i class="fa fa-skype"></i></a></li>-->
+
+                            </ul>
+
+                            <ul class="list-inline hidden-sm hidden-xs">
+                                <li><i class="fa fa-map-marker pr-5 pl-10"></i>BillsnPay.com,</li>
+                                <li><i class="fa fa-envelope-o pr-5 pl-10"></i>  Email:info@billsnpay.com</li>
+                            </ul>
+                        </div>
+                        <!-- header-top-first end -->
+                    </div>
+                    <div class="col-xs-9 col-sm-6 col-md-3">
+
+                        <!-- header-top-second start -->
+                        <!-- ================ -->
+                        <div id="header-top-second"  class="clearfix">
+
+                            <!-- header top dropdowns start -->
+                            <!-- ================ -->
+
+                            <div class="header-top-dropdown text-right">
+
+                                
+                                <c:if test="${empty request.remoteUser}" >
+                                    <div class="btn-group dropdown">
+                                        <a href="/login.srf" type="button" class="btn btn-default btn-sm"><i class="fa fa-lock pr-10"></i> Login</a>
+                                        <ul class="dropdown-menu dropdown-menu-right dropdown-animation">
+                                            <li>
+                                                <form class="login-form margin-clear">
+                                                    <div class="form-group has-feedback">
+                                                        <label class="control-label">Username</label>
+                                                        <input type="text" class="form-control" placeholder=""/>
+                                                        <i class="fa fa-user form-control-feedback"></i>
+                                                    </div>
+                                                    <div class="form-group has-feedback">
+                                                        <label class="control-label">Password</label>
+                                                        <input type="password" class="form-control" placeholder=""/>
+                                                        <i class="fa fa-lock form-control-feedback"></i>
+                                                    </div>
+                                                    <button type="submit" class="btn btn-gray btn-sm">Log In</button>
+                                                    <span class="pl-5 pr-5">or</span>
+                                                    <button type="submit" class="btn btn-default btn-sm">Sing Up</button>
+                                                    <ul>
+                                                        <li><a href="#">Forgot your password?</a></li>
+                                                    </ul>
+                                                    <span class="text-center">Login with</span>
+                                                    <ul class="social-links circle small colored clearfix">
+                                                        <li class="twitter"><a target="_blank" href="http://www.twitter.com/billsnpay2"><i class="fa fa-twitter"></i></a></li>
+                                                        <li class="linkedin"><a target="_blank" href="https://www.linkedin.com/company/computer-warehouse-group-plc"><i class="fa fa-linkedin"></i></a></li>
+                                                        <li class="facebook"><a target="_blank" href="https://www.facebook.com/cwlgroup/"><i class="fa fa-facebook"></i></a></li>
+                                                    </ul>
+                                                </form>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                </c:if>
+
+                                 <c:if test="${not empty request.remoteUser}" >
+
+                                     <div class="btn-group dropdown">
+                                         <a href="/logout" type="button" class="btn btn-default btn-sm"><i class="fa fa-lock pr-10"></i> Logout</a>
+                                     </div>
+
+                                     <div class="btn-group dropdown">
+                                         <a href="/app/dashboard.srf" type="button" class="btn btn-default btn-sm"><i class="fa fa-laptop pr-10"></i> Dashboard</a>
+                                     </div>
+
+                                 </c:if>
+                            </div>
+                            <!--  header top dropdowns end -->
+                        </div>
+                        <!-- header-top-second end -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- header-top end -->
+
+        <header class="header  fixed    clearfix">
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 ">
+                        <!-- header-left start -->
+                        <!-- ================ -->
+                        <div class="header-left clearfix">
+
+                            <!-- header dropdown buttons -->
+                            <div class="header-dropdown-buttons visible-xs">
+                                <div class="btn-group dropdown">
+                                    <button type="button" class="btn dropdown-toggle" data-toggle="dropdown"><i class="icon-search"></i></button>
+                                    <ul class="dropdown-menu dropdown-menu-right dropdown-animation">
+                                        <li>
+                                            <form role="search" class="search-box margin-clear">
+                                                <div class="form-group has-feedback">
+                                                    <input type="text" class="form-control" placeholder="Search"/>
+                                                    <i class="icon-search form-control-feedback"></i>
+                                                </div>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!--<div class="btn-group dropdown">-->
+                                <!--<button type="button" class="btn dropdown-toggle" data-toggle="dropdown"><i class="icon-basket-1"></i><span class="cart-count default-bg">8</span></button>-->
+                                <!--<ul class="dropdown-menu dropdown-menu-right dropdown-animation cart">-->
+                                <!--<li>-->
+                                <!--<table class="table table-hover">-->
+                                <!--<thead>-->
+                                <!--<tr>-->
+                                <!--<th class="quantity">QTY</th>-->
+                                <!--<th class="product">Product</th>-->
+                                <!--<th class="amount">Subtotal</th>-->
+                                <!--</tr>-->
+                                <!--</thead>-->
+                                <!--<tbody>-->
+                                <!--<tr>-->
+                                <!--<td class="quantity">2 x</td>-->
+                                <!--<td class="product"><a href="shop-product.html">Android 4.4 Smartphone</a><span class="small">4.7" Dual Core 1GB</span></td>-->
+                                <!--<td class="amount">$199.00</td>-->
+                                <!--</tr>-->
+                                <!--<tr>-->
+                                <!--<td class="quantity">3 x</td>-->
+                                <!--<td class="product"><a href="shop-product.html">Android 4.2 Tablet</a><span class="small">7.3" Quad Core 2GB</span></td>-->
+                                <!--<td class="amount">$299.00</td>-->
+                                <!--</tr>-->
+                                <!--<tr>-->
+                                <!--<td class="quantity">3 x</td>-->
+                                <!--<td class="product"><a href="shop-product.html">Desktop PC</a><span class="small">Quad Core 3.2MHz, 8GB RAM, 1TB Hard Disk</span></td>-->
+                                <!--<td class="amount">$1499.00</td>-->
+                                <!--</tr>-->
+                                <!--<tr>-->
+                                <!--<td class="total-quantity" colspan="2">Total 8 Items</td>-->
+                                <!--<td class="total-amount">$1997.00</td>-->
+                                <!--</tr>-->
+                                <!--</tbody>-->
+                                <!--</table>-->
+                                <!--<div class="panel-body text-right">-->
+                                <!--<a href="shop-cart.html" class="btn btn-group btn-gray btn-sm">View Cart</a>-->
+                                <!--<a href="shop-checkout.html" class="btn btn-group btn-gray btn-sm">Checkout</a>-->
+                                <!--</div>-->
+                                <!--</li>-->
+                                <!--</ul>-->
+                            </div>
+
+                            <!-- header dropdown buttons end-->
+
+                            <!-- logo -->
+                            <div id="logo" class="logo">
+                                <a href="/"><img id="logo_img" height="20px" width="70px" src="/resources/img/billsnpay.png" alt="BillsnPay"/></a>
+                            </div>
+
+
+                        </div>
+                        <!-- header-left end -->
+
+                    </div>
+                    <div class="col-md-9">
+
+                        <!-- header-right start -->
+                        <!-- ================ -->
+                        <div class="header-right clearfix">
+
+                            <!-- main-navigation start -->
+                            <!-- classes: -->
+                            <!-- "onclick": Makes the dropdowns open on click, this the default bootstrap behavior e.g. class="main-navigation onclick" -->
+                            <!-- "animated": Enables animations on dropdowns opening e.g. class="main-navigation animated" -->
+                            <!-- "with-dropdown-buttons": Mandatory class that adds extra space, to the main navigation, for the search and cart dropdowns -->
+                            <!-- ================ -->
+                            <div class="main-navigation  animated with-dropdown-buttons">
+
+                                <!-- navbar start -->
+                                <!-- ================ -->
+                                <nav class="navbar navbar-default" role="navigation">
+                                    <div class="container-fluid">
+
+                                        <!-- Toggle get grouped for better mobile display -->
+                                        <div class="navbar-header">
+                                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse-1">
+                                                <span class="sr-only">Toggle navigation</span>
+                                                <span class="icon-bar"></span>
+                                                <span class="icon-bar"></span>
+                                                <span class="icon-bar"></span>
+                                            </button>
+
+                                        </div>
+
+                                        <!-- Collect the nav links, forms, and other content for toggling -->
+                                        <div class="collapse navbar-collapse" id="navbar-collapse-1">
+                                            <!-- main-menu -->
+                                            <ul class="nav navbar-nav ">
+
+                                                <!-- mega-menu start -->
+                                                <li class="dropdown active mega-menu">
+                                                    <!--<a href="index.html" class="dropdown-toggle" data-toggle="dropdown">Home</a>-->
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <h4 class="title"><i class="fa fa-laptop pr-10"></i> </h4>
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6 col-md-3">
+                                                                            <div class="divider"></div>
+                                                                            <ul class="menu">
+
+
+
+                                                                                <!--<li ><a href="index-corporate-2.html"><i class="icon-suitcase pr-10"></i>Corporate 2</a></li>-->
+                                                                                <!--<li ><a href="index-corporate-3.html"><i class="icon-suitcase pr-10"></i>Corporate 3</a></li>-->
+                                                                                <!--<li ><a href="index-corporate-4.html"><i class="icon-suitcase pr-10"></i>Corporate 4 <span class="badge">v1.2</span></a></li>-->
+                                                                                <!--<li ><a href="index-corporate-5.html"><i class="icon-suitcase pr-10"></i>Corporate 5 (Law Firm) <span class="badge">New</span></a></li>-->
+                                                                                <!--<li ><a href="index-shop.html"><i class="icon-basket-1 pr-10"></i>Commerce 1</a></li>-->
+                                                                            </ul>
+                                                                        </div>
+
+                                                                        <!--<div class="col-sm-6 col-md-3">-->
+                                                                        <!--<div class="divider"></div>-->
+                                                                        <!--<ul class="menu">-->
+                                                                        <!--<li ><a href="index-landing-2.html"><i class="fa fa-star pr-10"></i>Landing Page 2 <span class="badge">NEW</span></a></li>-->
+                                                                        <!--<li ><a href="page-coming-soon.html"><i class="fa fa-clock-o pr-10"></i>Coming Soon</a></li>-->
+                                                                        <!--<li ><a href="index-one-page.html"><i class="icon-home pr-10"></i>One Page Version</a></li>-->
+                                                                        <!--<li ><a href="index-construction.html"><i class="fa fa-building pr-10"></i>Construction <span class="badge">v1.1</span></a></li>-->
+                                                                        <!--<li ><a href="index-education.html"><i class="fa fa-graduation-cap pr-10"></i>Education <span class="badge">v1.1</span></a></li>-->
+                                                                        <!--<li ><a href="index-hotel.html"><i class="fa fa-bed pr-10"></i>Hotel <span class="badge">v1.1</span></a></li>-->
+                                                                        <!--<li ><a href="index-blog.html"><i class="fa fa-pencil pr-10"></i>Blog <span class="badge">v1.1</span></a></li>-->
+                                                                        <!--</ul>-->
+                                                                        <!--</div>-->
+                                                                        <!--<div class="col-sm-6 col-md-3">-->
+                                                                        <!--<div class="divider"></div>-->
+                                                                        <!--<ul class="menu">-->
+                                                                        <!--<li ><a href="index-blog-2.html"><i class="fa fa-pencil pr-10"></i>Blog 2<span class="badge">NEW</span></a></li>-->
+                                                                        <!--<li ><a href="index-beauty.html"><i class="fa fa-magic pr-10"></i>Beauty Center <span class="badge">v1.1</span></a></li>-->
+                                                                        <!--<li ><a href="index-gym.html"><i class="fa fa-heartbeat pr-10"></i>Gym <span class="badge">v1.2</span></a></li>-->
+                                                                        <!--<li ><a href="index-resume.html"><i class="fa fa-user pr-10"></i>Resume <span class="badge">v1.2</span></a></li>-->
+                                                                        <!--<li ><a href="index-agency.html"><i class="fa fa-users pr-10"></i>Agency <span class="badge">v1.2</span></a></li>-->
+                                                                        <!--<li ><a href="index-logistics.html"><i class="fa fa-truck pr-10"></i>Logistics <span class="badge">v1.2</span></a></li>-->
+                                                                        <!--</ul>-->
+                                                                        <!--</div>-->
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <!-- mega-menu end -->
+                                                <!-- mega-menu start -->
+                                                <li><a href="/quickpay.srf"> Quick Pay</a></li>
+                                                <li>
+                                                    <a href="/make-a-donation.srf">Make a Donation</a>
+                                                </li>
+                                                <!--<li><a href="#core">About Us</a></li>-->
+                                                <li><a href="#" data-target="#contactModal" data-toggle="modal">Contact Us</a></li>
+                                            </ul>
+                                            <!-- main-menu end -->
+
+                                            <!-- header dropdown buttons -->
+                                            <div class="header-dropdown-buttons hidden-xs ">
+                                                <!--<div class="btn-group dropdown">
+                                                    <button type="button" class="btn dropdown-toggle" data-toggle="dropdown"><i class="icon-search"></i></button>
+
+                                                    <ul class="dropdown-menu dropdown-menu-right dropdown-animation">
+                                                        <li>
+                                                            <form role="search" class="search-box margin-clear">
+                                                                <div class="form-group has-feedback">
+                                                                    <input type="text" class="form-control" placeholder="Search"/>
+                                                                    <i class="icon-search form-control-feedback"></i>
+                                                                </div>
+                                                            </form>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                               --> <!--   <div class="btn-group dropdown">
+                                                       <button type="button" class="btn dropdown-toggle" data-toggle="dropdown"><i class="icon-basket-1"></i><span class="cart-count default-bg">8</span></button>
+                                                       <ul class="dropdown-menu dropdown-menu-right dropdown-animation cart">
+                                                           <li>
+                                                               <table class="table table-hover">
+                                                                   <thead>
+                                                                   <tr>
+                                                                       <th class="quantity">QTY</th>
+                                                                       <th class="product">Product</th>
+                                                                       <th class="amount">Subtotal</th>
+                                                                   </tr>
+                                                                   </thead>
+                                                                   <tbody>
+                                                                   <tr>
+                                                                       <td class="quantity">2 x</td>
+                                                                       <td class="product"><a href="shop-product.html">Android 4.4 Smartphone</a><span class="small">4.7" Dual Core 1GB</span></td>
+                                                                       <td class="amount">$199.00</td>
+                                                                   </tr>
+                                                                   <tr>
+                                                                       <td class="quantity">3 x</td>
+                                                                       <td class="product"><a href="shop-product.html">Android 4.2 Tablet</a><span class="small">7.3" Quad Core 2GB</span></td>
+                                                                       <td class="amount">$299.00</td>
+                                                                   </tr>
+                                                                   <tr>
+                                                                       <td class="quantity">3 x</td>
+                                                                       <td class="product"><a href="shop-product.html">Desktop PC</a><span class="small">Quad Core 3.2MHz, 8GB RAM, 1TB Hard Disk</span></td>
+                                                                       <td class="amount">$1499.00</td>
+                                                                   </tr>
+                                                                   <tr>
+                                                                       <td class="total-quantity" colspan="2">Total 8 Items</td>
+                                                                       <td class="total-amount">$1997.00</td>
+                                                                   </tr>
+                                                                   </tbody>
+                                                               </table>
+                                                               <div class="panel-body text-right">
+                                                                   <a href="shop-cart.html" class="btn btn-group btn-gray btn-sm">View Cart</a>
+                                                                   <a href="shop-checkout.html" class="btn btn-group btn-gray btn-sm">Checkout</a>
+                                                               </div>
+                                                           </li>
+                                                       </ul>
+                                                   </div>-->
+                                            </div>
+                                            <!-- header dropdown buttons end-->
+
+                                        </div>
+
+                                    </div>
+                                </nav>
+                                <!-- navbar end -->
+
+                            </div>
+                            <!-- main-navigation end -->
+                        </div>
+                        <!-- header-right end -->
+
+                    </div>
+                </div>
+            </div>
+
+        </header>
+        <!-- header end -->
+    </div>
+    <!-- header-container end -->
+
+    <!-- banner start -->
+    <!-- ================ -->
+    <div id="banner" class="banner dark-translucent-bg padding-bottom-clear"  style="background-image:url('/resources/img/billnpayslider1.jpg');">
+        <!-- section start -->
+        <!-- ================ -->
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 text-center col-md-offset-2 space-bottom">
+                    <div class="title large_white">Welcome to BillsnPay</div>
+                    <div class="separator"></div>
+                    <p class="text-center lead-cap">"Prompt delivery of bills and payment"</p>
+                </div>
+            </div>
+            <div class="row mb-20">
+                <div class="col-md-4">
+                    <div class="feature-box-2 object-non-visible" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+                        <span class="icon default-bg circle"><i class="fa icon-laptop"></i></span>
+                        <div class="body">
+                            <h4 class="title"> <h:outputText value="&#160;" /> Bill Creation &amp; Design</h4>
+                            <p> <h:outputText value="&#160;" /> Easily create bills and send out to your consumers, hassle free. </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box-2 object-non-visible" data-animation-effect="fadeInDownSmall" data-effect-delay="150">
+                        <span class="icon default-bg circle"><i class="fa icon-credit-card"></i></span>
+                        <div class="body">
+                            <h4 class="title"> <h:outputText value="&#160;" /> Quick Payment</h4>
+                            <p> <h:outputText value="&#160;" /> in a hurry, just search for your bill with your supplied reference code or unique identifier and pay. it's as easy as that</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box-2 object-non-visible" data-animation-effect="fadeInDownSmall" data-effect-delay="200">
+                        <span class="icon default-bg circle"><i class="fa icon-mobile"></i></span>
+                        <div class="body">
+                            <h4 class="title"> <h:outputText value="&#160;" /> Bill Tracking</h4>
+                            <p> <h:outputText value="&#160;" /> Track payments, send reminder notifications and get real time reports directly from your admin dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- section end -->
+        <!-- section start -->
+        <!-- ================ -->
+        <div class="pv-40 dark-translucent-bg">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="call-to-action text-center">
+                            <!--<form class="form-inline margin-clear">
+                                <div class="form-group has-feedback">
+                                    <label class="sr-only" for="subscribe3">Email address</label>
+                                    <input type="email" class="form-control form-control-lg" id="subscribe3" placeholder="Enter email" name="subscribe3" required="">
+                                    <i class="fa fa-envelope form-control-feedback"></i>
+                                </div>
+                                <button type="submit" class="btn btn-lg btn-gray-transparent btn-animated margin-clear">Subscribe <i class="fa fa-send"></i></button>
+                            </form> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- section end -->
+    </div>
+    <!-- banner end -->
+
+    <!-- main-container start -->
+    <!-- ================ -->
+    <section class="main-container">
+
+        <div class="container">
+            <div class="row">
+
+                <!-- main start -->
+                <!-- ================ -->
+                <div class="main col-md-12">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <br/>
+
+                            <div align="left"> <img src="/resources/img/pay/billob.png"/> </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h2>ABOUT BILLS N PAY</h2>
+                            <p> Bills and Pay is a digital platform that allows bills from an Individual or Organization to be sent out electronically. Access and payment of the bill can be done on the same platform. </p>
+                            <div class="media">
+                                <h2> Core Features </h2>
+                                <br/>
+                                <div class="media-left pr-20">
+                                    <a href="#">
+                                        <span class="icon default-bg circle small hidden-xs"><i class="fa fa-credit-card-alt"></i></span>
+                                    </a>
+                                </div>
+                                <div class="media-body">
+                                    <h4 class="media-heading"> Multiple Payment channels </h4>
+
+                                </div>
+                            </div>
+                            <div class="media">
+                                <div class="media-left pr-20">
+                                    <a href="#">
+                                        <span class="icon default-bg circle small hidden-xs"><i class="icon-users"></i></span>
+                                    </a>
+                                </div>
+                                <div class="media-body">
+                                    <h4 class="media-heading">  Auto registration of consumers</h4>
+
+                                </div>
+                            </div>
+                            <div class="media">
+                                <div class="media-left pr-20">
+                                    <a href="#">
+                                        <span class="icon default-bg circle small hidden-xs"><i class="icon-users-outline"></i></span>
+                                    </a>
+                                </div>
+                                <div class="media-body">
+                                    <h4 class="media-heading"> Intuitive dashboard for consumers and billers</h4>
+
+                                </div>
+                            </div>
+                            <!-- <a href="#" class="btn btn-lg btn-default btn-animated">Purchase <i class="fa fa-cart-arrow-down pl-20"></i></a>-->
+                        </div>
+                    </div>
+                    <hr/>
+                    <div class="row">
+                        <div class="col-md-6 col-md-push-6">
+                            <img src="/resources/img/payic.png"/>
+
+                        </div>
+                        <div class="col-md-6 col-md-pull-6">
+                            <!--<h2>WHY CHOOSE BILLS N PAY</h2>-->
+                            <!--<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Culpa facere possimus, inventore ipsam at autem! Necessitatibus aliquam qui itaque quasi, laborum fugit? Eos minima quasi aperiam, incidunt dolores aliquid neque!</p>-->
+
+                            <h3> CUSTOMERS </h3>
+                            <ul class="list-icons">
+                                <li><i class="icon-check-1"></i> Central hub to access and pay for different bills</li>
+                                <li><i class="icon-check-1"></i> Visibility on outstanding bills and payment history</li>
+                                <li><i class="icon-check-1"></i> Convenience  for the consumers </li>
+                                <li><i class="icon-check-1"></i> Automatic generation of receipts on payments</li>
+                                <li><i class="icon-check-1"></i> Constant reminders on pending bills</li>
+                                <li><i class="icon-check-1"></i> Automatic notification of payments to service providers</li>
+                                <li><i class="icon-check-1"></i> Ease of Reconciliation</li>
+                            </ul>
+
+                            <h3> BILLERS </h3>
+                            <ul class="list-icons">
+                                <li><i class="icon-check-1"></i>Increase in cash flow; customers get bills faster and pay faster</li>
+                                <li><i class="icon-check-1"></i>Reduction in customer service expenses, by enabling a shift to self-service customer support</li>
+                                <li><i class="icon-check-1"></i>Reduction in the operating cost associated with generating and sending bills and statements</li>
+                                <li><i class="icon-check-1"></i>Ease of reconciliation of bills</li>
+
+                            </ul>
+                            <!-- <p>Libero cum iusto doloribus officiis delectus alias consectetur ullam, animi totam assumenda, ad earum quis non nostrum placeat provident dolores ratione similique!</p>
+                             <a href="#" class="btn btn-lg btn-default btn-animated">Purchase <i class="fa fa-cart-arrow-down pl-20"></i></a>-->
+                        </div>
+                    </div>
+                </div>
+                <!-- main end -->
+
+            </div>
+        </div>
+    </section>
+    <!-- main-container end -->
+
+    <!-- section start -->
+    <!-- ================ -->
+    <!--    <div class="pv-40 light-gray-bg">
+            <div class="owl-carousel content-slider">
+               &lt;!&ndash; container start&ndash;&gt;
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-8 col-md-offset-2">
+                            &lt;!&ndash;testimonial start&ndash;&gt;
+                            <div class="testimonial text-center">
+                                <div class="testimonial-image">
+                                    <img height="20px" width="70px" src="/resources/img/billsnpay.png" alt="BillsnPay"/>
+                                </div>
+                                <h3>Auto Reminder!</h3>
+                                <div class="separator"></div>
+                                &lt;!&ndash;start of testimonial body&ndash;&gt;
+                                <div class="testimonial-body">
+                                    <blockquote>
+                                        <p>BillsnPay sends automatic reminder to notify them about when to pay their bills. </p>
+                                    </blockquote>
+                                    <div class="testimonial-info-1">- Jane Doe</div>
+                                    <div class="testimonial-info-2">By Company</div>
+                                </div>
+                               &lt;!&ndash; end of testimonial body&ndash;&gt;
+                            </div>
+                            &lt;!&ndash;testimonial end&ndash;&gt;
+                        </div>
+                    </div>
+                </div>
+                &lt;!&ndash;container end&ndash;&gt;
+
+                &lt;!&ndash;container start&ndash;&gt;
+                <div class="container">
+
+                    <div class="row">
+                        <div class="col-md-8 col-md-offset-2">
+                            <div class="testimonial text-center">
+                                <div class="testimonial-image">
+                                    <img height="20px" width="70px" src="/resources/img/billsnpay.png" alt="BillsnPay"/>
+                                </div>
+                                <h3>2 Categories of bills!</h3>
+                                <div class="separator"></div>
+                                <div class="testimonial-body">
+                                    <blockquote>
+                                        <p> We have the static and dynamic bills; static bills have fixed prices while dynamic bills are not fixed i.e. it varies. </p> </blockquote>
+
+                                    <div class="testimonial-info-1">- Jane Doe</div>
+                                    <div class="testimonial-info-2">By Company</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               &lt;!&ndash; container end&ndash;&gt;
+            </div>
+        </div>-->
+    <!--section end-->
+
+    <div  class="refbut" data-vl-widget="popupTrigger" aria-valuetext="count me in" data-fgcolor="#5cb8a2"></div>
+    <!-- start of contact modal-->
+
+    <div class="modal fade" id="contactModal" tabindex="-1" role="dialog" aria-labelledby="contactModalLbl" aria-hidden="true">
+
+        <h:form id="contactForm">
+
+            <p:outputPanel id="formPanel">
+
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                        <i class="fa fa-times"></i>
+                                    </span><span class="sr-only">Close</span></button>
+                            <h4 class="modal-title" id="contactModalLbl">Contact Us</h4>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="separator-2"></div>
+                            <!-- page-title end -->
+                            <p>It would be great to hear from you!
+                                For any enquiries or challenges, fill in the form below.
+                                We are looking forward to hearing from you!</p>
+
+                            <p:growl id="growl" showDetail="false" />
+
+                            <p:messages id="contactusErrors" showDetail="false" autoUpdate="true" closable="true" />
+
+                            <div class="form-group has-feedback">
+                                <label for="name">Name*</label>
+                                <p:inputText class="form-control"
+                                             prependId="false"
+                                             id="name" name="name"
+                                             value="#{contactUsController.contactUsVm.name}"
+                                             placeholder="" type="text"/>
+                                <i class="fa fa-user form-control-feedback"></i>
+                                <span class="help-block">
+                                        <p:message for="name" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                            </div>
+
+                            <div class="form-group has-feedback">
+                                <label for="phoneNo">Phone*</label>
+                                <p:inputText
+                                        class="form-control"
+                                        id="phoneNo"
+                                        name="phoneNo"
+                                        value="#{contactUsController.contactUsVm.phone}"
+                                        placeholder=""
+                                        type="tel"/>
+                                <i class="fa fa-phone form-control-feedback"></i>
+                                <span class="help-block">
+                                        <p:message for="phoneNo" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                            </div>
+
+                            <div class="form-group has-feedback">
+                                <label for="email">Email*</label>
+                                <p:inputText class="form-control"
+                                             id="email" name="email"
+                                             value="#{contactUsController.contactUsVm.email}"
+                                             placeholder="" type="email"/>
+                                <i class="fa fa-envelope form-control-feedback"></i>
+                                <span class="help-block">
+                                        <p:message for="email" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                            </div>
+
+                            <div class="form-group has-feedback">
+                                <label for="subject">Subject*</label>
+                                <p:inputText class="form-control"
+                                             id="subject" name="subject"
+                                             value="#{contactUsController.contactUsVm.subject}"
+                                             placeholder="" type="text"/>
+                                <i class="fa fa-navicon form-control-feedback"></i>
+                                <span class="help-block">
+                                        <p:message for="subject" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                            </div>
+
+                            <div class="form-group has-feedback">
+                                <label for="message">Message*</label>
+                                <p:inputTextarea class="form-control" rows="6"
+                                                 id="message" name="message"
+                                                 value="#{contactUsController.contactUsVm.message}"
+                                                 placeholder="">
+                                </p:inputTextarea>
+                                <span class="help-block">
+                                        <p:message for="message" display="text" styleClass="ui-message-error-formatter"/>
+                                    </span>
+                                <i class="fa fa-pencil form-control-feedback"></i>
+                            </div>
+
+                            <p:commandButton value="Submit"
+                                             prependId="false"
+                                             id="submitButton"
+                                             class="submit-button btn btn-default"
+                                             update="growl"
+                                             action="#{contactUsController.saveNew}"
+                                             process="@form"/>
+
+                            <script>
+
+                                //close form on submit
+                                function closeModal(){
+                                    console.log("close modal called ");
+                                    //click the close button pgrammatically
+                                    $("button#closeQuickBillModal").click();
+                                }
+                            </script>
+
+
+
+                        </div>
+
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-dark"
+                                    id="closeQuickBillModal"
+                                    data-dismiss="modal">Close</button>
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </p:outputPanel>
+
+        </h:form>
+
+    </div>
+    <!--end of contact modal-->
+
+    <!--footer start-->
+    <footer id="footer" class="clearfix ">
+
+        <!-- .subfooter start -->
+        <!-- ================ -->
+        <div class="subfooter">
+            <div class="container">
+                <div class="subfooter-inner">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p class="text-center">Copyright © 2016 BillsnPay. A CWG Plc Initiative <a target="_blank" href="http://htmlcoder.me"></a>. All Rights Reserved</p>
+                        </div>
+                        <div id="siteseal" style="padding: 10px;" align="right">
+                            <script type="text/javascript" src="https://seal.godaddy.com/getSeal?sealID=Iq7MGHOVoW40uc72LgQcm547uUBo1cFUlDpmWibMnkAsRve9StUfVSleGf3y">
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- .subfooter end -->
+
+    </footer>
+    <!--footer end -->
+
+
+</div>
+<!-- page-wrapper end -->
+
+<!-- JavaScript files placed at the end of the document so the pages load faster -->
+<!-- ================================================== -->
+<!-- Jquery and Bootstap core js files -->
+<h:outputScript library="primefaces" name="jquery/jquery.js" target="head" />
+<h:outputScript library="primefaces" name="jquery/jquery-plugins.js" target="head" />
+<!--<script type="text/javascript" src="/resources/web-theme/plugins/jquery.min.js"></script>-->
+<script type="text/javascript" src="/resources/web-theme/bootstrap/js/bootstrap.min.js"></script>
+<!-- Modernizr javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/modernizr.js"></script>
+<!-- Magnific Popup javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- Appear javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/waypoints/jquery.waypoints.min.js"></script>
+<!-- Count To javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/jquery.countTo.js"></script>
+<!-- Parallax javascript -->
+<script src="/resources/web-theme/plugins/jquery.parallax-1.1.3.js"></script>
+<!-- Contact form -->
+<script src="/resources/web-theme/plugins/jquery.validate.js"></script>
+<!-- Owl carousel javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/owl-carousel/owl.carousel.js"></script>
+<!-- SmoothScroll javascript -->
+<script type="text/javascript" src="/resources/web-theme/plugins/jquery.browser.js"></script>
+<script type="text/javascript" src="/resources/web-theme/plugins/SmoothScroll.js"></script>
+<!-- Initialization of Plugins -->
+<script type="text/javascript" src="/resources/web-theme/js/template.js"></script>
+<!-- Custom Scripts -->
+<script type="text/javascript" src="/resources/web-theme/js/custom.js"></script>
+
+<script>
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-90662214-1', 'auto');
+    ga('send', 'pageview');
+</script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">var Tawk_API=Tawk_API||{},
+        Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),
+        s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/5891b52a2051070a0c59f51c/default';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
+</script>
+<!--End of Tawk.to Script-->
+
+<!--<script>!function(a,b,c,d,t){var e,f=a.getElementsByTagName("head")[0];if(!a.getElementById(c)){if(e=a.createElement(b),e.id=c,e.setAttribute("data-vrlps-ucid",d),e.setAttribute("data-vrlps-version","2"),-->
+                <!--e.setAttribute("data-vrlps-template", t),e.src="https://app.viral-loops.com/popup_assets/js/vl_load_v2.min.js",window.ub){jQuery=null,$=null;var g=a.createElement(b);g.src="https://code.jquery.com/jquery-2.2.4.min.js",f.appendChild(g)}f.appendChild(e);var h=a.createElement("link");h.rel="stylesheet",h.type="text/css",h.href="https://app.viral-loops.com/static/vl-loader.css",-->
+        <!--f.appendChild(h);var i=a.createElement("div");i.id="vl-overlay",i.style.display="none";var j=a.createElement("div");j.id="vl-loader",i.appendChild(j),a.addEventListener("DOMContentLoaded",function(b){a.body.appendChild(i);for(var c=a.getElementsByClassName("vrlps-trigger"),d=0;d<c.length;d++)c[d].removeAttribute("href"),c[d].onclick=function(){a.getElementById("vl-overlay").style.display="block"};-->
+    <!--var e=a.querySelectorAll("[data-vl-widget='popupTrigger']");[].forEach.call(e,function(b){var c=a.createElement("div");c.className="vl-embedded-cta-loader",b.appendChild(c)})})}}(document,"script","vrlps-js","ikv_dYfwqT1t4Z8mN8ZMvbaaLow","sweepstake");-->
+<!--</script>-->
+
+</body>
+
+
+
+</html>

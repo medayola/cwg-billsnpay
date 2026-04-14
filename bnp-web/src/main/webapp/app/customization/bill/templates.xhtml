@@ -1,0 +1,290 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <f:metadata>
+        <f:viewAction action="#{billCustomizationController.initController}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Bill Templates
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+        <div class="row">
+            <div class="main col-md-12">
+
+                <h1 class="page-title">Bill Templates</h1>
+                <div class="separator-2"></div>
+                <a href="#" id="open-options" data-toggle="modal"
+                   data-target="#billModalStatus"></a>
+
+
+                <h:form prependId="false">
+
+                    <div style="display: none;">
+
+<!--
+
+                        <p:commandButton
+                                type="submit"
+                                prependId="false"
+                                id="performSettlementBtn"
+                                styleClass="btn btn-sm btn-default"
+                                process="@form" actionListener="#{billerSettlementController.performSettlement}"
+                                update="growl reportTable"
+                                complete="alert('finish')"
+                                value="Update" />
+-->
+
+                    </div>
+
+
+              <!--      <p:inputText
+                            pt:placeholder="First Name" prependId="false"
+                            id="paymentReference"
+                            requiredMessage="Specify a Payment Reference"
+                            value="#{billerSettlementController.performBillerSettlementDto.settlementReference}"
+                            class="form-control"
+                            type="hidden" required="true"/>
+-->
+
+
+                    <p:dataTable id="reportTable" prependId="false"
+                                 widgetVar="reportTable"
+                                 var="row" value="#{billCustomizationController.billList}" rows="10"
+                                 paginator="true"
+                                 filteredValue="#{billCustomizationController.filteredList}"
+                                 emptyMessage="No Bill Templates found"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15">
+
+                        <p:column filterBy="#{row.name}" headerText="Name"
+                                  filterMatchMode="contains">
+                            <h:outputText value="#{row.name}" />
+
+                        </p:column>
+
+
+                        <p:column filterBy="#{row.billerName}" headerText="Biller"
+                                  filterMatchMode="contains">
+                            <h:outputText value="#{row.billerName}" />
+
+                        </p:column>
+
+                        <p:column filterBy="#{row.categoryName}" headerText="Category"
+                                  filterMatchMode="contains">
+                            <h:outputText value="#{row.categoryName}" />
+
+                        </p:column>
+
+                        <p:column filterBy="#{row.revenueStrategy}" headerText="Revenue Strategy"
+                                  filterMatchMode="contains">
+                            <h:outputText value="#{row.revenueStrategy}" />
+
+                        </p:column>
+
+                        <p:column headerText="Action">
+
+                            <p:commandLink
+                                    id="show-menu" href="#" style="color:#fff; margin-left: 10px"
+                                    ajax="false"
+                                    actionListener="#{billCustomizationController.setSelectedBill(row)}"
+                                    class="btn radius-30 btn-dark btn-sm"><i class="fa fa-pencil-square"></i></p:commandLink><!--
+                                <i class="fa fa-pencil-square"></i>
+                                <p:ajax event="click" oncomplete="showSettleMenu();"
+                                        udpate="formPanel form"
+                                        async="true"
+                                        listener="#{billCustomizationController.setSelectedBill(row)}"/>
+                            </p:commandLink>-->
+
+
+                        </p:column>
+
+
+
+         <!--      <c:if test="#{p:ifGranted('ROLE_PERFORM_BILLER_SETTLEMENT')}">
+
+                            <p:column  headerText="Action" >
+
+                                <p:commandLink
+                                        id="show-menu" href="#" style="color:#fff; margin-left: 10px"
+                                        ajax="true" async="true"
+                                        class="btn radius-30 btn-dark btn-sm">
+                                    <i class="fa fa-pencil-square"></i>
+                                    <p:ajax event="click" oncomplete="showSettleMenu();"
+                                            udpate="formPanel"
+                                            async="true"
+                                            listener="#{billerSettlementController.setSelectedSettlement(row)}"/>
+                                </p:commandLink>
+
+
+
+                                <p:tooltip id="toolTipFade" for="show-menu" value="Update Status" position="top"/>
+
+                            </p:column>
+
+                        </c:if>
+
+-->
+
+
+                    </p:dataTable>
+
+                    <script>
+
+                        function showSettleMenu(){
+                          //  console.log("status dialogue showing size of selector : "+ $("a#open-options").length);
+                            $("a#open-options").click();
+                           // alert($("input#selectedBillName").val());
+
+                        }
+                    </script>
+
+
+
+         <!--           <div class="modal fade" id="billModalStatus" tabindex="-1" role="dialog"
+                         aria-labelledby="billModalStatusLabel" aria-hidden="true">
+
+
+                        <p:outputPanel id="formPanel">
+
+                            <p:growl id="growl" showDetail="false" />
+
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">
+                                <i class="fa fa-times"></i>
+                            </span><span class="sr-only">Close</span></button>
+                                        <h4 class="modal-title" id="billModalStatusLabel">Revenue Setup</h4>
+                                    </div>
+
+                                    <div class="modal-body">
+
+                                        <h2>Revenue Setup</h2>
+
+                                        <div class="form-group">
+
+                                            <h2>Bill Name</h2>
+                                            <p id="billName"><h:outputText value="#{billCustomizationController.selectedBill.name}"/></p>
+                                        </div>
+
+                                     &lt;!&ndash;   <div class="form-group">
+                                            <label for="display-status">Mode Of Settlement</label>
+                                            <select id="display-status" class="form-control m-b ebpp-select">
+                                                <ui:repeat value="#{billerSettlementController.settlementModes}" var="mode">
+                                                    <option value="#{mode.id}">#{mode.name}</option>
+                                                </ui:repeat>
+
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="paymentReference">Payment Reference</label>
+
+                                            <input type="text" class="form-control"
+                                                   name="paymentReferenceDisplay"
+                                                   id="paymentReferenceDisplay"
+                                                   placeholder="Payment Reference"/>
+
+                                        </div>&ndash;&gt;
+
+
+                                    </div>
+
+                                    <script>
+                                        function closeModal(){
+                                            $("button#closeModal").click();
+                                        }
+                                    </script>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-sm btn-dark"
+                                                id="closeModal"
+                                                data-dismiss="modal">Close</button>
+
+                                        <button type="button" class="btn btn-sm btn-success"
+                                                onclick="settleBiller();">
+                                            Update Revenue Setup </button>
+
+                                        <script>
+
+                                            $("input#paymentReferenceDisplay").change(function(){
+
+                                                $("input#paymentReference").val($(this).val());
+
+                                            });
+                                            function settleBiller(){
+
+                                                var paymentReference =
+                                                    $("input#paymentReferenceDisplay").val();
+
+                                                var shouldUpdate = true;
+
+                                                console.log("payment reference - " + paymentReference);
+
+                                                if($.trim(paymentReference) == ""){
+                                                    console.log("payment reference can not be empty");
+                                                    shouldUpdate = false;
+                                                    alert("Please enter a payment reference");
+                                                    return;
+
+                                                }
+
+
+                                                if(shouldUpdate){
+
+                                                    shouldUpdate =
+                                                        confirm("WARNING !!! THIS ACTION CANNOT BE UNDONE ");
+
+                                                    if(shouldUpdate){
+
+                                                        console.log("please update ");
+                                                        $("button#performSettlementBtn").click();
+                                                        closeModal();
+                                                    }
+
+                                                }
+
+                                            }
+                                        </script>
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </p:outputPanel>
+
+
+                    </div>
+
+
+-->
+
+
+                </h:form>
+
+            </div>
+
+        </div>
+
+
+
+
+
+
+
+    </ui:define>
+
+
+
+</ui:composition>

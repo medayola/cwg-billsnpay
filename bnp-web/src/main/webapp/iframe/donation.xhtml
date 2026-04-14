@@ -1,0 +1,56 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+    <f:metadata>
+        <f:viewAction action="#{makeADonationController.initMakeADonationController}"/>
+    </f:metadata>
+
+
+    <ui:define name="footer"/>
+    <ui:define name="app-breadcrumb"/>
+    <ui:define name="app-header"/>
+    <ui:define name="analytics"/>
+
+    <ui:define name="body">
+
+        <div class="ibox">
+            <div class="ibox-title">
+                <h3>Select an Organisation</h3>
+            </div>
+            <div class="ibox-content">
+                     <div class="panel-group payments-method" id="accordion">
+
+                         <p:repeat prependId="false" id="organisations"
+                                   var="ngo"
+                                   value="#{makeADonationController.ngoList}">
+
+                             <div class="panel panel-default">
+
+                                 <div style="padding:20px;">
+
+                                     <div class="pull-right">
+                                         <img style=""
+                                              align="left"
+                                              src="http://www.theparadigmng.com/wp-content/uploads/2014/10/MTN-logo.jpg"
+                                              height="40px" width="40px"/>
+                                     </div>
+                                     <h5 class="panel-title">
+                                         #{ngo.name}
+                                     </h5>
+                                 </div>
+
+                             </div>
+
+                         </p:repeat>
+                     </div>
+            </div>
+        </div>
+
+    </ui:define>
+
+
+</ui:composition>

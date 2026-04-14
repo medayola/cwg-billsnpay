@@ -1,0 +1,228 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+
+
+
+    <ui:define name="title">
+        Bill Templates
+    </ui:define>
+
+
+    <ui:define name="body">
+
+
+        <h:form id="billTemplateForm">
+
+            <c:if test="${empty customerUploadController.uploadedBillTemplateDto}" >
+
+             <div class="row">
+
+                <!-- main start -->
+                <!-- ================ -->
+                <div class="main col-md-9 col-lg-offset-1 col-md-push-2 col-lg-push-1">
+
+                    <!-- page-title start -->
+                    <!-- ================ -->
+                    <h1 class="page-title">Bill Templates</h1>
+                    <div class="separator-2"></div>
+
+
+                    <p:growl id="growl" showDetail="true" />
+
+                    <p:dataTable id="billTemplateTable" prependId="false" var="bill" value="#{savedBillTemplateController.savedBills}" rows="10"
+                                 paginator="true"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15">
+
+                        <p:column headerText="Name">
+                            <h:outputText value="#{bill.name}" />
+                        </p:column>
+
+                        <p:column headerText="Description">
+                            <h:outputText value="#{bill.description}" />
+                        </p:column>
+
+                        <p:column headerText="Description">
+                            <h:outputText value="#{bill.billType.name}" />
+                        </p:column>
+
+                        <p:column headerText="action">
+
+                      <!--      <p:commandLink id="customer-bill" href="#" style="color:#fff; margin-left: 10px"
+                                           class="btn radius-30 btn-dark btn-sm">
+                                <i class="fa fa-pencil-square"></i>
+                                <p:ajax event="click" oncomplete="PF('upload-dialog').show();"
+                                        listener="#{customerUploadController.setSelectedBill(bill)}"/>
+                            </p:commandLink>-->
+
+<!--
+
+                            <p:tooltip id="toolTipFade" for="customer-bill" value="Bill a single consumer" position="top"/>
+-->
+
+
+                            <p:commandLink id="upload" href="#" style="color:#fff; margin-left: 10px"
+                                           class="btn radius-30 btn-dark btn-sm">
+                                <i class="fa fa-file-excel-o"></i>
+                                <p:ajax event="click" oncomplete="PF('upload-dialog').show();"
+                                        listener="#{customerUploadController.setSelectedBill(bill)}"/>
+                            </p:commandLink>
+
+                            <p:commandLink id="bill-users"  href="#" style="color:#fff; margin-left: 10px"
+                                           class="btn radius-30 btn-dark btn-sm">
+
+                                <i class="fa fa-file-text-o"></i>
+                                <p:ajax event="click" listener="#{billManagementController.billConsumers(bill)}"/>
+
+                            </p:commandLink>
+
+
+                            <p:tooltip id="ff" for="upload"
+                                       value="Upload multiple bills in excel format" position="top"/>
+
+
+                            <p:commandLink id="template" href="#" style="color:#fff; margin-left: 10px"
+                                           class="btn radius-30 btn-dark btn-sm">
+                                <i class="fa fa-cloud-download"></i>
+                                <p:ajax event="click" oncomplete="downloadFile();"
+                                        listener="#{billManagementController.downloadTemplate(bill)}"/>
+                            </p:commandLink>
+
+
+                            <p:tooltip id="templateup" for="template" value="Download excel template for multiple bill upload" position="top"/>
+
+                            <p:commandLink id="edit-templates"  href="#" style="color:#fff; margin-left: 10px"
+                                           class="btn radius-30 btn-dark btn-sm">
+
+                                <i class="fa fa-envelope-o"></i>
+                                <p:ajax event="click" listener="#{billManagementController.editNotificationTemplate(bill)}"/>
+
+                            </p:commandLink>
+
+
+                            <p:tooltip id="edit-templates-tt" for="edit-templates"
+                                       value="Edit Notification Templates" position="top"/>
+
+
+
+
+
+                            <p:tooltip id="bill-users-tt" for="bill-users"
+                                       value="Bill Consumers" position="top"/>
+
+
+                        </p:column>
+                    </p:dataTable>
+
+                    <p:commandButton process="@this" style="display: none;" prependId="false" id="download" value="Download" ajax="false"
+                                     action="#{billManagementController.getFile}"
+                                     icon="ui-icon-arrowthick-1-s"/>
+
+                    <script type="text/javascript">
+                        function downloadFile(){
+                            console.log("file is ready");
+                            $("button#billTemplateForm\\:download").click();
+                        }
+                        function start() {
+                            PF('statusDialog').show();
+                        }
+
+                        function stop() {
+                            PF('statusDialog').hide();
+                        }
+                    </script>
+
+                    <p:dialog modal="true" widgetVar="statusDialog" header="Status" draggable="false" closable="false" resizable="false">
+                        <p:graphicImage name="/demo/images/ajaxloadingbar.gif" />
+                    </p:dialog>
+
+
+
+                </div>
+                <!-- main end -->
+
+                <!-- sidebar start -->
+                <!-- ================ -->
+                <aside class="col-md-2 col-lg-2 col-md-pull-9 col-lg-pull-10">
+                    <div class="sidebar">
+                        <div class="block clearfix">
+                            <nav>
+                                <ul class="nav nav-stacked">
+                                    <li>
+                                        <h:outputLink id="new" value="/app/biller/bs/bills/template/create.srf">
+                                            <span class="icon default-bg circle"><i class="fa fa-plus"></i></span>
+                                        </h:outputLink>
+                                        <p:tooltip id="toolTipFade"
+                                                   for="new" value="Create New Bill template" position="right"/>
+
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </aside>
+                <!-- sidebar end -->
+
+            </div>
+
+
+            </c:if>
+
+
+            <c:if test="${not empty customerUploadController.uploadedBillTemplateDto}" >
+
+                <div class="row">
+
+                        <div class="col-md-12">
+
+                            <p:dataTable id="uploadTable"
+                                         prependId="false" var="row"
+                                         value="#{customerUploadController.uploadedBillTemplateDto.uploadedFileRowDtos}" rows="10"
+                                         paginator="true"
+                                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,15">
+
+
+                                <p:column headerText="Test">
+                                    <h:outputText value="#{row.memberRegistrationNumber}" />
+                                </p:column>
+
+
+                            </p:dataTable>
+
+                        </div>
+
+                </div>
+
+            </c:if>
+
+
+            <p:dialog header="Quick Upload" widgetVar="upload-dialog" modal="true" >
+
+                <h:form styleClass="dropzone" enctype="multipart/form-data">
+                    <p:growl id="billTemplateFormGrowl" showDetail="true" />
+
+                    <p:fileUpload fileUploadListener="#{customerUploadController.handleFileUpload}" mode="advanced"
+                                  dragDropSupport="true"
+                                  fileLimit="1"
+                                  auto="true"
+                                  ajax="false" sizeLimit="100000000" allowTypes="/(\.|\/)(xls|xlsx)$/" />
+
+                </h:form>
+
+
+            </p:dialog>
+
+
+        </h:form>
+
+
+    </ui:define>
+
+
+
+</ui:composition>

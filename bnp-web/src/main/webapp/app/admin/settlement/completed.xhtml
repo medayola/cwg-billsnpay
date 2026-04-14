@@ -1,0 +1,110 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+
+    <f:metadata>
+        <f:viewAction action="#{billerSettlementController.loadPerformedSettlementData}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Completed Biller Settlements
+    </ui:define>
+
+
+
+    <ui:define name="body">
+
+
+        <div class="row">
+
+            <div class="main col-md-12">
+
+                <h1 class="page-title">Completed Biller Settlements</h1>
+                    <div class="separator-2"></div>
+                <a href="#" id="open-options" data-toggle="modal"
+                   data-target="#billModalStatus"></a>
+
+
+                <h:form prependId="false">
+
+                    <div style="display: none;">
+
+
+                    </div>
+
+
+                <p:dataTable id="reportTable" prependId="false"
+                             widgetVar="reportTable"
+                             var="row" value="#{billerSettlementController.settlementList}" rows="10"
+                             paginator="true"
+                             filteredValue="#{billerSettlementController.filteredSettlementList}"
+                             emptyMessage="No Completed Bill Transactions"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15">
+
+                    <p:column filterBy="#{row.settlementReference}" headerText="Payment Reference"
+                              filterMatchMode="contains">
+                        <h:outputText value="#{row.settlementReference}" />
+
+                    </p:column>
+
+
+                    <p:column filterBy="#{row.billerName}" headerText="Biller Name"
+                              filterMatchMode="contains">
+                        <h:outputText value="#{row.billerName}" />
+
+                    </p:column>
+
+
+                    <p:column filterBy="#{row.settledByFullName}" headerText="Settled By"
+                              filterMatchMode="contains">
+                        <h:outputText value="#{row.settledByFullName}" />
+
+                    </p:column>
+
+
+
+                    <p:column  headerText="Settlement Amount" >
+                        ₦ <h:outputText value="#{row.settlementAmount}">
+                    </h:outputText>
+
+                    </p:column>
+
+
+                  <!--  settlementReference-->
+                    <p:column headerText="Date Settled"
+                              filterFunction="#{billerSettlementController.filterByDate}"
+                              filterBy="#{row.settledDate}">
+                        <h:outputText value="#{row.formattedSettledDate}" />
+                        <f:facet name="filter">
+                            <p:calendar  pattern="dd-MM-yyyy" >
+                                <p:ajax event="dateSelect"  oncomplete="PF('reportTable').filter()"/>
+                            </p:calendar>
+                        </f:facet>
+
+                    </p:column>
+                </p:dataTable>
+
+
+
+                </h:form>
+
+            </div>
+
+        </div>
+
+
+
+
+
+
+
+    </ui:define>
+
+
+
+</ui:composition>

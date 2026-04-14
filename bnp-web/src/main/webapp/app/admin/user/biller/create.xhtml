@@ -1,0 +1,379 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui">
+
+
+
+    <ui:define name="title">
+        Create New Biller
+    </ui:define>
+
+    <f:metadata>
+        <f:viewAction action="#{billerManagementController.initCreateBillerForm}"/>
+    </f:metadata>
+
+    <ui:define name="body">
+
+        <div class="row">
+
+            <div class="main col-md-10">
+
+                <h1 class="page-title">New Biller</h1>
+                <div class="separator-2"></div>
+
+
+                <h:form enctype="multipart/form-data">
+
+                    <p:growl id="growl" showDetail="false" />
+
+
+                    <h2>Business Information</h2>
+
+
+                    <div class="form-group">
+                        <label for="billerName">Business Name</label>
+                        <p:inputText
+                                pt:placeholder="Business Name" prependId="false"
+                                id="billerName"
+                                requiredMessage="Please enter buisness name"
+                                value="#{billerManagementController.billerToCreate.billerName}"
+                                class="form-control"
+                                type="text" required="true">
+
+                        </p:inputText>
+                        <p:message for="billerName" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="billerDescription">Business Description</label>
+                        <p:inputText
+                                pt:placeholder="Business Description" prependId="false"
+                                id="billerDescription"
+                                value="#{billerManagementController.billerToCreate.billerDescription}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="billerDescription" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="addressLine1">Address Line 1</label>
+                        <p:inputText
+                                pt:placeholder="Address Line 1" prependId="false"
+                                id="addressLine1"
+                                requiredMessage="Please enter address"
+                                required="true"
+                                value="#{billerManagementController.billerToCreate.addressLine1}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="addressLine1" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="addressLine2">Address Line 2</label>
+                        <p:inputText
+                                pt:placeholder="Address Line 2" prependId="false"
+                                id="addressLine2"
+                                value="#{billerManagementController.billerToCreate.addressLine2}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="addressLine2" />
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <p:inputText
+                                pt:placeholder="City" prependId="false"
+                                id="city"
+                                requiredMessage="required"
+                                value="#{billerManagementController.billerToCreate.city}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="city" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Street</label>
+                        <p:inputText
+                                pt:placeholder="Street" prependId="false"
+                                id="street"
+                                requiredMessage="required"
+                                value="#{billerManagementController.billerToCreate.street}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="street" />
+                    </div>
+
+
+                    <div class="form-group">
+
+                      <!--  update="city"-->
+                        <label for="country">Country</label>
+                        <p:selectOneMenu id="country" value="#{billerManagementController.selectedCountryId}" styleClass="form-control">
+                            <p:ajax listener="#{billerManagementController.onCountryChange}" update="appProvinceState" />
+                            <f:selectItem itemLabel="Select Country" itemValue="" noSelectionOption="true" />
+                            <f:selectItems value="#{billerManagementController.appCountryList}" />
+                        </p:selectOneMenu>
+
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <!--  update="city"-->
+                        <label for="appProvinceState">State</label>
+                        <p:selectOneMenu id="appProvinceState" value="#{billerManagementController.selectedAppStateProvinceId}" styleClass="form-control">
+                            <p:ajax listener="#{billerManagementController.onProvinceChange}" update="lga" />
+                            <f:selectItem itemLabel="Select State" itemValue="" noSelectionOption="true" />
+                            <f:selectItems value="#{billerManagementController.appStateProvinceList}" />
+                        </p:selectOneMenu>
+
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="lga">Lga</label>
+                        <p:selectOneMenu id="lga" value="#{billerManagementController.selectedAppLgaId}" styleClass="form-control">
+                             <f:selectItem itemLabel="Select Lga" itemValue="" noSelectionOption="true" />
+                            <f:selectItems value="#{billerManagementController.appLgaList}" />
+                        </p:selectOneMenu>
+
+
+                    </div>
+
+
+                    <h2>Bank Information</h2>
+
+
+                    <div class="form-group">
+                        <label for="city">Account Number</label>
+                        <p:inputText
+                                pt:placeholder="Account Number" prependId="false"
+                                id="accountNumber"
+                                required="true"
+                                requiredMessage="Please Enter Account Number"
+                                value="#{billerManagementController.billerToCreate.accountNumber}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="accountNumber" />
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label for="city">Account Name</label>
+                        <p:inputText
+                                pt:placeholder="Account Name" prependId="false"
+                                id="accountName"
+                                required="true"
+                                requiredMessage="Please Enter Settlement Account Name"
+                                value="#{billerManagementController.billerToCreate.accountName}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="accountName" />
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="lga">Bank</label>
+                        <p:selectOneMenu id="bank" value="#{billerManagementController.selectedBankId}" styleClass="form-control">
+                       <!--     <f:selectItem itemLabel="Select Bank" itemValue="" noSelectionOption="false" />-->
+                            <f:selectItems value="#{billerManagementController.bankList}" />
+                        </p:selectOneMenu>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selectedSettlementStrategyId">Settlement Strategy</label>
+                        <p:selectOneMenu id="selectedSettlementStrategyId" value="#{billerManagementController.selectedSettlementStrategyId}" styleClass="form-control">
+                <!--            <f:selectItem itemLabel="Select Settlement Strategy"
+                                          itemValue="" noSelectionOption="false" />-->
+
+                            <f:selectItems value="#{billerManagementController.settlementStrategyList}" />
+                        </p:selectOneMenu>
+
+                    </div>
+
+                    <h2>System Biller Admin</h2>
+
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <p:inputText
+                                pt:placeholder="First Name" prependId="false"
+                                id="firstName"
+                                requiredMessage="Admin First Name required"
+                                required="true"
+                                value="#{billerManagementController.billerToCreate.firstName}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="firstName" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="firstName">Middle Name</label>
+                        <p:inputText
+                                pt:placeholder="Middle Name" prependId="false"
+                                id="middleName"
+                                value="#{billerManagementController.billerToCreate.middleName}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="middleName" />
+                    </div>
+
+
+
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <p:inputText
+                                pt:placeholder="Last Name" prependId="false"
+                                id="lastName"
+                                requiredMessage="Admin last name required"
+                                required="true"
+                                value="#{billerManagementController.billerToCreate.lastName}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="lastName" />
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <p:inputText
+                                pt:placeholder="Email" prependId="false"
+                                id="email"
+                                requiredMessage="Email address required"
+                                required="true"
+                                value="#{billerManagementController.billerToCreate.email}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <p:inputText
+                                pt:placeholder="Phone Number" prependId="false"
+                                id="phoneNumber"
+                                requiredMessage="Phone number required"
+                                required="true"
+                                value="#{billerManagementController.billerToCreate.phoneNumber}"
+                                class="form-control"
+                                type="text" >
+
+                        </p:inputText>
+                        <p:message for="phoneNumber" />
+                    </div>
+
+                    <h2>Miscellaneous</h2>
+
+
+                    <div class="form-group">
+                        <label for="senderId">Sms Sender Id</label>
+                        <p:inputText
+                                pt:placeholder="Sms Sender Id" prependId="false"
+                                id="senderId"
+                                requiredMessage="Sender Id required"
+                                validatorMessage="Sender id must not be more than 8 characters"
+                                required="true"
+                                value="#{billerManagementController.billerToCreate.senderId}"
+                                class="form-control"
+                                type="text" >
+
+                            <f:validateLength minimum="1" maximum="8" />
+
+
+                        </p:inputText>
+                        <p:message for="senderId" />
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <!--  update="city"-->
+                        <label for="country">Biller Type</label>
+                        <p:selectOneMenu id="billerType" value="#{billerManagementController.selectedBillerTypeId}" styleClass="form-control">
+                            <f:selectItem itemLabel="Select Biller Type" itemValue="" noSelectionOption="true" />
+                            <f:selectItems value="#{billerManagementController.billerTypeList}" />
+                        </p:selectOneMenu>
+
+
+                    </div>
+
+
+
+
+                    <div class="form-group">
+
+
+                        <label for="logo">Logo</label>
+
+                        <p:fileUpload id="logo" fileUploadListener="#{billerManagementController.handleFileUpload}"
+                                      mode="advanced" dragDropSupport="false"
+                                      auto="true"
+                                      update="growl" sizeLimit="100000" fileLimit="1"
+                                      allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+
+
+
+                    </div>
+
+                    <p:commandButton
+                            type="submit"
+                            styleClass="btn btn-sm btn-default"
+                            process="@form" actionListener="#{billerManagementController.createBiller}"
+                            update="growl"
+                            complete="alert('finish')"
+                            value="Create Biller" />
+
+
+
+
+                </h:form>
+
+            </div>
+
+        </div>
+
+
+
+
+    </ui:define>
+
+
+</ui:composition>

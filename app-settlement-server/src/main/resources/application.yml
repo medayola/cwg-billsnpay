@@ -1,0 +1,204 @@
+server.port: 9992
+
+notification.server.url: http://localhost:9991
+
+
+application.version: 2.0
+profile.image.path:
+spring.application.name: App-Settlement-server
+
+cron:
+  settlement:
+    tplusOne: 0+0/2+*+*+*+?
+
+
+biller.to.be.created.folder: /home/gidado/Documents/BillsNPay/create-biller-queue/
+freemarker.config.template.dir: /home/gidado/Documents/BillsNPay/templates
+
+# Server settings (ServerProperties)
+server:
+#  address: 127.0.0.1
+  session:
+    timeout: 600
+#  contextPath: /
+
+  # Tomcat specifics
+  tomcat:
+    accesslog:
+      enabled: false
+    protocolHeader: x-forwarded-proto
+    remoteIpHeader: x-forwarded-for
+    basedir:
+    backgroundProcessorDelay: 30 # secs
+
+
+
+#With issues faced in UBA/FIDELITY BANK
+servlet.container.maxThreads: 750 #With issues faced in UBA/FIDELITY BANK
+
+endpoints:
+   enabled: false
+   info:
+     enabled: true
+   health:
+     enabled: true
+   metrics:
+     enabled: true
+
+#logging.level.org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: DEBUG
+
+logging.level.org.hibernate.cache.ehcache.AbstractEhcacheRegionFactory: ERROR
+
+logging:
+  level:
+    ROOT: INFO
+    com.app: DEBUG
+    com.cwg: DEBUG
+    org.springframework.security: INFO
+
+#Camel settings
+logging.trace.enabled: false
+
+camel.alert.email: clement.ojo@sun.com
+camel.env: localhost
+
+#Not applicable to this server
+excel.fileupload.validation.strict: false
+
+swagger.port: 9995
+
+#10 secs sms
+api.connection.timeout: 10000
+
+billsnpay.app.url: http://www.billsnpay.com
+external.resources:
+#SMS
+smslive247.login.command: http://www.smslive247.com/http/index.aspx?cmd=login&owneremail=mary.adeyemi@cwg-plc.com&subacct=CWG%20EBPP&subacctpwd=ebpp
+smslive247.sendMsg.uri: http://www.smslive247.com/http/index.aspx?cmd=sendmsg&sessionid={0}&message={1}&sendto={2}&msgtype=0&sender={3}
+
+
+spring:
+    profiles:
+      active: chidum
+    mvc:
+      favicon:
+        enabled: false
+      view:
+        prefix: /WEB-INF/jsp-views/
+        suffix: .jsp
+      throw-exception-if-no-handler-found: true
+      resources.add-mappings: false
+
+    messages:
+      cache-seconds: 1
+      basename: i18n/messages
+
+    thymeleaf:
+      mode: XHTML
+
+spring.devtools:
+  restart:
+      enabled: true
+  livereload:
+      enabled: false # we use gulp + BrowserSync for livereload
+
+
+spring.datasource:
+
+  hikari:
+    data-source-properties:
+      cachePrepStmts: true
+      prepStmtCacheSize: 250
+      prepStmtCacheSqlLimit: 2048
+      useServerPrepStmts: true
+
+spring.jpa.show-sql: false
+spring.jpa:
+  database-platform: org.hibernate.dialect.MySQLInnoDBDialect
+  database: MYSQL
+  show_sql: true
+  properties:
+    hibernate.cache.use_second_level_cache: false
+    hibernate.cache.use_query_cache: false
+#    hibernate.generate_statistics: true # this is useful when testing but can slow performance in production
+    hibernate.cache.region.factory_class: org.hibernate.cache.ehcache.SingletonEhCacheRegionFactory
+    hibernate.cache.use_minimal_puts: true
+    hibernate.cache.hazelcast.use_lite_member: true
+
+    hibernate.enable_lazy_load_no_trans: true
+
+---
+spring:
+  profiles: prod
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: ebpp
+    password: ebpp_123
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  virtualHost: /
+  username: billsnpay
+  password: b1ll$nPay@2_
+
+
+#EMAIL
+email.host: mail.billsnpay.com
+email.port: 587
+email.username: info@billsnpay.com
+email.password: CWG2016Mailnetwork@2016##
+email.from: BillsNPay <info@billsnpay.com>
+email.enableSsl: true
+email.smtpAuth: true
+email.replyTo: noreply@billsnpay.com
+
+
+receipt.file.download.path: /opt/bills-n-pay-apps/bnp-app-files/receipt/
+excel.file.download.path: /opt/bills-n-pay-apps/bnp-app-files/download/
+receipt.template.file:
+biller.image.file.path:
+---
+---
+spring:
+  profiles: chidum
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: root
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  virtualHost: /
+  username: guest
+  password: guest
+
+
+#EMAIL
+email.host: mail.billsnpay.com
+email.port: 587
+email.username: info@billsnpay.com
+email.password: CWG2016Mailnetwork@2016##
+email.from: BillsNPay <info@billsnpay.com>
+email.enableSsl: true
+email.smtpAuth: true
+email.replyTo: noreply@billsnpay.com
+
+
+receipt.file.download.path: /opt/bills-n-pay-apps/bnp-app-files/receipt/
+excel.file.download.path: /opt/bills-n-pay-apps/bnp-app-files/download/
+receipt.template.file:
+biller.image.file.path:
+---
+
+# ===================================================================
+# Supersun specific properties
+# ===================================================================
+supersun:
+    async:
+        corePoolSize: 10 #2
+        maxPoolSize: 50
+        queueCapacity: 10000
+
+

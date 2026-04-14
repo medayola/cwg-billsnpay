@@ -1,0 +1,44 @@
+<ui:composition template="/WEB-INF/templates/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
+
+    <f:metadata>
+        <f:viewParam name="top-search" value="#{transactionSearchController.searchQuery}"/>
+        <f:viewAction action="#{transactionSearchController.searchByReference}"/>
+    </f:metadata>
+
+
+
+    <ui:define name="title">
+       Search Results
+
+    </ui:define>
+
+
+    <ui:define name="body">
+
+
+        <div class="row wrapper border-bottom white-bg page-heading">
+            <div class="col-lg-10">
+                <h2>Search Results</h2>
+            </div>
+            <div class="col-lg-2">
+
+            </div>
+        </div>
+
+
+
+
+        <h:form>
+
+            <ui:include src="/WEB-INF/templates/bill-search-results.xhtml"/>
+        </h:form>
+
+
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
+
+<h:head>
+
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+
+    <title>BillsnPay |  <ui:insert name="title">BillsnPay</ui:insert></title>
+
+    <link href="/resources/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="/resources/font-awesome/css/font-awesome.css" rel="stylesheet"/>
+
+    <!-- Toastr style -->
+    <link href="/resources/css/plugins/toastr/toastr.min.css" rel="stylesheet"/>
+    <!-- Gritter -->
+    <link href="/resources/js/plugins/gritter/jquery.gritter.css" rel="stylesheet"/>
+    <link href="/resources/css/animate.css" rel="stylesheet"/>
+    <link href="/resources/css/style.css" rel="stylesheet"/>
+
+
+
+    <!-- Mainly scripts -->
+    <h:outputScript library="primefaces" name="jquery/jquery.js" target="head" />
+    <h:outputScript library="primefaces" name="jquery/jquery-plugins.js" target="head" />
+
+   <!-- <script src="/resources/js/jquery-2.1.1.js"></script>-->
+    <script src="/resources/js/bootstrap.min.js"></script>
+    <script src="/resources/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+    <script src="/resources/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+    <!-- Flot -->
+    <script src="/resources/js/plugins/flot/jquery.flot.js"></script>
+    <script src="/resources/js/plugins/flot/jquery.flot.tooltip.min.js"></script>
+    <script src="/resources/js/plugins/flot/jquery.flot.spline.js"></script>
+    <script src="/resources/js/plugins/flot/jquery.flot.resize.js"></script>
+    <script src="/resources/js/plugins/flot/jquery.flot.pie.js"></script>
+
+    <!-- Peity -->
+    <script src="/resources/js/plugins/peity/jquery.peity.min.js"></script>
+    <script src="/resources/js/demo/peity-demo.js"></script>
+
+    <!-- Custom and plugin javascript -->
+    <script src="/resources/js/inspinia.js"></script>
+    <!--
+    <script src="/resources/js/plugins/pace/pace.min.js"></script>-->
+
+    <!-- jQuery UI -->
+ <!--   <script src="/resources/js/plugins/jquery-ui/jquery-ui.min.js"></script>-->
+
+    <!-- GITTER -->
+    <script src="/resources/js/plugins/gritter/jquery.gritter.min.js"></script>
+
+    <!-- Sparkline -->
+    <script src="/resources/js/plugins/sparkline/jquery.sparkline.min.js"></script>
+
+    <!-- Sparkline demo data  -->
+    <script src="/resources/js/demo/sparkline-demo.js"></script>
+
+    <!-- ChartJS-->
+    <script src="/resources/js/plugins/chartJs/Chart.min.js"></script>
+
+    <!-- Toastr -->
+    <script src="/resources/js/plugins/toastr/toastr.min.js"></script>
+
+    <!--plugin for browser primefaces fix-->
+    <script src="/resources/js/jquery.browser.min.js"></script>
+
+
+    <script src="/resources/js/app.js"></script>
+
+    <c:if test="${empty request.remoteUser}" >
+        <script src="/resources/js/configure.guest.user.js"></script>
+    </c:if>
+
+
+    <c:if test="${empty request.remoteUser}" >
+
+        <style type="text/css">
+            #page-wrapper{
+
+                margin-left : 0px !important;
+            }
+
+            a.navbar-minimalize{
+
+                visibility: hidden !important;
+            }
+        </style>
+
+
+
+    </c:if>
+
+    <ui:insert name="custom-includes"/>
+
+</h:head>
+
+<body class="skin-1">
+<div id="wrapper">
+    <input type="hidden" name="current-menu" id="current-menu" value='#{currentMenu}'/>
+    <nav class="navbar-default navbar-static-side" role="navigation">
+
+        <c:if test="${not empty request.remoteUser}" >
+             <div class="sidebar-collapse">
+            <ul class="nav metismenu" id="side-menu">
+                <li class="nav-header">
+
+                    <div class="dropdown profile-element"> <span>
+                            <img alt="image" class="img-circle" src="/resources/img/profile_small.jpg" />
+                             </span>
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <span class="clear"> <span class="block m-t-xs"> <strong class="font-bold">David Williams</strong>
+                             </span> <span class="text-muted text-xs block">Art Director <b class="caret"></b></span> </span> </a>
+                        <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                            <li><a href="profile.html">Profile</a></li>
+                            <li><a href="contacts.html">Contacts</a></li>
+                            <li><a href="mailbox.html">Mailbox</a></li>
+                            <li class="divider"></li>
+
+                            <li><h:outputLink rendered="#{not empty request.remoteUser}"
+                                              value="${request.contextPath}/logout">logout</h:outputLink></li>
+
+                            <c:if test="${empty request.remoteUser}" >
+
+                                <li><a href="/login.srf">login</a></li>
+
+                             </c:if>
+
+
+                        </ul>
+                    </div>
+                    <div class="logo-element">
+                        IN+
+                    </div>
+                </li>
+                <li id="dashboard">
+                    <a href="/app/dashboard.srf"><i class="fa fa-th-large"></i> <span class="nav-label">Dashboard</span> </a>
+                </li>
+
+                <li id="bill-management">
+                    <a href="#"><i class="fa fa-money"></i> <span class="nav-label">Bill Management</span><span class="fa arrow"></span> </a>
+
+                    <ul class="nav nav-second-level collapse">
+                        <li><a href="/app/biller/bs/bills/template/create.srf">Define a Bill Template</a></li>
+                        <li><a href="/app/biller/bs/bills/template/list.srf">View Saved Templates</a></li>
+                    </ul>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+        </c:if>
+    </nav>
+
+    <div id="page-wrapper" class="gray-bg dashbard-1">
+        <div class="row border-bottom">
+            <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+                <div class="navbar-header">
+
+                    <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a>
+
+
+                    <c:if test="${not empty request.remoteUser}" >
+                          <form role="search" class="navbar-form-custom" action="/app/bills/search.srf">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Find a Bill" class="form-control"
+                                           name="top-search" id="top-search"/>
+                                </div>
+                            </form>
+                    </c:if>
+
+
+                </div>
+
+                <c:if test="${empty request.remoteUser}" >
+
+                     <a href="/"><img alt="image"  src="/resources/img/billsnpay.png"  style="height:100px;"/></a>
+
+                </c:if>
+
+                <ul class="nav navbar-top-links navbar-right">
+
+                   <!-- notification menu-->
+                <!--    <li class="dropdown">
+                        <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+                            <i class="fa fa-bell"></i>  <span class="label label-primary">4</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-alerts">
+                            <li>
+                                <a href="mailbox.html">
+                                    <div>
+                                        <i class="fa fa-envelope fa-fw"></i> You have 4 pending bills
+                                        <span class="pull-right text-muted small">4 minutes ago</span>
+                                    </div>
+                                </a>
+                            </li>
+
+                            <li class="divider"></li>
+                            <li>
+                                <div class="text-center link-block">
+                                    <a href="notifications.html">
+                                        <strong>See All Alerts</strong>
+                                        <i class="fa fa-angle-right"></i>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+-->
+                   <!-- log out button -->
+
+                    <li>
+                        <c:if test="${not empty request.remoteUser}" >
+                            <a href="/logout">
+
+                                    <i class="fa fa-sign-out"></i> Log out
+
+                            </a>
+                        </c:if>
+                        <c:if test="${empty request.remoteUser}" >
+                            <a href="/login.srf">
+
+                                <i class="fa fa-sign-out"></i> Log In
+
+                            </a>
+                        </c:if>
+                    </li>
+
+                </ul>
+
+            </nav>
+        </div>
+
+        <ui:insert name="body"/>
+
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+</html>

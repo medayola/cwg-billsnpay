@@ -1,0 +1,67 @@
+<ui:composition template="/WEB-INF/templates/billsnpay-template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
+
+
+
+    <f:metadata>
+
+        <f:viewAction action="#{payController.initFailedProcessorView}"/>
+
+    </f:metadata>
+
+    <ui:define name="title">
+        Transaction Failed
+    </ui:define>
+
+
+    <ui:define name="body">
+
+        <div class="row wrapper border-bottom white-bg page-heading">
+            <div class="col-lg-8">
+                <h2 class="page-title">Transaction Failed</h2>
+
+
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="row" align="center">
+
+            <h3> <h:outputText value="#{payController.failedProcessorResponseDto.paymentDescription}"/></h3>
+
+
+
+            <br></br>
+
+
+            <h3>Reason: </h3>
+
+            <h2><h:outputText value="#{payController.failedProcessorResponseDto.failureReason}"/></h2>
+
+
+           <!-- <h3>Would you like to </h3>-->
+
+
+            <h:outputLink styleClass="btn btn-sm btn-default"
+                          value="#{payController.failedProcessorResponseDto.retryUrl}" >Try Again</h:outputLink>
+
+
+           <span style="margin: 10px">or</span>
+
+            <a type="button" class="btn btn-sm btn-default" href="/">
+                Home</a>
+
+        </div>
+
+
+    </ui:define>
+
+</ui:composition>

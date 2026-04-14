@@ -1,0 +1,203 @@
+server.port: 9991
+
+notification.server.url: http://localhost:9991
+
+
+application.version: 2.0
+
+spring.application.name: App-notification-server
+
+notification.reminder.sender.cron: 0/20+*+*+*+*+?
+
+
+# Server settings (ServerProperties)
+server:
+#  address: 127.0.0.1
+  session:
+    timeout: 600
+#  contextPath: /
+
+  # Tomcat specifics
+  tomcat:
+    accesslog:
+      enabled: false
+    protocolHeader: x-forwarded-proto
+    remoteIpHeader: x-forwarded-for
+    basedir:
+    backgroundProcessorDelay: 30 # secs
+
+
+
+#With issues faced in UBA/FIDELITY BANK
+servlet.container.maxThreads: 750 #With issues faced in UBA/FIDELITY BANK
+
+endpoints:
+   enabled: false
+   info:
+     enabled: true
+   health:
+     enabled: true
+   metrics:
+     enabled: true
+
+#logging.level.org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: DEBUG
+
+logging.level.org.hibernate.cache.ehcache.AbstractEhcacheRegionFactory: ERROR
+
+logging:
+  level:
+    ROOT: INFO
+    com.app: DEBUG
+    org.springframework.security: INFO
+
+#Camel settings
+logging.trace.enabled: false
+
+camel.alert.email: clement.ojo@sun.com
+camel.env: localhost
+
+#Not applicable to this server
+excel.fileupload.validation.strict: false
+excel.file.download.path:
+
+swagger.port: 9993
+
+#10 secs sms
+api.connection.timeout: 10000
+
+#billsnpay.app.url: http://www.billsnpay.com
+billsnpay.app.url: http://localhost:9996
+
+#SMS
+smslive247.login.command: http://www.smslive247.com/http/index.aspx?cmd=login&owneremail=mary.adeyemi@cwg-plc.com&subacct=CWG%20EBPP&subacctpwd=ebpp
+smslive247.sendMsg.uri: http://www.smslive247.com/http/index.aspx?cmd=sendmsg&sessionid={0}&message={1}&sendto={2}&msgtype=0&sender={3}
+
+
+#EMAIL
+#email.host: localhost
+#email.port: 25
+
+email.host: mail.billsnpay.com
+email.port: 587
+email.username: info@billsnpay.com
+email.password: CWG2016Mailnetwork@2016##
+email.from: BillsNPay <info@billsnpay.com>
+email.enableSsl: true
+email.smtpAuth: true
+email.replyTo: noreply@billsnpay.com
+
+
+
+spring:
+    profiles:
+      active: dev
+    mvc:
+      favicon:
+        enabled: false
+      view:
+        prefix: /WEB-INF/jsp-views/
+        suffix: .jsp
+      throw-exception-if-no-handler-found: true
+      resources.add-mappings: false
+
+    messages:
+      cache-seconds: 1
+      basename: i18n/messages
+
+    thymeleaf:
+      mode: XHTML
+
+spring.devtools:
+  restart:
+      enabled: true
+  livereload:
+      enabled: false # we use gulp + BrowserSync for livereload
+
+
+spring.datasource:
+
+  hikari:
+    data-source-properties:
+      cachePrepStmts: true
+      prepStmtCacheSize: 250
+      prepStmtCacheSqlLimit: 2048
+      useServerPrepStmts: true
+
+spring.jpa.show-sql: true
+spring.jpa:
+  database-platform: org.hibernate.dialect.MySQLInnoDBDialect
+  database: MYSQL
+  show_sql: true
+  properties:
+    hibernate.cache.use_second_level_cache: false
+    hibernate.cache.use_query_cache: false
+#    hibernate.generate_statistics: true # this is useful when testing but can slow performance in production
+    hibernate.cache.region.factory_class: org.hibernate.cache.ehcache.SingletonEhCacheRegionFactory
+    hibernate.cache.use_minimal_puts: true
+    hibernate.cache.hazelcast.use_lite_member: true
+
+    hibernate.enable_lazy_load_no_trans: true
+---
+
+
+spring:
+  profiles: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: root
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  virtualHost: /
+  username: guest
+  password: guest
+
+
+
+receipt.file.download.path: /usr/local/_development/_workspaces/eclipse_workspace/bills-and-pay/src/main/webapp/resources/pdf/
+receipt.template.file:
+biller.image.file.path:
+
+#rabbitmq:
+#  host: 192.168.10.4
+#  port: 5672
+#  virtualHost: /
+#  username: fbn
+#  password: cwg@123
+---
+spring:
+  profiles: prod
+  datasource:
+    url: jdbc:mysql://192.168.10.2:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: test
+    password: testtest
+
+rabbitmq:
+  host: 159.122.189.170 #localhost #
+  port: 5672
+  virtualHost: /
+  username: billsnpay
+  password: b1ll$nPay@2_
+---
+---
+spring:
+  profiles: josiah
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: test
+    password: testtest
+---
+
+
+
+# ===================================================================
+# Supersun specific properties
+# ===================================================================
+supersun:
+    async:
+        corePoolSize: 10 #2
+        maxPoolSize: 50
+        queueCapacity: 10000
+

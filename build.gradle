@@ -1,0 +1,145 @@
+buildscript {
+    ext {
+        DEP_MANAGEMENT_VERSION = '0.6.0.RELEASE'
+        SPRING_BOOT_VERSION = '1.4.1.RELEASE'
+    }
+    repositories {
+        mavenCentral()
+        jcenter()
+        maven { url "https://repo.spring.io/snapshot" }
+        maven { url "https://repo.spring.io/milestone" }
+        maven { url "http://repository.primefaces.org"}
+        mavenLocal()
+        maven {
+            url "https://repo.spring.io/plugins-release"
+        }
+    }
+    dependencies {
+        classpath("io.spring.gradle:dependency-management-plugin:${DEP_MANAGEMENT_VERSION}")
+        classpath("org.springframework.boot:spring-boot-gradle-plugin:${SPRING_BOOT_VERSION}")
+        classpath 'org.springframework:springloaded:1.2.0.RELEASE'
+    }
+}
+task wrapper(type: Wrapper) {
+    gradleVersion = '2.14.1'
+}
+
+//test {
+//    exclude 'com/cwg/billsnpay/**'
+//}
+
+allprojects {
+
+    apply plugin: 'java'
+    apply plugin: 'eclipse'
+
+    group 'com.cwg.billsnpay'
+    version '1.0-SNAPSHOT'
+}
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+
+
+subprojects {
+
+    repositories {
+        mavenCentral()
+        jcenter()
+        maven { url "https://repo.spring.io/snapshot" }
+        maven { url "https://repo.spring.io/milestone" }
+
+        mavenLocal()
+        maven {
+            url "https://repo.spring.io/plugins-release"
+        }
+    }
+
+    apply plugin: 'io.spring.dependency-management'
+
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+
+    ext {
+        SLF4J_VERSION = '1.7.11'
+        JUNIT_VERSION = '4.+'
+
+        JACKSON_VERSION = "2.8.1"
+        SPRING_VERSION = "4.2.7.RELEASE"
+        CAMEL_VERSION = "2.17.2"
+        JAVAX_INJECT_VERSION = "1"
+        SPRING_CLOUD_VERSION = 'Brixton.SR4'
+        HAZELCAST_VERSION = "3.6.1"
+        HikariCP_VERSION = "2.4.3"
+        METRICS_SPRING_VERSION = "3.1.2"
+        DROPWIZARD_METRICS_VERSION = "3.1.2"
+        METRICS_SPARK_REPORTER_VERSION = "1.2"
+
+        LIQUIBASE_SLF4J_VERSION="2.0.0"
+        LIQUIBASE_CORE_VERSION="3.4.2"
+        LIQUIBASE_HIBERNATE4_VERSION="3.5"
+        HIBERNATE_VALIDATOR_VERSION="5.2.1.FINAL"
+
+
+        COMMONS_LANG_VERSION = "2.6"
+        COMMONS_IO_VERSION = "2.5"
+
+        LOGSTASH_LOGBACK_ENCODER_VERSION = "4.6"
+    }
+
+    dependencyManagement {
+        imports {
+            mavenBom 'io.spring.platform:platform-bom:2.0.5.RELEASE'
+            mavenBom("org.springframework.boot:spring-boot-dependencies:${SPRING_BOOT_VERSION}")
+            mavenBom "org.springframework.cloud:spring-cloud-dependencies:${SPRING_CLOUD_VERSION}"
+            mavenBom "io.pivotal.spring.cloud:spring-cloud-services-dependencies:1.1.1.RELEASE"
+
+        }
+    }
+
+    dependencies {
+
+        compile("org.slf4j:slf4j-api")
+        compile("org.slf4j:jcl-over-slf4j")
+        compile("ch.qos.logback:logback-classic")
+
+        compile("org.projectlombok:lombok:1.16.10")
+        compile("com.lowagie:itext:2.1.7")
+
+        compile "com.itextpdf:itextpdf:5.5.9"
+        compile "com.itextpdf.tool:xmlworker:5.5.9"
+
+        //    compile group: 'com.sun.faces', name: 'jsf-api', version: '2.2.12'
+        compile group: 'com.sun.faces', name: 'jsf-api', version: '2.2.13'
+//    compile group: 'com.sun.faces', name: 'jsf-impl', version: '2.2.8-02'
+        compile group: 'com.sun.faces', name: 'jsf-impl', version: '2.2.13'
+
+        compile "org.primefaces:primefaces:6.0"
+
+
+        testCompile group: 'junit', name: 'junit', version: "${JUNIT_VERSION}"
+    }
+}
+
+/**
+ * this will delete the log files
+ */
+clean {
+    println "this is it \n $projectDir"
+    delete fileTree(dir: projectDir, include: '**/*.log')
+}
+
+/**
+ *This is to move webapp from the billsnpay src folder to bnp-web
+ */
+
+/*copy{
+    from ('src/main/webapp'){
+        exclude '*.txt'
+    }
+    into '/bnp-web/src/main/webapp'
+}*/
+test {
+    exclude 'com/cwg/billsnpay/**'
+    exclude 'com/app/base/**'
+}

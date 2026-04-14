@@ -1,0 +1,63 @@
+jar {
+    baseName = 'bnp-camel-core'
+    version = '1.0-SNAPSHOT'
+}
+
+
+
+dependencies {
+
+    compile project(":bnp-service")
+
+    //CAMEL CONFIG
+//    compile('javax.jms:jms:1.1')
+    compile('javax.jms:javax.jms-api:2.0')
+
+    compile("org.apache.camel:camel-core:${CAMEL_VERSION}")
+    compile("org.apache.camel:camel-spring:${CAMEL_VERSION}")
+    compile("org.apache.camel:camel-spring-javaconfig:${CAMEL_VERSION}")
+
+    compile("org.apache.camel:camel-metrics:${CAMEL_VERSION}")
+
+    compile("org.apache.camel:camel-freemarker:${CAMEL_VERSION}")
+    compile("org.apache.camel:camel-jms:${CAMEL_VERSION}")
+    compile("org.apache.camel:camel-jpa:${CAMEL_VERSION}")
+    compile("org.apache.camel:camel-quartz2:${CAMEL_VERSION}")
+    compile("org.apache.camel:camel-mail:$CAMEL_VERSION")
+    compile("javax.mail:mail:1.4.7")
+
+    compile("org.apache.camel:camel-metrics:$CAMEL_VERSION")
+
+    compile("org.apache.camel:camel-rabbitmq:$CAMEL_VERSION")
+
+    compile("org.apache.camel:camel-netty4:${CAMEL_VERSION}")
+    compile("org.apache.camel:camel-jackson:${CAMEL_VERSION}")
+    compile("org.apache.camel:camel-swagger-java:${CAMEL_VERSION}")
+
+
+
+//    compile("org.apache.activemq:activemq-camel:5.14.0")
+//    compile group: 'javax.jms', name: 'jms', version: '1.1'
+
+    compile("org.springframework.boot:spring-boot-starter-undertow")
+    compile("org.springframework.boot:spring-boot-starter-actuator")
+
+    compile("org.springframework.hateoas:spring-hateoas")
+
+    compile("org.springframework.cloud:spring-cloud-starter-config")
+            { exclude module: 'spring-boot-starter-tomcat' }
+//
+    compile("org.springframework.cloud:spring-cloud-starter-eureka")
+            { exclude module: 'spring-boot-starter-tomcat' }
+
+//    compile "io.springfox:springfox-swagger2:2.5.0"
+//    compile "io.springfox:springfox-swagger-ui:2.5.0"
+
+    compile('io.springfox:springfox-swagger2:2.4.0')
+    compile('io.springfox:springfox-swagger-ui:2.4.0')
+
+
+    compile('org.thymeleaf:thymeleaf-spring4:2.1.5.RELEASE')
+
+
+}

@@ -1,0 +1,213 @@
+<ui:composition template="/WEB-INF/templates/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
+
+    <f:metadata>
+        <!--<f:viewAction action="#{dashboardController.bootstrapDashboard}"/>-->
+        <f:viewAction action="#{payController.testCreatePDF}"/>
+    </f:metadata>
+
+
+
+    <ui:define name="title">
+        BillsnPay | Dashboard
+    </ui:define>
+
+    <ui:param name="currentMenu" value="dashboard" />
+
+
+    <ui:define name="custom-includes">
+
+        <!--must add this to signify current menu-->
+        <ui:param name="tagLine" value="dashboard" />
+        <!-- FooTable -->
+        <script src="/resources/js/plugins/footable/footable.all.min.js"></script>
+        <!-- slick carousel-->
+        <script src="/resources/js/plugins/slick/slick.min.js"></script>
+        <script src="/resources/js/dashboard.js"></script>
+        <link href="/resources/css/plugins/slick/slick.css" rel="stylesheet"/>
+        <link href="/resources/css/plugins/slick/slick-theme.css" rel="stylesheet"/>
+
+    </ui:define>
+
+
+    <ui:define name="body">
+
+        <div class="row  border-bottom white-bg dashboard-header">
+            <div class="col-md-3">
+                <div class="ibox-content">
+
+                    <h2>Welcome User</h2>
+                    <small>You have some bills to pay</small>
+                    <ul class="list-group clear-list m-t">
+                        <li class="list-group-item fist-item">
+                                    <span class="pull-right">
+                                       <span class="label label-success">View</span>
+                                    </span>
+                            <span class="label label-danger">4</span> Overdue Bills
+                        </li>
+                        <li class="list-group-item">
+                                    <span class="pull-right">
+                                        <span class="label label-success">View</span>
+                                    </span>
+                            <span class="label label-info">2</span> Upcoming Bills
+                        </li>
+                        <li class="list-group-item">
+                                    <span class="pull-right">
+                                        <span class="label label-success">View</span>
+                                    </span>
+                            <span class="label label-primary">1</span> New Bill
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-8 col-lg-offset-1">
+
+                <div class="billsSlider">
+
+                    <div>
+                        <div class="ibox-content">
+                            <h2>Mtn Data Subscription - 2019288323232<img style="margin-right: 10px;" align="left" src="https://upload.wikimedia.org/wikipedia/commons/d/dd/MTN_logo.png" height="30px" width="30px"/></h2>
+                            <p>
+                               Post paid data subscription for mtn users, the bill is issued to you as you are a
+                                valid subscriber to mtn.
+                            </p>
+
+                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#billDetails">
+                                Details
+                            </button>
+
+                            <a class="btn btn-w-m btn-primary" href="pay.srf?billRef=2edeff">
+                                <i class="fa fa-credit-card"> </i> Pay
+                            </a>
+
+                        </div>
+                    </div>
+                    <div>
+                        <div class="ibox-content">
+                            <h2>Mtn Data Subscription - 2019288323232<img style="margin-right: 10px;" align="left" src="https://upload.wikimedia.org/wikipedia/commons/d/dd/MTN_logo.png" height="30px" width="30px"/></h2>
+                            <p>
+                                Post paid data subscription for mtn users, the bill is issued to you as you are a
+                                valid subscriber to mtn.
+                            </p>
+
+                            <button type="button" class="btn btn-w-m btn-success">Details</button>
+                            <button type="button" class="btn btn-w-m btn-primary">Pay</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="ibox-content">
+                            <h2>Mtn Data Subscription - 2019288323232<img style="margin-right: 10px;" align="left" src="https://upload.wikimedia.org/wikipedia/commons/d/dd/MTN_logo.png" height="30px" width="30px"/></h2>
+                            <p>
+                                Post paid data subscription for mtn users, the bill is issued to you as you are a
+                                valid subscriber to mtn.
+                            </p>
+
+                            <button type="button" class="btn btn-w-m btn-success">Details</button>
+                            <button type="button" class="btn btn-w-m btn-primary">Pay</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+        <div style="margin-top:20px;" class="row  border-bottom white-bg dashboard-header">
+
+
+            <div class="col-md-12">
+                <div class="ibox-content">
+
+                    <div class="flot-chart dashboard-chart">
+                        <div class="flot-chart-content" id="flot-dashboard-chart"></div>
+                    </div>
+
+                    <div class="row text-left">
+                        <div class="col-xs-4" style="color: #1c84c6;">
+                            <div class=" m-l-md">
+                                <span class="h4 font-bold m-t block"> <f:verbatim>&#8358;</f:verbatim> 406,100</span>
+                                <small class="text-muted m-b block">Total Bills Paid So far</small>
+                            </div>
+                        </div>
+                        <div class="col-xs-4" style="color: #1ac356;">
+                            <span class="h4 font-bold m-t block"><f:verbatim>&#8358;</f:verbatim> 150,401</span>
+                            <small class="text-muted m-b block">Total Bills Paid this year</small>
+                        </div>
+                        <div class="col-xs-4" style="color: #ff0c0c;">
+                            <span class="h4 font-bold m-t block"><f:verbatim>&#8358;</f:verbatim> 16,822</span>
+                            <small class="text-muted m-b block" >Pending Bills</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal inmodal" id="billDetails" tabindex="-1" role="dialog"  aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content animated fadeIn">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">X</span><span class="sr-only">Close</span></button>
+                        <i class="fa modal-icon"><img id="detail-modal-icon" align="left" src="https://upload.wikimedia.org/wikipedia/commons/d/dd/MTN_logo.png" height="50px" width="50px"/></i>
+                        <h4>Mtn Data Subscription - 2019288323232</h4>
+                        <small>Post paid data subscription for mtn users, the bill is issued to you as you are a
+                            valid subscriber to mtn.</small>
+                    </div>
+                    <div class="modal-body">
+
+                        <table class="footable table table-stripped toggle-arrow-tiny">
+                            <thead>
+                            <tr>
+
+                                <th data-toggle="true">Item</th>
+                                <th>Amount</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>Flower</td>
+                                <td>#200</td>
+                            </tr>
+                            <tr>
+                                <td>Tax</td>
+                                <td>#1,000</td>
+                            </tr>
+                            <tr>
+                                <td>Data Allowance</td>
+                                <td>#1,000</td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Pay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </ui:define>
+
+
+
+
+
+</ui:composition>

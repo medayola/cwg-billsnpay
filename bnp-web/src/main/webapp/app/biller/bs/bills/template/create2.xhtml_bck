@@ -1,0 +1,470 @@
+<ui:composition template="/WEB-INF/templates/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <f:metadata>
+        <f:viewAction action="#{billManagementController.initController}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Define a New Template
+    </ui:define>
+    <p:importConstants type="com.cwg.billsnpay.domain.xtras.AppConstant.ProcessingFeeBurdenBearerType" var="ProcessingFeeBurdenBearerType" />
+
+    <ui:define name="custom-includes">
+        <ui:param name="currentMenu" value="create-bill" />
+        <link href="/resources/css/plugins/iCheck/custom.css" rel="stylesheet"/>
+        <link href="/resources/css/plugins/iCheck/custom.css" rel="stylesheet"/>
+        <link href="/resources/css/plugins/steps/jquery.steps.css" rel="stylesheet"/>
+        <!-- Steps -->
+        <script src="/resources/js/plugins/staps/jquery.steps.min.js"></script>
+        <!-- Jquery Validate -->
+        <script src="/resources/js/plugins/validate/jquery.validate.min.js"></script>
+        <!-- iCheck -->
+        <script src="/resources/js/plugins/iCheck/icheck.min.js"></script>
+        <script src="/resources/js/create.bill.scripts.js"></script>
+    </ui:define>
+
+    <ui:define name="body">
+        <div class="row  border-bottom white-bg dashboard-header">
+            <div class="col-md-12">
+                <h:form prependId="false" id="form" action="#" class="wizard-big">
+                    <p:growl id="growl" showDetail="true" />
+
+
+                    <h1>Basic Information</h1>
+                    <fieldset>
+                        <h2>Information</h2>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <span id="info-errors" class="bill-create-errors"></span>
+                                <div class="form-group">
+                                    <label class="ebpb">Name *</label>
+                                    <p:inputText
+                                            pt:placeholder="Name" id="name" prependId="false"
+                                            value="#{billManagementController.billToCreate.billDto.name}" class="form-control ebpb-validate required" type="text" required="true"
+                                            requiredMessage="Please enter bill name">
+                                                 <p:ajax event="blur" listener="#{billManagementController.validateBillName}" />
+                                                 <p:ajax event="keyup" listener="#{billManagementController.validateBillName}" />
+
+                                            </p:inputText><span id="name-errors" class="bill-create-errors"/>
+
+                                    <input id="nameExists" value="0" name="nameExists" type="hidden" class="form-control"/>
+
+                                    <p:message for="name" display="text"/>
+
+                                    <div id="loading-name" style="float: right; margin-bottom: 20px;" class="sk-spinner sk-spinner-circle">
+                                        <div class="sk-circle1 sk-circle"></div>
+                                        <div class="sk-circle2 sk-circle"></div>
+                                        <div class="sk-circle3 sk-circle"></div>
+                                        <div class="sk-circle4 sk-circle"></div>
+                                        <div class="sk-circle5 sk-circle"></div>
+                                        <div class="sk-circle6 sk-circle"></div>
+                                        <div class="sk-circle7 sk-circle"></div>
+                                        <div class="sk-circle8 sk-circle"></div>
+                                        <div class="sk-circle9 sk-circle"></div>
+                                        <div class="sk-circle10 sk-circle"></div>
+                                        <div class="sk-circle11 sk-circle"></div>
+                                        <div class="sk-circle12 sk-circle"></div>
+                                    </div>
+
+
+
+                                 <!--   description-->
+
+                                    <p:commandButton id="idCreateBill"
+                                                     prependId="false"
+                                                     value="createBill" update="messages"
+                                                     action="#{billManagementController.createBill}" ajax=""
+                                                     style="margin: 0px; float: right; margin-top: 3px;"
+                                                     styleClass="hidden-btn"/>
+
+                                </div>
+                                <div class="form-group">
+                                    <label class="ebpb">Description *</label>
+                                    <p:inputText
+                                            pt:placeholder="Description" id="description" prependId="false"
+                                            value="#{billManagementController.billToCreate.billDto.description}" class="form-control ebpb-validate  required" type="text" required="true"
+                                            requiredMessage="Please enter bill description"/>
+
+                                    <p:message for="description" display="text"/>
+
+                                </div>
+
+                                <div class="form-group ebpb-validate">
+
+                                    <p:inputText
+                                            pt:placeholder="categoryId" id="categoryId" prependId="false"
+                                            value="#{billManagementController.billToCreate.billDto.billCategoryId}" class="form-control"
+                                            type="hidden" required="true"/>
+
+                                    <label class="ebpb">Category *</label>
+
+                                   <select id="display-categoryId" class="form-control m-b ebpp-select">
+                                       <ui:repeat value="#{billManagementController.billCategories}" var="category">
+                                           <option value="#{category.id}">#{category.name}</option>
+                                       </ui:repeat>
+
+                                   </select>
+
+                                </div>
+
+                                <div class="form-group ebpb-validate">
+
+                                    <p:inputText
+                                            pt:placeholder="billType" id="billType" prependId="false"
+                                            value="#{billManagementController.billToCreate.billDto.billTypeId}" class="form-control"
+                                            type="hidden" required="true"/>
+
+                                    <label>Bill Type *</label>
+
+                                    <select id="display-billType" class="form-control m-b ebpp-select" onchange="toggleDynamicAmountFields();">
+                                        <option value="0FD26A5FC24E49D7BA7401231E0BEFA9">Static</option>
+                                        <option value="42E186B7435B4A55A86D2DC5E8B21899">Dynamic</option>
+
+                                    </select>
+
+                                </div>
+
+
+
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="text-center">
+                                    <div style="margin-top: 20px">
+                                        <i class="fa fa-sign-in" style="font-size: 180px;color: #e5e5e5 "></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </fieldset>
+                    <h1>Line Items</h1>
+                    <fieldset>
+                        <h2>Line Items</h2>
+
+                        <h:panelGroup id="billItems">
+
+                            <p:messages id="billItemErrors" showDetail="true" autoUpdate="true" closable="true" />
+
+
+                            <ui:repeat  varStatus="loop" value="#{billManagementController.billToCreate.billItemDto}">
+
+
+                                <div class="bill-item row default-item">
+
+                                    <div class="col-lg-3">
+                                        <div class="form-group">
+                                            <label>Name</label>
+                                            <!-- <input name="item-name" type="text" class="form-control"/>-->
+                                            <p:inputText
+                                                    pt:placeholder="Name" prependId="false"
+                                                    requiredMessage="Name is required"
+                                                    value="#{billManagementController.billToCreate.billItemDto[loop.index].name}" class="form-control item-name"
+                                                    type="text" required="true">
+                                                            <p:ajax event="change" update="billItems" />
+                                                    </p:inputText>
+
+                                            <span class="bill-create-errors"> required</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-5">
+                                        <div class="form-group">
+                                            <label>Description</label>
+                                            <!--<input  name="item-description" type="text" class="form-control"/>-->
+                                            <p:inputText
+                                                    pt:placeholder="Descripton" prependId="false"
+                                                    requiredMessage="Description is required"
+                                                    value="#{billManagementController.billToCreate.billItemDto[loop.index].description}" class="form-control item-description"
+                                                    type="text" required="true">
+                                                         <p:ajax event="change" update="billItems" />
+                                                    </p:inputText>
+                                            <span class="bill-create-errors"> required</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3">
+                                        <div class="form-group item-amount">
+                                            <label>Amount</label>
+                                            <!-- <input name="item-amount" type="number" class="form-control"/>-->
+                                            <p:inputText
+                                                    pt:placeholder="amount" prependId="false"
+                                                    requiredMessage="amount is required"
+                                                    value="#{billManagementController.billToCreate.billItemDto[loop.index].amount}" class="form-control item-amount"
+                                                    type="number" required="true">
+
+                                                        <p:ajax event="change" update="billItems" />
+
+                                                    </p:inputText>
+
+                                            <span class="bill-create-errors"> required</span>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-1">
+                                        <div class="form-group">
+
+                                            <button onclick="proxyBtnClick(this);"
+                                                    proxyId="removeBillItem"
+                                                    style="margin-top: 25px;"
+                                                    class="btn btn-danger btn-circle" type="button"><i class="fa fa-times"></i>
+                                            </button>
+
+                                            <p:commandButton id="removeBillItem"
+                                                             prependId="false"
+                                                             process="@this"
+                                                             actionListener="#{billManagementController.removeBillItem(loop.index)}"
+                                                             update="billItems"
+                                                             styleClass="hidden-btn"/>
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                            </ui:repeat>
+
+
+                        </h:panelGroup>
+
+
+                        <div class="bill-item-footer row">
+                            <button id="add-item" proxyId="addRow" onclick="proxyBtnClick(this);"
+                                    class="btn btn-primary btn-circle btn-lg" type="button"><i class="fa fa-plus"></i>
+                            </button>
+
+                            <p:commandButton id="addRow"
+                                             prependId="false"
+                                             process="@this"
+                                             actionListener="#{billManagementController.addBillItem}"
+                                             value="createBill" update="billItems"
+                                             styleClass="hidden-btn"/>
+
+
+                        </div>
+
+                    </fieldset>
+
+                    <h1>Charges <h:outputText value="&amp;" /> Installment Payments</h1>
+                    <fieldset>
+                        <div>
+                            <h1 style="margin-bottom: 40px;">Charges <h:outputText value="&amp;" /> Installment Payments</h1>
+
+                            <div class="col-lg-12">
+
+                                <div class="form-group">
+
+                                    <label  style="width:100%">Custom Charges</label>
+                                    <p:commandButton value="Configure"
+                                                     icon="ui-icon-extlink"
+                                                     styleClass="btn btn-w-m btn-default"
+                                                     actionListener="#{billManagementController.selectCharges}"
+                                                     process="@this">
+                                        <p:ajax event="dialogReturn"
+                                                listener="#{billManagementController.onChargesSelected}" update="chargeTable" />
+                                    </p:commandButton>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>Who bears switch charges?</label>
+
+
+
+
+
+                                    <p:inputText
+                                            pt:placeholder="Burden" id="processingFeeBurdenBearerTypeId" prependId="false"
+                                            value="#{billManagementController.billToCreate.billDto.processingFeeBurdenBearerTypeId}" class="form-control"
+                                            type="hidden" required="true"/>
+
+                                    <select id="display-processingFeeBurdenBearerTypeId" class="form-control m-b ebpp-select">
+
+                                        <option value="06194C1D7C0F42E8821DE865FEFC169B">I will bear all switch charges</option>
+                                        <option value="16194C1D7C0F42E8821DE865FEFC169B">The Bill consumer will handle this</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>Can your Consumer pay this bill in installments ?</label>
+
+                                    <p:inputText
+                                            pt:placeholder="Installment" id="allowInstallmentPayments" prependId="false"
+                                            value="#{billManagementController.billToCreate.billDto.allowPartialPayment}" class="form-control"
+                                            type="hidden" required="true"/>
+
+                                    <select id="display-allowInstallmentPayments" onchange="togglePercentageMenu();" class="form-control m-b ebpp-select">
+
+                                        <option value="false">No</option>
+                                        <option value="true">Yes</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group" id="min-installments" >
+
+                                    <label>Please specify how much percentage of the Bill amount must be paid in the first installment ?</label>
+
+                                    <p:inputText
+                                            pt:placeholder="minimumPercentageForFirstInstallment" id="minimumPercentageForFirstInstallment" prependId="false"
+                                            value="#{billManagementController.billToCreate.minimumPercentageForFirstInstallment}"
+                                            class="form-control"
+                                            type="number" required="true"/>
+
+                                    <span id="min-installment-errror" class="bill-create-errors"/>
+
+                                </div>
+
+
+
+
+
+
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+
+                    <h1>Notification </h1>
+                    <fieldset>
+
+                        <div>
+
+                            <div class="col-lg-12">
+
+                                <div class="form-group">
+
+                                    <p:outputLabel for="smsNotificationEnabled" value="Enable SMS notifications for this bill template:" />
+                                    <p:selectOneRadio id="smsNotificationEnabled"  value="#{billManagementController.billToCreate.smsNotificationEnabled}">
+                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                        <f:selectItem itemLabel="Yes" itemValue="true" />
+                                    </p:selectOneRadio>
+                                </div>
+
+
+
+                                <div class="form-group">
+
+                                    <label>Start sending bill reminders to consumers  </label>
+                                    <p:inputText
+                                            pt:placeholder="number of days" value="#{billManagementController.billToCreate.notificationOffset}" id="notificationOffset" prependId="false"
+                                             class="form-control required"
+                                            type="number" required="true"/> Day(s) from bill expiry date
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>Continue sending reminders to consumers every</label>
+                                    <p:inputText
+                                            pt:placeholder="number of days" value="#{billManagementController.billToCreate.billDto.billNotificationFrequency}" id="notificationFrequency" prependId="false"
+                                            class="form-control required"
+                                            type="number" required="true"/> Day(s) from bill notification start date up until consumer pays
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <h1>Summary </h1>
+                    <fieldset>
+
+                        <h1 style="margin-bottom: 40px;"><span id="summary-bill-name"/></h1>
+
+                        <div class="table-responsive m-t">
+                            <table class="table invoice-table">
+                                <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Amount</th>
+                                </tr>
+                                </thead>
+                                <tbody id="bill-item-list-body">
+
+                               </tbody>
+                            </table>
+                        </div><!-- /table-responsive -->
+
+                        <div class="table-responsive m-t">
+
+                            <h1>Applicable Charges</h1>
+
+                            <p:dataTable id="chargeTable" prependId="false"
+                                         var="charge" value="#{billManagementController.charges}"
+                                         disabledSelection="true"
+                                         selectionMode="multiple"
+                                         class="table-responsive m-t"
+                                         rowKey="#{charge.id}">
+
+                                <p:column headerText="Name">
+                                    <h:outputText value="#{charge.name}" />
+                                </p:column>
+
+                                <p:column headerText="Amount">
+                                    <h:outputText value="#{charge.amount}" />
+                                </p:column>
+
+                            </p:dataTable>
+
+
+                        </div>
+
+                        <table class="table invoice-total">
+                            <tbody>
+                            <tr>
+                                <td><strong>Sub Total :</strong></td>
+                                <td>$1026.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TAX :</strong></td>
+                                <td>$235.98</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TOTAL :</strong></td>
+                                <td>$1261.98</td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="well m-t"><strong>Notice</strong>
+                        Please confirm bill template
+                        </div>
+
+                    </fieldset>
+
+                    <h1>Finish</h1>
+                    <fieldset>
+                        <h2>Terms and Conditions</h2>
+                        <input id="acceptTerms" name="acceptTerms" type="checkbox" class="required"/> <label for="acceptTerms">I agree with the Terms and Conditions.</label>
+                    </fieldset>
+                </h:form>
+
+
+            </div>
+        </div>
+
+
+    </ui:define>
+
+
+
+ </ui:composition>

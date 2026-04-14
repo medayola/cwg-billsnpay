@@ -1,0 +1,311 @@
+liquibase.change-log: classpath:db/changelog.xml
+# EMBEDDED SERVER CONFIGURATION (ServerProperties)
+server.port: 9996
+
+billsnpay.app.url: http://159.122.189.172:9996
+
+notification.server.url: http://localhost:9991
+
+receipt.template.file: /file/receipt_template.html
+external.resources: /home/dusty/Documents/resources/
+biller.image.file.path: /home/dusty/Documents/resources/
+
+
+freemarker.config.template.dir: /home/dusty/Documents/BillsNPay/templates
+profile.image.path: /resources/img/profile
+default.profile.picture: /resources/img/profile/avatar_default1.png
+
+#receipt.template.file: receipt_template.html
+#test url -- https://sandbox.interswitchng.com/
+#interswitch.get.transaction.status.base.url:  https://sandbox.interswitchng.com/
+#interswitch.get.transaction.status.api.url: webpay
+#interswitch.product.code: 6205
+#interswitch.interswitch.mac.key: D3D1D05AFE42AD50818167EAC73C109168A0F108F32645C8B59E897FA930DA44F9230910DAC9E20641823799A107A02068F7BC0F4CC41D2952E249552255710F
+
+
+#live url
+interswitch.get.transaction.status.base.url:  https://webpay.interswitchng.com/
+interswitch.get.transaction.status.api.url: paydirect
+#live code
+interswitch.product.code: 6117
+#test code
+#interswitch.product.code: 6205
+interswitch.interswitch.mac.key: C6836DBCED52B1D18EF86FC7F7277B2CF0A859046A38D5866501CB06A82F1E4BB58AC13CF24D7C17F176BED8FCF392F81168630EFC0536C297EE2F9EFE2A3C6C
+
+#live settings
+nibss.get.transaction.status.base.url:  https://www.cwgpay.com/
+nibss.get.transaction.status.api.url: transtatus
+nibss.product.code: 6012
+nibss.client.id: CWG0001
+nibss.client.secret: d9a0dde4ba144cf0af86759b4798f678
+#test settings
+#nibss.get.transaction.status.base.url:  http://41.78.157.184:8899/
+#nibss.get.transaction.status.api.url: transtatus
+#nibss.product.code: 6012
+#nibss.client.id: smerp
+#nibss.client.secret: 1853
+
+
+#rave pay test settings
+#rave.pay.base.url: http://flw-pms-dev.eu-west-1.elasticbeanstalk.com
+#rave.pay.client.secret: FLWSECK-e6db11d1f8a6208de8cb2f94e293450e-X
+#rave.pay.client.public.key: FLWPUBK-7adb6177bd71dd43c2efa3f1229e3b7f-X
+
+
+
+#rave pay live settings
+rave.pay.base.url: https://api.ravepay.co
+rave.pay.client.secret: FLWSECK-a7610d1f5c5055b2f8c38b59f7ff5a40-X
+rave.pay.client.public.key: FLWPUBK-5a40fd87f636b9ffabce5c6e3ec7e257-X
+
+
+
+#interswitch.get.transaction.status.base.url.root: paydirect
+#https://webpay.interswitchng.com/paydirect/
+application.version: 2.0
+
+spring.application.name: BillsAndPay Web-Server
+
+# Server settings (ServerProperties)
+server:
+#  address: 127.0.0.1
+  session:
+    timeout: 600
+#  contextPath: /
+
+  # Tomcat specifics
+  tomcat:
+    accesslog:
+      enabled: false
+    protocolHeader: x-forwarded-proto
+    remoteIpHeader: x-forwarded-for
+    basedir:
+    backgroundProcessorDelay: 30 # secs
+
+
+
+#With issues faced in UBA/FIDELITY BANK
+servlet.container.maxThreads: 750 #With issues faced in UBA/FIDELITY BANK
+
+ # http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints
+# http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#howto-use-actuator-with-jersey
+endpoints:
+   enabled: false
+   info:
+     enabled: true
+   health:
+     enabled: true
+   metrics:
+     enabled: true
+
+logging.level.org.hibernate.cache.ehcache.AbstractEhcacheRegionFactory: ERROR
+
+logging:
+  level:
+    ROOT: INFO
+    com.cwg: DEBUG
+    org.springframework.security: INFO
+
+spring.mvc.throw-exception-if-no-handler-found: true
+spring.resources.add-mappings: false
+
+#Camel settings
+logging.trace.enabled: false
+
+#10 secs sms
+api.connection.timeout: 10000
+
+excel.fileupload.validation.strict: false
+
+
+#mobile airtime service ids
+mobile.service:
+  mtn: 7F4BCF0F4F3A4EBE88320406F8D4FD1F
+  glo: 7F4BCF0F4F3A4EBE88320406F8D4FD1F
+  etisalat: 9969CE0669DD4DD9902460671C3D7155
+  airtel:
+
+#mobile data service ids
+mobile.data.service:
+  mtn: 7CF19A491CF7492285B5FF69BCAD479D
+  glo:
+  etisalat: 0AA31E56388541A5ACE80E2F1354ACCB
+  airtel:
+
+mobile.data.purchase.enabled: true
+
+spring:
+    profiles:
+      active: chidum
+    mvc:
+      view:
+        prefix: /WEB-INF/jsp-views/
+        suffix: .jsp
+    messages:
+      cache-seconds: 1
+    rabbitmq:
+      host: localhost
+      username: fbn
+      port: 5672
+      password: cwg@123
+
+#spring.devtools:
+#  restart:
+#      enabled: true
+#  livereload:
+#      enabled: false # we use gulp + BrowserSync for livereload
+
+
+
+spring.datasource:
+
+#  dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
+#  driverClassName: com.mysql.jdbc.Driver
+#  maximumPoolSize: 5
+#  poolName: SpringBootHikariCP
+#  minimumIdle: 3
+#  maxLifetime: 2000000
+#  connectionTimeout: 30000
+#  idleTimeout: 30000
+#  pool-prepared-statements: true
+#  max-open-prepared-statements: 250
+
+  hikari:
+    data-source-properties:
+      cachePrepStmts: true
+      prepStmtCacheSize: 250
+      prepStmtCacheSqlLimit: 2048
+      useServerPrepStmts: true
+
+spring.jpa:
+  database-platform: org.hibernate.dialect.MySQLInnoDBDialect
+  database: MYSQL
+  show_sql: false
+  properties:
+    hibernate.cache.use_second_level_cache: false
+    hibernate.cache.use_query_cache: false
+##    hibernate.generate_statistics: true # this is useful when testing but can slow performance in production
+    hibernate.cache.region.factory_class: org.hibernate.cache.ehcache.SingletonEhCacheRegionFactory
+    hibernate.cache.use_minimal_puts: true
+    hibernate.cache.hazelcast.use_lite_member: true
+
+    hibernate.enable_lazy_load_no_trans: true
+---
+spring:
+  profiles: olamide
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: test1234
+
+biller.image.file.path: C:/Users/Fatimah.Alayaki/Documents/bills-n-pay-apps/bnp-app-files/biller-logo/
+receipt.file.download.path: C:/Users/Fatimah.Alayaki/Documents/bills-n-pay-apps/bnp-app-files/receipt/
+excel.file.download.path: C:/Users/Fatimah.Alayaki/Documents/bills-n-pay-apps/bnp-app-files/download/
+receipt.template.file: C:/Users/Fatimah.Alayaki/Documents/bills-n-pay-apps/bnp-app-files/template/receipt_template.html
+external.resources: C:/Users/Fatimah.Alayaki/Documents/resources/
+---
+spring:
+  profiles: prod_1
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: pA35w0rd@2_
+---
+excel.file.download.path: /opt/bills-n-pay-apps/bnp-web/template-download
+spring:
+  profiles: prod
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: ebpp
+    password: ebpp_123
+---
+spring:
+  profiles: josiah
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: test
+    password: testtest
+---
+
+---
+spring:
+  profiles: chidum
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: root
+
+excel.file.download.path: /Users/mac/Documents/BillsNPay/resources/
+freemarker.config.template.dir: /Users/mac/Documents/BillsNPay/templates
+biller.image.file.path: /Users/mac/Documents/BillsNPay/resources/
+external.resources: /Users/mac/Documents/BillsNPay/resources/
+receipt.file.download.path: /Users/mac/Documents/BillsNPay/receipts/
+receipt.template.file: /Users/mac/IdeaProjects/software-dev_billsnpay/bnp-web/src/main/webapp/resources/trash/receipt_template.html
+---
+
+---
+spring:
+  profiles: tosin
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: testtest
+
+biller.image.file.path: C:/Users/Oluwatosin/Documents/bills-n-pay-apps/bnp-app-files/biller-logo/
+receipt.file.download.path: C:/Users/Oluwatosin/Documents/bills-n-pay-apps/bnp-app-files/receipt/
+excel.file.download.path: C:/Users/Oluwatosin/Documents/bills-n-pay-apps/bnp-app-files/download/
+receipt.template.file: C:/Users/Oluwatosin/Documents/bills-n-pay-apps/bnp-app-files/template/receipt_template.html
+external.resources: C:/Users/Oluwatosin/Documents/resources/
+---
+spring:
+  profiles: abdulrauf
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: root
+
+excel.file.download.path: /home/gidado/Documents/BillsNPay/resources/
+freemarker.config.template.dir: /home/gidado/Documents/BillsNPay/templates
+biller.image.file.path: /home/gidado/Documents/BillsNPay/resources/
+external.resources: /home/gidado/Documents/BillsNPay/resources/
+receipt.file.download.path: /home/gidado/Documents/BillsNPay/receipts/
+receipt.template.file: /home/gidado/IdeaProjects/software-dev_billsnpay/bnp-web/src/main/webapp/resources/trash/receipt_template.html
+
+---
+spring:
+  profiles: babs
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: testtest
+
+biller.image.file.path: /opt/bills-n-pay-apps/bnp-app-files/biller-logo/
+receipt.file.download.path: /opt/bills-n-pay-apps/bnp-app-files/receipt/
+excel.file.download.path: /opt/bills-n-pay-apps/bnp-app-files/download/
+external.resources: /home/dusty/Documents/resources/
+---
+
+---
+spring:
+  profiles: letoya
+  datasource:
+    url: jdbc:mysql://localhost:3306/ebpp?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: testtest
+
+biller.image.file.path: /opt/bills-n-pay-apps/bnp-app-files/biller-logo/
+receipt.file.download.path: /opt/bills-n-pay-apps/bnp-app-files/receipt/
+excel.file.download.path: /opt/bills-n-pay-apps/bnp-app-files/download/
+receipt.template.file: /opt/bills-n-pay-apps/bnp-app-files/template/receipt_template.html
+external.resources: /home/dusty/Documents/resources/
+---
+
+# ===================================================================
+# Supersun specific properties
+# ===================================================================
+supersun:
+    async:
+        corePoolSize: 10 #2
+        maxPoolSize: 50
+        queueCapacity: 10000
+

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>${bill_name}</title>
+
+    <style>
+
+        body{
+            background-color: #f1f1f1;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+
+<div style="width: 100%;">
+
+    <div style="width: 346px !important; float: left; padding: 10px;" >
+
+        <div style="font-weight: bold">
+
+            Customer Name: ${customer_name!"N/A"} <br/><br/>
+            Service Address: ${service_address!""}<br/><br/>
+            Oshodi , Lagos <br/><br/>
+            Delivery Address: ${delivery_address!""} <br/><br/>
+            Bill Date:  ${invoice_date!""} <br/>
+            Bill Month: ${bill_month!""}<br/>
+
+        </div>
+
+        <div style="border: 5px #a11517 solid !important; ">
+
+            <h3 style="text-align: center;">Customer Details</h3>
+
+            <div style='font-family: "Courier New", Courier, monospace; padding: 10px'>
+                Account number: ${member_number!"N/A"}<br/>
+                CIN:<br/>
+                Meter number: ${meter_number!"N/A"}<br/>
+                Tariff Code: ${tariff_code!"N/A"} <br/>
+                Old Account number: ${old_account_number!"N/A"}<br/>
+                Meter Dials: <br/><br/>
+
+            </div>
+
+        </div>
+
+
+        <h4 style="text-align: center; color: #a11517 ;">Thank you for Choosing Ikeja Electric.</h4>
+
+
+        <div>
+
+            <h3 style="text-align: center; color: #a11517 ;">Ways to pay your Bill</h3>
+
+
+            <div>
+                <span style="font-weight: bold">Pawakad</span> (cash only)<br/>
+                <span style="font-weight: bold">POS</span> (cash and debit card)<br/>
+                <span style="font-weight: bold">IE Vouchers/Scratch Cards </span>(Pay by sending<br/>
+                RCMeterNoPin (prepaid) or RCAccountNoPIN (Postpaid) as<br/>
+                sms to 20052 or through web - www.iepins.com.ng<br/>
+                <span style="font-weight: bold">Quickteller</span> - www.quickteller.com (debit cards)<br/>
+                <span style="font-weight: bold">Baxibox</span> - (cash only)<br/>
+                <span style="font-weight: bold">Internet Banking</span> - Access, Diamond, Enterprise,<br/>
+                Fidelity, Skype, FCMB, GTB, Keystone, Union, Wema and<br/>
+                Zenith Bank<br/>
+                <span style="font-weight: bold">Vending Cashiers at IE offices</span> (Debit cards)<br/>
+                <span style="font-weight: bold">IE Website</span> - www.ikejaelectric.com (debit cards)<br/>
+                <span style="font-weight: bold">Bank Branches</span> - NIBBS (E-bills pay) or Interswitch<br/>
+                (Paydirect)<br/>
+                <span style="font-weight: bold">Banks' Mobile Apps</span> - First Bank, Fidelity, UBA,Sterling,<br/>
+                Keystone, GTBank, FCMB, Union, Zenith and Wema bank<br/>
+                <span style="font-weight: bold">Dear customer, please ensure you get a confirmation
+                    message or printed receipt when you make payments via
+                        any of the channels to complete your transaction.</span>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div style="width: 346px !important;  float: right;">
+
+        <div>
+
+            <div style="float: right; margin-right: 20px">
+
+                <img src="${biller_logo}" height="100" width="100" style="margin-right: 10px;" />
+            </div>
+
+
+            <div style="clear: both; padding: 10px;">
+
+                For Complaint/Enquiry? <br/>
+                <span style="color:#a11517;">
+
+                     Call: 014483900,07000225543,017000250 <br/>
+                        Oshodi , Lagos <br/>
+                        Or Email: customercare@ikejaelecric.com <br/>
+                        (8am - 5pm Monday-Sunday) <br/>
+
+                </span>
+
+                <h4>Marketer: EVA</h4>
+
+            </div>
+
+            <div style="background: #e0a529; padding: 10px ">
+
+                <h3 style="text-align: center">Bill summary</h3>
+
+
+                <div> Please Pay ${amount_paid!"N/A"} by ${payment_due_date!"N/A"} </div>
+                <ul>
+
+                   <li>Previous Balance:  <span style="display: block; float: right">${previous_balance!"N/A"}</span></li>
+                   <li>Payment:                          ${payment!"N/A"}</li>
+                   <li>Adjustment:                       ${adjustment!"N/A"}</li>
+                   <li>Net Arrears:                       ${net!"N/A"}</li>
+                   <li>Energy Charge:                       ${energy_charge!"N/A"}</li>
+                   <li>Demand Charge:                       ${demand_charge!"N/A"}</li>
+                   <li>Fixed Charge:                       ${fixed_charge!"N/A"}</li>
+                   <li>VAT:                       ${vat!"N/A"}</li>
+                   <li>Other Charges:                       ${other_charges!"N/A"}</li>
+                   <li>Current Charges:                       ${current_charges!"N/A"}</li>
+                   <li>Total Amount Due:                       ${total_amount_due!"N/A"}</li>
+                   <li>Turn over leave for more details</li>
+               </ul>
+
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+    <br style="clear:both;"/>
+
+    <div style="background-color: #000;">
+
+        <div style="background-color: #c7c7c7; font-size: 10px; margin: 8px">
+
+            <h3 style="text-align: center;">Complaints Handling</h3>
+
+            <p style="text-align: center">
+                Customers whose complaints are not satisfactorily addressed may approach the Forum office at 199, Obafemi Awolowo way, Alausa, Ikeja.
+            </p>
+            <p style="text-align: center">
+                Email: ikejaforum@nercng.org or call 08106817298
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div style="width: 346px !important; float: left; padding: 10px;" >
+
+        <h3>CUSTOMER INFORMATION</h3>
+        <hr/>
+
+
+        Name: ${customer_name!"N/A"} <br/>
+        Address: ${customer_name!"N/A"}<br/>
+        ${service_address!""}<br/>
+        Account No: ${member_number!"N/A"}<br/>
+        Meter No: ${meter_number!"N/A"}<br/>
+        Old Account No : ${old_account_number!"N/A"}<br/>
+        Account owner's sign:<br/>
+
+
+    </div>
+
+    <div style="width: 346px !important;  float: right; padding: 10px">
+
+        <h3>ACCOUNT INFORMATION</h3>
+        <hr/>
+        Previous Balance: ${previous_balance!"N/A"}<br/>
+        Payment:  ${payment!"N/A"}<br/>
+        Adjustment: ${adjustment!"N/A"}<br/>
+        Current Bill: ${current_bill!"N/A"}<br/>
+        Total Due: ${total_amount_due!"N/A"}<br/>
+        Marketer's Remark:<br/>
+
+
+
+    </div>
+
+
+
+    <br style="clear:both;"/>
+
+
+
+</div>
+
+
+
+
+<div style="page-break-before: always">
+
+    <div style="background-color:#000; width: 346px !important; float: left;" >
+
+        <div style="padding: 30px; height: 340px; background-color: #f1f1f1; margin: 8px; ">
+
+
+            <h3 style="text-align: center;">Bill Details</h3>
+
+
+            <div style="text-align: center">
+                Present Reading: ${present_reading!"N/A"} <br/>
+                Previous Reading: ${previous_reading!"N/A"} <br/>
+                Consumption: ${consumption!"N/A"}<br/>
+                Date of present reading:  ${date_of_present_reading!"N/A"}<br/>
+                Multiplier: ${multiplier!"N/A"}<br/>
+                Rate (N/KWh): ${present_rate!"N/A"}<br/>
+                Rate (N/KVA): ${previous_rate!"N/A"}<br/>
+                Read Code: ${read_code!"N/A"}<br/>
+                Last Payment Date: ${last_payment_date!"N/A"}<br/>
+
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <div style="background-color:#000; width: 346px !important; float: right;">
+
+        <div style="padding: 30px; height: 340px; background-color: #f1f1f1; margin: 8px; ">
+
+            <h3 style="text-align: center;">General Information</h3>
+            <div style="text-align: center">
+
+
+                This is to inform you that we are embarking
+                on Customer indexing and enumeration for
+                all our customers. We hereby solicit for
+                your support during this exercise.
+
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+</div>
+
+
+</body>
+</html>
